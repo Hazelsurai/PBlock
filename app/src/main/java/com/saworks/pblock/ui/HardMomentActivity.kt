@@ -14,13 +14,23 @@ import androidx.core.view.WindowInsetsCompat
 import com.saworks.pblock.R
 import com.saworks.pblock.core.BoxBreathing
 import com.saworks.pblock.core.Events
+import com.saworks.pblock.Workers
+import com.saworks.pblock.core.BadgeRules
 import com.saworks.pblock.data.AttemptLog
+import com.saworks.pblock.data.BadgeEngine
+import com.saworks.pblock.data.BadgeStore
 import com.saworks.pblock.data.ChallengeStats
+import com.saworks.pblock.data.Lock
 import com.saworks.pblock.data.Prefs
+import com.saworks.pblock.data.Protections
 import com.saworks.pblock.databinding.ActivityHardMomentBinding
 import kotlin.random.Random
 
-/** "Hard moment": calm screen with box breathing, a kind message and a small action. Using it is never a failure. */
+/**
+ * "Hard moment": calm screen with box breathing, a kind message and a small action. Using it is never a failure.
+ * In the child-lock view the same screen is "Relaxation" (no urge-related texts, no challenge stats).
+ * A session that runs through all rounds counts for the Hard moment / Relaxation badges (no cooldown).
+ */
 class HardMomentActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityHardMomentBinding
@@ -30,6 +40,7 @@ class HardMomentActivity : AppCompatActivity() {
     private var lastPhaseIndex = -1
     private var messageIndex = -1
     private var scaleAnim: ValueAnimator? = null
+    private var childLock = false
 
     private val tick = object : Runnable {
         override fun run() {
@@ -58,6 +69,13 @@ class HardMomentActivity : AppCompatActivity() {
             insets
         }
         if (savedInstanceState == null) AttemptLog.log(this, Events.HARD_MOMENT, "open")
+        childLock = Protections.childLock(this)
+        if (childLock) {
+            b.tvTitle.setText(R.string.relax_title)
+            b.tvIntro.setText(R.string.relax_intro)
+            title = getString(R.string.relax_title)
+        }
+        b.cardMessage.isVisible = !childLock
         messageIndex = savedInstanceState?.getInt(KEY_MSG, -1) ?: -1
         val actionIndex = savedInstanceState?.getInt(KEY_ACTION, -1) ?: -1
 
@@ -77,10 +95,22 @@ class HardMomentActivity : AppCompatActivity() {
         b.tvStreak.text = resources.getQuantityString(R.plurals.hm_streak, sum.streak, sum.streak)
         b.tvDaysLeft.text = resources.getQuantityString(R.plurals.hm_days_left, sum.daysRemaining, sum.daysRemaining)
         // Streak and days left only mean something during the challenge.
-        val challenge = !Prefs.isFilterMode(this) && Prefs.lockActivatedAt(this) > 0 && sum.daysRemaining > 0
+        val challenge = !childLock && !Prefs.isFilterMode(this) && Lock.challengeLocked(this) && sum.daysRemaining > 0
         b.tvStreak.isVisible = challenge
         b.tvDaysLeft.isVisible = challenge
         b.tvUses.text = resources.getQuantityString(R.plurals.hm_uses, sum.hardMoments, sum.hardMoments)
+        b.tvUses.isVisible = !childLock
+        renderCompleted()
+    }
+
+    /** Completed sessions and the next badge. */
+    private fun renderCompleted() {
+        val n = BadgeStore.hmCompleted(this)
+        var text = resources.getQuantityString(R.plurals.hm_completed, n, n)
+        BadgeRules.nextHardMomentGoal(n)?.let { goal ->
+            BadgeUi.info(this, BadgeRules.hmId(goal))?.let { text += "\n" + resources.getQuantityString(R.plurals.hm_next_badge, goal - n, it.emoji + " " + it.name, goal - n) }
+        }
+        b.tvCompleted.text = text
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -120,7 +150,17 @@ class HardMomentActivity : AppCompatActivity() {
         animateTo(MIN)
         b.btnBreath.setText(if (completed) R.string.hm_again else R.string.hm_start)
         b.tvPhase.text = getString(if (completed) R.string.hm_done else R.string.hm_ready)
-        if (completed) showMessage(next = true)
+        if (completed) {
+            showMessage(next = true)
+            Workers.run("hm.completed", this) {
+                BadgeEngine.onHardMomentCompleted(applicationContext)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    renderCompleted()
+                    BadgeUi.congratulateIfNew(this, childLock)
+                }
+            }
+        }
     }
 
     private fun animateTo(target: Float) {

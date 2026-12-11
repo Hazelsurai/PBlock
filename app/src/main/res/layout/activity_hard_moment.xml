@@ -15,6 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:id="@+id/tvTitle"
             android:text="@string/hm_title"
             android:textColor="@color/pb_text"
             android:textSize="26sp"
@@ -24,6 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
+            android:id="@+id/tvIntro"
             android:text="@string/hm_intro"
             android:textColor="@color/pb_muted"
             android:textSize="15sp" />
@@ -70,7 +72,7 @@
             android:layout_marginBottom="12dp"
             android:text="@string/hm_start" />
 
-        <com.google.android.material.card.MaterialCardView style="@style/PBlockCard">
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardMessage" style="@style/PBlockCard">
             <LinearLayout style="@style/PBlockCardBody">
                 <TextView style="@style/PBlockCardTitle" android:text="@string/hm_message_title" />
                 <TextView
@@ -117,6 +119,13 @@
                     android:layout_marginTop="4dp"
                     android:textColor="@color/pb_text"
                     android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tvCompleted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/pb_text"
+                    android:textSize="14sp" />
                 <TextView
                     android:id="@+id/tvUses"
                     android:layout_width="match_parent"
