@@ -13,6 +13,10 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Child-lock view: detect parental-control apps (Google Family Link, Microsoft Family Safety). -->
+        <package android:name="com.google.android.apps.kids.familylinkhelper" />
+        <package android:name="com.google.android.apps.kids.familylink" />
+        <package android:name="com.microsoft.familysafety" />
         <!-- Bug report: find an e-mail app to hand the report to. -->
         <intent>
             <action android:name="android.intent.action.SENDTO" />
@@ -72,6 +76,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <activity
+            android:name=".ui.BadgesActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
 
         <activity
             android:name=".ui.HardMomentActivity"
