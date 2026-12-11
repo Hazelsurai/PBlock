@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subtitle">No Nut November 2026 —— 坚持住，一天一天来。</string>
+    <string name="subtitle">坚持住，一天一天来。</string>
     <string name="card_challenge">挑战</string>
     <string name="card_protections">防护</string>
-    <string name="card_calendar">2026 年 11 月</string>
+    <string name="card_calendar">挑战日历</string>
     <string name="card_tips">堵住漏洞的小贴士</string>
     <string name="prot_vpn">DNS 过滤（本地 VPN）</string>
     <string name="prot_accessibility">应用拦截</string>
@@ -28,14 +28,13 @@
     <string name="btn_ok">确定</string>
     <string name="btn_home">返回主屏幕</string>
     <string name="challenge_not_ready">挑战尚未开始。请开启全部三项防护（DNS 过滤、应用拦截、防卸载保护），然后即可开始。</string>
-    <string name="challenge_ready">所有防护均已开启。准备好后就开始挑战吧——开始后，在 11 月 30 日 23:59 之前将无法关闭。</string>
-    <string name="challenge_locked">🔒 挑战进行中。防护已锁定至 2026 年 11 月 30 日 23:59（布达佩斯时间）。\n剩余时间：%1$s。</string>
+    <string name="challenge_ready">所有防护均已开启。准备好后就开始挑战吧——No Nut November 或自定义日期。开始后，在最后一天结束前都无法关闭。</string>
+    <string name="challenge_locked">🔒 挑战进行中。防护已锁定至 %2$s。\n剩余时间：%1$s。</string>
     <string name="challenge_finished">🏁 挑战结束，恭喜你！一切均已解锁：你可以关闭防护，也可以卸载本应用。</string>
-    <string name="challenge_over_not_started">2026 年 11 月的挑战期已结束。</string>
     <string name="challenge_started">挑战已开始。加油！💪</string>
     <string name="confirm_title">确定要开始吗？</string>
     <string name="confirm_word">我承诺</string>
-    <string name="confirm_text">开始挑战后，直到 2026 年 11 月 30 日 23:59（布达佩斯时间）：\n\n• DNS 过滤、应用拦截和防卸载保护都无法关闭，\n• 无法卸载本应用，\n• “设置”应用中 PBlock 的相关页面将被锁定。\n\n之后一切会自动解锁。\n\n如果你确定，请输入：%1$s</string>
+    <string name="confirm_text">开始后，从 %2$s 到 %3$s：\n\n• DNS 过滤、应用拦截和防卸载保护都无法关闭，\n• 无法卸载本应用，\n• “设置”应用中 PBlock 的相关页面将被锁定。\n\n之后一切会自动解锁。挑战进行中可以延长，但不能缩短。\n\n如果你确定，请输入：%1$s</string>
     <string name="acc_guide_title">开启应用拦截</string>
     <string name="acc_guide_text">要拦截 Brave、X 和 Telegram，PBlock 需要作为无障碍服务运行。\n\n1. 点按“打开设置”。\n2. 在“已安装的应用”/“已下载的应用”中找到“PBlock 防护”。\n3. 将其开启并允许。\n\n如果开关呈灰色（“受限设置”）：设置 › 应用 › PBlock › ⋮ 菜单 › “允许受限设置”，然后重试。\n\nPBlock 不会收集或发送任何数据：它只会查看前台运行的是哪个应用。</string>
     <string name="always_on_title">始终开启的 VPN</string>
@@ -43,7 +42,7 @@
     <string name="admin_explanation">作为设备管理应用，PBlock 可防止自己在挑战期间被卸载。它不会请求任何其他权限。</string>
     <string name="admin_description">在锁定期间防止 PBlock 被卸载。</string>
     <string name="admin_disable_warning">如果关闭此项，PBlock 将可以被卸载。</string>
-    <string name="admin_disable_warning_locked">挑战还在进行中！如果现在关闭，就等于放弃了 No Nut November。你确定吗？还是返回吧。💪</string>
+    <string name="admin_disable_warning_locked">挑战还在进行中！如果现在关闭，就等于放弃了挑战。你确定吗？还是返回吧。💪</string>
     <string name="toast_settings_locked">PBlock：此设置在挑战结束前已锁定。💪</string>
     <string name="vpn_consent_denied">DNS 过滤需要你允许 VPN 连接。</string>
     <string name="settings_not_found">无法打开设置。</string>
@@ -59,7 +58,7 @@
     <string name="tips_text">• Chrome：设置 › 隐私和安全 › “使用安全 DNS” → 关闭，否则 Chrome 可能绕过过滤。\n• Firefox、Edge、Opera 等浏览器：关闭“DNS over HTTPS”/“安全 DNS”以及内置 VPN。\n• 私人 DNS：设置 › 网络和互联网 › 私人 DNS 应为“自动”或“关闭”。\n• 除了拦截列表之外，过滤器还使用 Cloudflare 家庭 DNS（1.1.1.3），可额外过滤更多成人网站。</string>
     <string name="app_generic">此应用</string>
     <string name="blocked_title">%1$s 已被拦截</string>
-    <string name="blocked_text">No Nut November：挑战期间此应用已被禁止使用。坚持住，你可以的！💪</string>
+    <string name="blocked_text">挑战期间此应用已被禁止使用。坚持住，你可以的！💪</string>
     <string name="accessibility_label">PBlock 防护</string>
     <string name="accessibility_description">拦截打开你选择的应用（挑战期间为 Brave、X 和 Telegram），并在锁定期间防止 PBlock 被关闭。PBlock 不收集也不发送任何数据。</string>
     <string name="version_fmt">版本 %1$s%2$s</string>
@@ -181,7 +180,7 @@
     </plurals>
     <!-- v0.4.0 -->
     <string name="subtitle_filter">内容过滤 – 全年都能拥有更干净的网络。</string>
-    <string name="mode_challenge">No Nut November</string>
+    <string name="mode_challenge">挑战</string>
     <string name="mode_filter">内容过滤</string>
     <string name="mode_locked">锁定生效中，现在无法切换模式。</string>
     <string name="challenge_continue_hint">PBlock 可以继续保护你：切换到“内容过滤”模式。日历仍可查看。</string>
@@ -245,7 +244,7 @@
     <string name="log_title">活动日志</string>
     <string name="log_empty">日志为空。</string>
     <string name="log_hard_moment">打开了“艰难时刻”</string>
-    <string name="card_calendar_history">No Nut November 2026 – 历史</string>
+    <string name="card_calendar_history">挑战历史</string>
     <string name="filter_settings_title">过滤设置</string>
     <string name="btn_back">返回</string>
     <string name="fs_dns_title">网站过滤（DNS）</string>
@@ -355,5 +354,131 @@
     </plurals>
     <plurals name="fs_confirm_apps_title">
         <item quantity="other">屏蔽 %1$d 个应用？</item>
+    </plurals>
+    <!-- v0.6.0: custom-length challenges, readiness, badges, child-lock view -->
+    <string name="subtitle_child">内容过滤 – 让这台设备上的网络更安全。</string>
+    <string name="card_readiness">开始之前</string>
+    <string name="rd_vpn">DNS 过滤已开启</string>
+    <string name="rd_accessibility">应用拦截已开启</string>
+    <string name="rd_admin">防卸载保护已开启</string>
+    <string name="rd_lockdown">“屏蔽未使用 VPN 的连接”已关闭（否则无法上网）</string>
+    <string name="rd_private_dns">未设置自定义私人 DNS 提供商（否则会绕过过滤）</string>
+    <string name="rd_always_on">始终开启的 VPN（推荐）</string>
+    <string name="rd_blocked">请先解决标有 ✖ 的项目，然后才能开始。</string>
+    <string name="rd_soft">可以开始。建议开启始终开启的 VPN，这样重启后过滤会自动恢复；未开启时需要额外确认。</string>
+    <string name="rd_all_ok">一切就绪。</string>
+    <string name="rd_blocked_title">尚未就绪</string>
+    <string name="override_title">不开启始终开启的 VPN 就开始吗？</string>
+    <string name="override_text">尚未设置始终开启的 VPN。没有它，重启或崩溃后 DNS 过滤可能不会自动恢复（如果一直处于关闭状态，PBlock 会记录到日志中）。\n\n如仍要开始，请输入：%1$s</string>
+    <string name="override_word">仍然开始</string>
+    <string name="btn_start_anyway">仍然开始</string>
+    <string name="trusted_time_needed">开始前，PBlock 需要在线核对日期。请连接互联网，稍后再试。</string>
+    <string name="rec_offer_title">也要拦截其他浏览器和社交应用吗？</string>
+    <string name="rec_offer_text">可选。其他浏览器可能用自带的安全 DNS 绕过 DNS 过滤，部分社交应用含有成人内容。你可以从本机已安装的推荐应用中选择，默认不勾选任何应用。完成后请再次点击开始。</string>
+    <string name="btn_rec_choose">选择应用</string>
+    <string name="btn_rec_skip">跳过</string>
+    <string name="start_choose_title">选择挑战</string>
+    <string name="start_choice_nnn">No Nut November %1$d（11 月 1 日至 30 日）</string>
+    <string name="start_choice_custom">自定义日期 – 在日历中选择</string>
+    <string name="range_picker_title">挑战：从 – 到</string>
+    <string name="range_start_past">第一天不能早于今天。</string>
+    <string name="range_too_long">挑战最长为 365 天。</string>
+    <string name="nnn_late_title">迟到加入</string>
+    <string name="btn_continue">继续</string>
+    <string name="challenge_armed">⏳ 已就绪：挑战将于 %1$s 00:00 自动开始，持续到 %2$s。开始前仍可取消。</string>
+    <string name="challenge_armed_started">挑战已就绪，将于 %1$s 自动开始。💪</string>
+    <string name="btn_cancel_armed">取消已就绪的挑战</string>
+    <string name="cancel_armed_text">挑战尚未开始。要取消吗？你随时可以开始新的挑战。</string>
+    <string name="cancel_armed_done">已取消已就绪的挑战。</string>
+    <string name="challenge_info_nnn">No Nut November %1$d</string>
+    <string name="btn_extend_challenge">延长挑战</string>
+    <string name="extend_picker_title">新的最后一天</string>
+    <string name="extend_title">延长到 %1$s 吗？</string>
+    <string name="extend_text">挑战将于 %1$s 结束，而不是 %2$s。之后无法再缩短。</string>
+    <string name="extend_done">挑战已延长。💪</string>
+    <string name="extend_invalid">请选择更晚的日期（总计最多 365 天）。</string>
+    <string name="btn_self_report">我失守了 – 如实报告</string>
+    <string name="self_report_title">谢谢你的坦诚</string>
+    <string name="self_report_text">如果有东西漏了过去——比如在某项防护失效时——而你做了本想避免的事，可以在这里记录。\n\n防护会保持开启，挑战继续进行。这只意味着本轮挑战不会获得“无失守”徽章。一次失守不是终点：接下来的每一天依然算数。</string>
+    <string name="self_report_confirm">报告</string>
+    <string name="self_report_done">已记录。继续加油——今天是新的一天。🌿</string>
+    <string name="self_report_note">你在本轮挑战中报告过一次失守。防护仍在运行——继续加油，每一天都算数。</string>
+    <string name="card_badges">徽章</string>
+    <string name="badges_title">徽章</string>
+    <string name="btn_badges">查看徽章</string>
+    <string name="badges_intro">徽章会一直保留，即使挑战或监护已经结束。它们只保存在这部手机上，不会发送到任何地方。</string>
+    <string name="badges_none">还没有徽章——第一枚比你想象的更近。🌱</string>
+    <string name="badges_cat_empty">这里还没有。</string>
+    <string name="badges_cat_nnn">No Nut November</string>
+    <string name="badges_cat_custom">自定义挑战</string>
+    <string name="badges_cat_sup">受保护</string>
+    <string name="badges_cat_hm">艰难时刻</string>
+    <string name="badges_cat_relax">放松</string>
+    <string name="relax_title">放松</string>
+    <string name="btn_relaxation">🌿 放松</string>
+    <string name="relax_intro">给自己一分半钟。跟着圆圈慢慢呼吸：吸气、屏住、呼气、屏住。</string>
+    <string name="badges_next_fmt">下一个目标：%1$s</string>
+    <string name="badges_new_footer">做得好。按自己的节奏继续前进。</string>
+    <string name="badge_earned_on">获得于 %1$s</string>
+    <string name="badge_nnn_w1">青铜火花</string>
+    <string name="badge_nnn_w2">白银毅力</string>
+    <string name="badge_nnn_w3">黄金专注</string>
+    <string name="badge_custom_done">信守承诺</string>
+    <string name="badge_custom_w1">稳定一周</string>
+    <string name="badge_custom_w2">两周专注</string>
+    <string name="badge_custom_m1">整月大师</string>
+    <string name="badge_custom_m3">季度传奇</string>
+    <string name="badge_sup_3">安全起步</string>
+    <string name="badge_sup_7">受保护的一周</string>
+    <string name="badge_sup_14">受庇护的两周</string>
+    <string name="badge_sup_30">守护之月</string>
+    <string name="badge_hm_1">第一次深呼吸</string>
+    <string name="badge_hm_5">平静之心</string>
+    <string name="badge_hm_10">稳定节奏</string>
+    <string name="badge_hm_25">平静大师</string>
+    <string name="badge_desc_nnn_week">完成 No Nut November 第 %1$d 周</string>
+    <string name="badge_desc_nnn_full">完成整个 No Nut November</string>
+    <string name="badge_desc_custom_done">完成一项自定义挑战</string>
+    <string name="setting_child_lock">儿童锁视图</string>
+    <string name="child_lock_auto">自动（内容过滤模式下设置家长 PIN 时开启）</string>
+    <string name="child_lock_on">开启</string>
+    <string name="child_lock_off">关闭</string>
+    <string name="child_lock_forced">开启 – 已安装家长控制应用（Family Link / Family Safety）</string>
+    <string name="comp_private_dns">私人 DNS（自定义提供商）</string>
+    <string name="btn_recommended_apps">推荐应用（浏览器、社交）…</string>
+    <string name="rec_title">推荐应用</string>
+    <string name="rec_note">默认不勾选任何应用——只选你想要的。\n\n推荐浏览器是因为很多浏览器自带“安全 DNS”（DNS over HTTPS）或内置 VPN，PBlock 无法过滤。在浏览器中关闭这些功能也可以，但直接拦截浏览器最可靠。\n\n只显示本机已安装的应用。重要应用会照常弹出警告，新添加的项目 15 分钟内可以撤回。</string>
+    <string name="rec_group_browsers">浏览器</string>
+    <string name="rec_group_social">社交</string>
+    <string name="rec_none">未安装任何推荐应用，或它们已在你的列表中。</string>
+    <plurals name="nnn_late_text">
+        <item quantity="other">你晚了 %1$d 天加入。严格来说 No Nut November 没有迟到者，因此这将是一个标准的 30 天禁欲挑战（结束：%2$s）。它计入自定义挑战徽章，但无法获得 NNN 徽章。</item>
+    </plurals>
+    <plurals name="challenge_info_custom">
+        <item quantity="other">自定义挑战，共 %1$d 天</item>
+    </plurals>
+    <plurals name="badges_count">
+        <item quantity="other">已获得 %1$d 枚徽章</item>
+    </plurals>
+    <plurals name="badges_new_title">
+        <item quantity="other">新徽章！🎉</item>
+    </plurals>
+    <plurals name="badge_desc_custom_len">
+        <item quantity="other">完成至少 %1$d 天的挑战</item>
+    </plurals>
+    <plurals name="badge_desc_sup">
+        <item quantity="other">连续 %1$d 天受保护</item>
+    </plurals>
+    <plurals name="badge_desc_hm">
+        <item quantity="other">完成 %1$d 次呼吸练习</item>
+    </plurals>
+    <plurals name="hm_completed">
+        <item quantity="other">已完成的呼吸练习：%1$d 次</item>
+    </plurals>
+    <plurals name="hm_next_badge">
+        <item quantity="other">下一枚徽章：%1$s – 还差 %2$d 次</item>
+    </plurals>
+    <plurals name="supervision_days">
+        <item quantity="other">🛡 已连续受保护 %1$d 天</item>
     </plurals>
 </resources>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subtitle">No Nut November 2026 – kitartás, egy nap egyszerre.</string>
+    <string name="subtitle">Kitartás, egy nap egyszerre.</string>
     <string name="card_challenge">Kihívás</string>
     <string name="card_protections">Védelmek</string>
-    <string name="card_calendar">2026. november</string>
+    <string name="card_calendar">Kihívásnaptár</string>
     <string name="card_tips">Tippek a kiskapuk ellen</string>
     <string name="prot_vpn">DNS-szűrő (helyi VPN)</string>
     <string name="prot_accessibility">Alkalmazás-blokkoló</string>
@@ -28,14 +28,13 @@
     <string name="btn_ok">Rendben</string>
     <string name="btn_home">Vissza a kezdőképernyőre</string>
     <string name="challenge_not_ready">A kihívás még nem indult el. Kapcsold be mindhárom védelmet (DNS-szűrő, alkalmazás-blokkoló, eltávolítás elleni védelem), utána indíthatod.</string>
-    <string name="challenge_ready">Minden védelem aktív. Ha készen állsz, indítsd el a kihívást – utána november 30. 23:59-ig nem lehet kikapcsolni.</string>
-    <string name="challenge_locked">🔒 A kihívás fut. A védelmek 2026. november 30. 23:59-ig (budapesti idő) zárolva vannak.\nHátra van: %1$s.</string>
+    <string name="challenge_ready">Minden védelem aktív. Ha készen állsz, indíts egy kihívást – No Nut Novembert vagy saját dátumokkal. Utána az utolsó nap végéig nem lehet kikapcsolni.</string>
+    <string name="challenge_locked">🔒 A kihívás fut. A védelmek zárolva vannak eddig: %2$s.\nHátra van: %1$s.</string>
     <string name="challenge_finished">🏁 Vége a kihívásnak, gratulálok! Minden zár feloldva: kikapcsolhatod a védelmeket, és el is távolíthatod az appot.</string>
-    <string name="challenge_over_not_started">A 2026-os novemberi kihívás időszaka lejárt.</string>
     <string name="challenge_started">A kihívás elindult. Hajrá! 💪</string>
     <string name="confirm_title">Biztosan elindítod?</string>
     <string name="confirm_word">VÁLLALOM</string>
-    <string name="confirm_text">A kihívás indítása után 2026. november 30. 23:59-ig (budapesti idő szerint):\n\n• a DNS-szűrőt, az alkalmazás-blokkolót és az eltávolítás elleni védelmet nem lehet kikapcsolni,\n• az appot nem lehet eltávolítani,\n• a PBlock beállítási oldalai a Beállítások appban zárolva lesznek.\n\nUtána minden automatikusan feloldódik.\n\nHa biztos vagy benne, írd be: %1$s</string>
+    <string name="confirm_text">Indítás után ettől: %2$s, eddig: %3$s\n\n• a DNS-szűrőt, az alkalmazás-blokkolót és az eltávolítás elleni védelmet nem lehet kikapcsolni,\n• az appot nem lehet eltávolítani,\n• a PBlock beállítási oldalai a Beállítások appban zárolva lesznek.\n\nUtána minden automatikusan feloldódik. Futás közben a kihívás meghosszabbítható, de nem rövidíthető.\n\nHa biztos vagy benne, írd be: %1$s</string>
     <string name="acc_guide_title">Alkalmazás-blokkoló bekapcsolása</string>
     <string name="acc_guide_text">A Brave, az X és a Telegram blokkolásához a PBlocknak kisegítő szolgáltatásként kell futnia.\n\n1. Nyomd meg a „Beállítások megnyitása” gombot.\n2. Keresd meg a „Telepített alkalmazások” / „Letöltött alkalmazások” részben a „PBlock védelem” elemet.\n3. Kapcsold be, és engedélyezd.\n\nHa a kapcsoló szürke („Korlátozott beállítás”): Beállítások › Alkalmazások › PBlock › ⋮ menü › „Korlátozott beállítások engedélyezése”, majd próbáld újra.\n\nA PBlock semmilyen adatot nem gyűjt és nem küld el: csak azt figyeli, melyik alkalmazás van előtérben.</string>
     <string name="always_on_title">Mindig bekapcsolt VPN</string>
@@ -43,7 +42,7 @@
     <string name="admin_explanation">A PBlock eszközrendszergazdaként megakadályozza, hogy a kihívás alatt el lehessen távolítani. Semmilyen más jogot nem kér.</string>
     <string name="admin_description">Megakadályozza a PBlock eltávolítását, amíg zár van érvényben.</string>
     <string name="admin_disable_warning">Ha kikapcsolod, a PBlock eltávolíthatóvá válik.</string>
-    <string name="admin_disable_warning_locked">A kihívás még tart! Ha most kikapcsolod, feladod a No Nut Novembert. Biztos vagy benne? Inkább lépj vissza. 💪</string>
+    <string name="admin_disable_warning_locked">A kihívás még tart! Ha most kikapcsolod, feladod a kihívást. Biztos vagy benne? Inkább lépj vissza. 💪</string>
     <string name="toast_settings_locked">PBlock: ez a beállítás a kihívás végéig zárolva van. 💪</string>
     <string name="vpn_consent_denied">A DNS-szűrőhöz engedélyezni kell a VPN-kapcsolatot.</string>
     <string name="settings_not_found">Nem sikerült megnyitni a beállításokat.</string>
@@ -59,7 +58,7 @@
     <string name="tips_text">• Chrome: Beállítások › Adatvédelem és biztonság › „Biztonságos DNS használata” → kapcsold KI, különben a Chrome megkerülheti a szűrőt.\n• Firefox, Edge, Opera és más böngészők: kapcsold ki a „DNS over HTTPS” / „Secure DNS” és a beépített VPN funkciókat.\n• Privát DNS: Beállítások › Hálózat és internet › Privát DNS legyen „Automatikus” vagy „Ki”.\n• A szűrő a tiltólistán kívül a Cloudflare családi DNS-ét (1.1.1.3) is használja, ami további felnőtt oldalakat szűr ki.</string>
     <string name="app_generic">Ez az alkalmazás</string>
     <string name="blocked_title">A(z) %1$s blokkolva van</string>
-    <string name="blocked_text">No Nut November: ez az alkalmazás a kihívás idejére tiltva van. Tarts ki, bírod! 💪</string>
+    <string name="blocked_text">Ez az alkalmazás a kihívás idejére tiltva van. Tarts ki, bírod! 💪</string>
     <string name="accessibility_label">PBlock védelem</string>
     <string name="accessibility_description">Tiltja a kiválasztott alkalmazások megnyitását (a kihívás alatt a Brave, X és Telegram), és amíg zár van érvényben, megakadályozza a PBlock kikapcsolását. A PBlock nem gyűjt és nem küld adatot.</string>
     <string name="version_fmt">Verzió %1$s%2$s</string>
@@ -197,7 +196,7 @@
     </plurals>
     <!-- v0.4.0 -->
     <string name="subtitle_filter">Tartalomszűrő – tisztább internet, az év bármely napján.</string>
-    <string name="mode_challenge">No Nut November</string>
+    <string name="mode_challenge">Kihívás</string>
     <string name="mode_filter">Tartalomszűrő</string>
     <string name="mode_locked">Zár van érvényben, most nem lehet módot váltani.</string>
     <string name="challenge_continue_hint">A PBlock továbbra is védhet: válts Tartalomszűrő módra. A naptárad továbbra is megtekinthető.</string>
@@ -261,7 +260,7 @@
     <string name="log_title">Napló</string>
     <string name="log_empty">A napló üres.</string>
     <string name="log_hard_moment">Nehéz pillanat megnyitva</string>
-    <string name="card_calendar_history">No Nut November 2026 – előzmények</string>
+    <string name="card_calendar_history">Kihívás – előzmények</string>
     <string name="filter_settings_title">Szűrő beállításai</string>
     <string name="btn_back">Vissza</string>
     <string name="fs_dns_title">Oldalszűrő (DNS)</string>
@@ -380,5 +379,141 @@
     <plurals name="fs_confirm_apps_title">
         <item quantity="one">%1$d app tiltása?</item>
         <item quantity="other">%1$d app tiltása?</item>
+    </plurals>
+    <!-- v0.6.0: custom-length challenges, readiness, badges, child-lock view -->
+    <string name="subtitle_child">Tartalomszűrő – biztonságosabb internet ezen az eszközön.</string>
+    <string name="card_readiness">Indulás előtt</string>
+    <string name="rd_vpn">A DNS-szűrő be van kapcsolva</string>
+    <string name="rd_accessibility">Az alkalmazás-blokkoló be van kapcsolva</string>
+    <string name="rd_admin">Az eltávolítás elleni védelem be van kapcsolva</string>
+    <string name="rd_lockdown">„VPN nélküli kapcsolatok letiltása” ki van kapcsolva (különben nincs internet)</string>
+    <string name="rd_private_dns">Nincs egyéni privát DNS-szolgáltató (megkerülné a szűrőt)</string>
+    <string name="rd_always_on">Mindig bekapcsolt VPN (ajánlott)</string>
+    <string name="rd_blocked">Előbb javítsd a ✖ jelű pontokat, utána indíthatsz.</string>
+    <string name="rd_soft">Indíthatsz. A mindig bekapcsolt VPN ajánlott, hogy a szűrő újraindítás után magától visszaálljon; nélküle külön meg kell erősítened.</string>
+    <string name="rd_all_ok">Minden rendben.</string>
+    <string name="rd_blocked_title">Még nem áll készen</string>
+    <string name="override_title">Indítás mindig bekapcsolt VPN nélkül?</string>
+    <string name="override_text">A mindig bekapcsolt VPN nincs beállítva. Nélküle a DNS-szűrő újraindítás vagy összeomlás után nem biztos, hogy magától visszaáll (ha kikapcsolva marad, a PBlock naplózza).\n\nHa mégis indítanád, írd be: %1$s</string>
+    <string name="override_word">MÉGIS INDÍTOM</string>
+    <string name="btn_start_anyway">Mégis indítom</string>
+    <string name="trusted_time_needed">Az indításhoz a PBlocknak online ellenőriznie kell a dátumot. Csatlakozz az internethez, és próbáld újra egy pillanat múlva.</string>
+    <string name="rec_offer_title">Más böngészőket és közösségi appokat is tiltanál?</string>
+    <string name="rec_offer_text">Opcionális. Más böngészők a saját biztonságos DNS-ükkel megkerülhetik a DNS-szűrőt, és néhány közösségi appban felnőtt tartalom is van. A telefonra telepített ajánlott appok közül választhatsz; semmi sincs előre bejelölve. Utána nyomd meg újra az Indítás gombot.</string>
+    <string name="btn_rec_choose">Appok kiválasztása</string>
+    <string name="btn_rec_skip">Kihagyom</string>
+    <string name="start_choose_title">Válassz kihívást</string>
+    <string name="start_choice_nnn">No Nut November %1$d (november 1–30.)</string>
+    <string name="start_choice_custom">Egyéni dátumok – a naptárban jelölöd ki</string>
+    <string name="range_picker_title">Kihívás: -tól -ig</string>
+    <string name="range_start_past">Az első nap nem lehet a múltban.</string>
+    <string name="range_too_long">Egy kihívás legfeljebb 365 napig tarthat.</string>
+    <string name="nnn_late_title">Késői csatlakozás</string>
+    <string name="btn_continue">Tovább</string>
+    <string name="challenge_armed">⏳ Élesítve: a kihívás magától indul %1$s 00:00-kor, és eddig tart: %2$s. Amíg el nem indul, még visszavonhatod.</string>
+    <string name="challenge_armed_started">A kihívás élesítve. Magától indul: %1$s. 💪</string>
+    <string name="btn_cancel_armed">Élesített kihívás visszavonása</string>
+    <string name="cancel_armed_text">A kihívás még nem indult el. Visszavonod? Bármikor indíthatsz újat.</string>
+    <string name="cancel_armed_done">Az élesített kihívás visszavonva.</string>
+    <string name="challenge_info_nnn">No Nut November %1$d</string>
+    <string name="btn_extend_challenge">Kihívás meghosszabbítása</string>
+    <string name="extend_picker_title">Új utolsó nap</string>
+    <string name="extend_title">Meghosszabbítás eddig: %1$s?</string>
+    <string name="extend_text">A kihívás vége %2$s helyett %1$s lesz. Utána már nem rövidíthető vissza.</string>
+    <string name="extend_done">Kihívás meghosszabbítva. 💪</string>
+    <string name="extend_invalid">Válassz későbbi napot (összesen legfeljebb 365 nap).</string>
+    <string name="btn_self_report">Megcsúsztam – őszintén jelzem</string>
+    <string name="self_report_title">Köszönjük az őszinteséget</string>
+    <string name="self_report_text">Ha valami átcsúszott – például amíg egy védelem nem működött –, és megtetted, amit el akartál kerülni, itt jelezheted.\n\nA védelem bekapcsolva marad, a kihívás megy tovább. Ez csak annyit jelent, hogy erre a futásra a tiszta kihívás jelvényei nem járnak. Egy megcsúszás nem a vég: minden következő nap ugyanúgy számít.</string>
+    <string name="self_report_confirm">Jelzem</string>
+    <string name="self_report_done">Rögzítve. Csak így tovább – ma új nap van. 🌿</string>
+    <string name="self_report_note">Ebben a futásban megcsúszást jeleztél. A védelem továbbra is aktív – csak így tovább, minden nap számít.</string>
+    <string name="card_badges">Jelvények</string>
+    <string name="badges_title">Jelvények</string>
+    <string name="btn_badges">Jelvények megtekintése</string>
+    <string name="badges_intro">A jelvények megmaradnak akkor is, ha egy kihívás vagy felügyelet véget ér. Csak ezen a telefonon tárolódnak, és sehova nem kerülnek elküldésre.</string>
+    <string name="badges_none">Még nincs jelvényed – az első közelebb van, mint gondolnád. 🌱</string>
+    <string name="badges_cat_empty">Itt még nincs semmi.</string>
+    <string name="badges_cat_nnn">No Nut November</string>
+    <string name="badges_cat_custom">Saját kihívások</string>
+    <string name="badges_cat_sup">Védelem alatt</string>
+    <string name="badges_cat_hm">Nehéz pillanat</string>
+    <string name="badges_cat_relax">Relaxáció</string>
+    <string name="relax_title">Relaxáció</string>
+    <string name="btn_relaxation">🌿 Relaxáció</string>
+    <string name="relax_intro">Szánj magadra másfél percet. Lélegezz lassan a körrel: be, tartsd, ki, tartsd.</string>
+    <string name="badges_next_fmt">Következő cél: %1$s</string>
+    <string name="badges_new_footer">Szép munka. Haladj tovább a saját tempódban.</string>
+    <string name="badge_earned_on">Megszerezve: %1$s</string>
+    <string name="badge_nnn_w1">Bronz szikra</string>
+    <string name="badge_nnn_w2">Ezüst acélosság</string>
+    <string name="badge_nnn_w3">Arany fókusz</string>
+    <string name="badge_custom_done">Betartott fogadalom</string>
+    <string name="badge_custom_w1">Stabil hét</string>
+    <string name="badge_custom_w2">Kéthetes fókusz</string>
+    <string name="badge_custom_m1">Egyhónapos mester</string>
+    <string name="badge_custom_m3">Negyedéves legenda</string>
+    <string name="badge_sup_3">Biztonságos kezdet</string>
+    <string name="badge_sup_7">Védett hét</string>
+    <string name="badge_sup_14">Két hét védelemben</string>
+    <string name="badge_sup_30">Őrzött hónap</string>
+    <string name="badge_hm_1">Első mély levegő</string>
+    <string name="badge_hm_5">Nyugodt elme</string>
+    <string name="badge_hm_10">Biztos ritmus</string>
+    <string name="badge_hm_25">A nyugalom mestere</string>
+    <string name="badge_desc_nnn_week">A No Nut November %1$d. hete teljesítve</string>
+    <string name="badge_desc_nnn_full">A teljes No Nut November teljesítve</string>
+    <string name="badge_desc_custom_done">Egy saját kihívás teljesítve</string>
+    <string name="setting_child_lock">Gyerekzár nézet</string>
+    <string name="child_lock_auto">Automatikus (szülői PIN-nel, Tartalomszűrő módban bekapcsol)</string>
+    <string name="child_lock_on">Be</string>
+    <string name="child_lock_off">Ki</string>
+    <string name="child_lock_forced">Be – szülői felügyeleti app (Family Link / Family Safety) van telepítve</string>
+    <string name="comp_private_dns">Privát DNS (egyéni szolgáltató)</string>
+    <string name="btn_recommended_apps">Ajánlott appok (böngészők, közösségi)…</string>
+    <string name="rec_title">Ajánlott appok</string>
+    <string name="rec_note">Semmi sincs előre kijelölve – csak azt válaszd, amit szeretnél.\n\nA böngészőket azért javasoljuk, mert sokuknak saját „biztonságos DNS”-e (DNS over HTTPS) vagy beépített VPN-je van, amit a PBlock nem tud szűrni. Ezt a böngészőben kikapcsolni is jó megoldás, de a böngésző tiltása a biztos módszer.\n\nCsak a telefonra telepített appok jelennek meg. Fontos appoknál megkapod a szokásos figyelmeztetést, és amit hozzáadsz, 15 percen belül visszavonhatod.</string>
+    <string name="rec_group_browsers">böngésző</string>
+    <string name="rec_group_social">közösségi</string>
+    <string name="rec_none">Az ajánlott appok közül egy sincs telepítve, vagy már mind a listádon vannak.</string>
+    <plurals name="nnn_late_text">
+        <item quantity="one">%1$d nap késéssel csatlakozol. Szigorúan véve nincs késői No Nut November-induló, ezért ez egy standard 30 napos önmegtartóztatási kihívás lesz (vége: %2$s). A saját kihívások jelvényeibe számít, NNN-jelvényt viszont nem lehet vele szerezni.</item>
+        <item quantity="other">%1$d nap késéssel csatlakozol. Szigorúan véve nincs késői No Nut November-induló, ezért ez egy standard 30 napos önmegtartóztatási kihívás lesz (vége: %2$s). A saját kihívások jelvényeibe számít, NNN-jelvényt viszont nem lehet vele szerezni.</item>
+    </plurals>
+    <plurals name="challenge_info_custom">
+        <item quantity="one">Egyéni kihívás, %1$d nap</item>
+        <item quantity="other">Egyéni kihívás, %1$d nap</item>
+    </plurals>
+    <plurals name="badges_count">
+        <item quantity="one">%1$d jelvényt szereztél</item>
+        <item quantity="other">%1$d jelvényt szereztél</item>
+    </plurals>
+    <plurals name="badges_new_title">
+        <item quantity="one">Új jelvény! 🎉</item>
+        <item quantity="other">Új jelvény! 🎉</item>
+    </plurals>
+    <plurals name="badge_desc_custom_len">
+        <item quantity="one">Legalább %1$d napos kihívás teljesítve</item>
+        <item quantity="other">Legalább %1$d napos kihívás teljesítve</item>
+    </plurals>
+    <plurals name="badge_desc_sup">
+        <item quantity="one">%1$d nap egymás után védelem alatt</item>
+        <item quantity="other">%1$d nap egymás után védelem alatt</item>
+    </plurals>
+    <plurals name="badge_desc_hm">
+        <item quantity="one">%1$d végigvitt légzőgyakorlat</item>
+        <item quantity="other">%1$d végigvitt légzőgyakorlat</item>
+    </plurals>
+    <plurals name="hm_completed">
+        <item quantity="one">Végigvitt légzőgyakorlatok: %1$d</item>
+        <item quantity="other">Végigvitt légzőgyakorlatok: %1$d</item>
+    </plurals>
+    <plurals name="hm_next_badge">
+        <item quantity="one">Következő jelvény: %1$s – még %2$d gyakorlat</item>
+        <item quantity="other">Következő jelvény: %1$s – még %2$d gyakorlat</item>
+    </plurals>
+    <plurals name="supervision_days">
+        <item quantity="one">🛡 Védelem alatt: %1$d napja egyfolytában</item>
+        <item quantity="other">🛡 Védelem alatt: %1$d napja egyfolytában</item>
     </plurals>
 </resources>

@@ -51,10 +51,23 @@ object TimeModel {
         return maxOf(base, s.maxTrusted)
     }
 
-    /** Locked until trusted time says the end has passed. Without trusted time: stays locked (fail closed). */
-    fun isLocked(activatedAt: Long, lowerBound: Long): Boolean = activatedAt > 0 && lowerBound < LockPolicy.LOCK_END_MILLIS
+    /**
+     * Locked from [startAt] until trusted time says [endAt] has passed. Without trusted time: stays locked (fail closed).
+     * The start uses the best estimate (locking early is the safe direction); before it the run is armed, not locked.
+     */
+    fun isLocked(
+        activatedAt: Long,
+        lowerBound: Long,
+        endAt: Long = LockPolicy.LOCK_END_MILLIS,
+        startAt: Long = 0L,
+        estimate: Long = lowerBound,
+    ): Boolean = activatedAt > 0 && !isArmed(activatedAt, startAt, estimate) && lowerBound < endAt
 
-    fun isFinished(activatedAt: Long, lowerBound: Long): Boolean = activatedAt > 0 && lowerBound >= LockPolicy.LOCK_END_MILLIS
+    /** Started, but waiting for its first day (e.g. the NNN preset chosen in late October). */
+    fun isArmed(activatedAt: Long, startAt: Long, estimate: Long): Boolean = activatedAt > 0 && estimate < startAt
+
+    fun isFinished(activatedAt: Long, lowerBound: Long, endAt: Long = LockPolicy.LOCK_END_MILLIS): Boolean =
+        activatedAt > 0 && lowerBound >= endAt
 
     /** Generic time lock (content-filter mode): locked until trusted time has passed [until]. Fail closed. */
     fun isLockedUntil(until: Long, lowerBound: Long): Boolean = until > 0 && lowerBound < until
@@ -64,8 +77,8 @@ object TimeModel {
         isLockedUntil(until, lowerBound) && estimate >= until
 
     /** The device clock says the challenge is over but no trusted time has confirmed it yet. */
-    fun awaitingTrustedEnd(activatedAt: Long, lowerBound: Long, estimate: Long): Boolean =
-        isLocked(activatedAt, lowerBound) && estimate >= LockPolicy.LOCK_END_MILLIS
+    fun awaitingTrustedEnd(activatedAt: Long, lowerBound: Long, estimate: Long, endAt: Long = LockPolicy.LOCK_END_MILLIS): Boolean =
+        isLocked(activatedAt, lowerBound, endAt) && estimate >= endAt
 
     /** How far the wall clock jumped relative to the elapsed-realtime base (positive = moved forward). */
     fun clockJump(lastOffset: Long, wall: Long, elapsed: Long): Long = (wall - elapsed) - lastOffset

@@ -5,7 +5,6 @@ import com.saworks.pblock.core.Deduper
 import com.saworks.pblock.core.DayCount
 import com.saworks.pblock.core.Events
 import com.saworks.pblock.core.HistoryLogic
-import com.saworks.pblock.core.LockPolicy
 import java.io.File
 import java.io.FileWriter
 import java.io.IOException
@@ -79,7 +78,7 @@ object AttemptLog {
         val events = readAll(ctx)
         val (old, keep) = events.partition { all || it.time < cutoff!! }
         if (old.isEmpty()) return 0
-        val add = HistoryLogic.summarize(old.map { HistoryLogic.Event(it.time, it.kind) }, LockPolicy.ZONE, Prefs.lockActivatedAt(ctx))
+        val add = HistoryLogic.summarize(old.map { HistoryLogic.Event(it.time, it.kind) }, ChallengeStats.zone(ctx), ChallengeStats.countFrom(ctx))
         val merged = HistoryLogic.merge(readSummary(ctx), add)
         try {
             writeAtomic(summaryFile(ctx), merged.entries.sortedBy { it.key }

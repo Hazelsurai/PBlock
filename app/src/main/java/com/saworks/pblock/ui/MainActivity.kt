@@ -32,12 +32,22 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import com.google.android.material.datepicker.CalendarConstraints
+import com.google.android.material.datepicker.CompositeDateValidator
+import com.google.android.material.datepicker.DateValidatorPointBackward
+import com.google.android.material.datepicker.DateValidatorPointForward
+import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.saworks.pblock.BuildConfig
 import com.saworks.pblock.R
 import com.saworks.pblock.Workers
 import com.saworks.pblock.admin.PBlockAdminReceiver
+import com.saworks.pblock.core.BadgeRules
 import com.saworks.pblock.core.CalendarLogic
+import com.saworks.pblock.core.ChallengeKind
+import com.saworks.pblock.core.ChallengeSpec
+import com.saworks.pblock.core.ChildLock
+import com.saworks.pblock.core.Readiness
 import com.saworks.pblock.core.DayCell
 import com.saworks.pblock.core.DayCount
 import com.saworks.pblock.core.DayMark
@@ -46,6 +56,8 @@ import com.saworks.pblock.core.HistoryLogic
 import com.saworks.pblock.core.LockPolicy
 import com.saworks.pblock.core.SettingsGuard
 import com.saworks.pblock.data.AttemptLog
+import com.saworks.pblock.data.BadgeEngine
+import com.saworks.pblock.data.BadgeStore
 import com.saworks.pblock.data.ChallengeStats
 import com.saworks.pblock.data.HistoryRetention
 import com.saworks.pblock.data.Lock
@@ -58,8 +70,11 @@ import com.saworks.pblock.databinding.ActivityMainBinding
 import com.saworks.pblock.vpn.Blocklist
 import com.saworks.pblock.vpn.PBlockVpnService
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.YearMonth
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
@@ -69,6 +84,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val MAX_TIME_LOCK_MS = 366L * 24 * 60 * 60 * 1000
         private const val LOG_MAX_SHOWN = 300
+        private const val DAY_MS = 24 * 60 * 60_000L
     }
 
     private lateinit var b: ActivityMainBinding
@@ -80,6 +96,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private var updatingUi = false
+    /** The recommended-apps offer is shown once per screen visit in the start flow. */
+    private var recommendedOffered = false
 
     private val vpnConsent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode == RESULT_OK) startVpnNow() else toast(R.string.vpn_consent_denied)
@@ -108,6 +126,12 @@ class MainActivity : AppCompatActivity() {
         // Never lock-gated: reporting a problem must work while locked.
         b.btnBugReport.setOnClickListener { startActivity(Intent(this, BugReportActivity::class.java)) }
         b.btnHardMoment.setOnClickListener { startActivity(Intent(this, HardMomentActivity::class.java)) }
+        b.btnExtend.setOnClickListener { onExtend() }
+        b.btnCancelArmed.setOnClickListener { onCancelArmed() }
+        b.btnSelfReport.setOnClickListener { onSelfReport() }
+        // Badges never need the PIN: they are encouragement, not settings.
+        b.btnBadges.setOnClickListener { startActivity(Intent(this, BadgesActivity::class.java)) }
+        b.btnChildLock.setOnClickListener { chooseChildLock() }
         b.btnContinueFilter.setOnClickListener { switchMode(Prefs.MODE_FILTER) }
         b.modeToggle.addOnButtonCheckedListener { _, id, checked ->
             if (checked && !updatingUi) onModeChosen(id == R.id.btnModeFilter)
@@ -129,7 +153,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        Workers.run("main.monitor", this) { ProtectionMonitor.check(applicationContext) }
+        Workers.run("main.monitor", this) {
+            ProtectionMonitor.check(applicationContext)
+            if (BadgeEngine.evaluate(applicationContext, force = true).isNotEmpty()) handler.post { if (!isFinishing) refresh() }
+        }
         TrustedTime.syncAsync(this) { ok -> if (ok) handler.post { if (!isFinishing) refresh() } }
         handler.post(ticker)
     }
@@ -143,7 +170,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun refresh() {
         val now = TrustedTime.now(this)
-        val filter = Prefs.isFilterMode(this)
+        var filter = Prefs.isFilterMode(this)
+        val child = Protections.childLock(this)
+        val challengeActive = Lock.challengeLocked(this) || Lock.challengeArmed(this)
+        // Child-lock view: content filter only. A running or armed challenge is never dropped, it stays visible.
+        if (child && !filter && !challengeActive && Lock.canSwitchMode(this)) {
+            Prefs.setMode(this, Prefs.MODE_FILTER)
+            filter = true
+        }
         val locked = Lock.isLocked(this)
         // With a parent PIN the buttons stay usable and ask for the PIN; other locks disable them.
         val canAct = !locked || Lock.pinLocked(this)
@@ -155,10 +189,18 @@ class MainActivity : AppCompatActivity() {
         b.modeToggle.check(if (filter) R.id.btnModeFilter else R.id.btnModeChallenge)
         b.switchPurgeAtEnd.isChecked = Prefs.purgeAtChallengeEnd(this)
         updatingUi = false
-        b.tvSubtitle.setText(if (filter) R.string.subtitle_filter else R.string.subtitle)
+        b.tvSubtitle.setText(
+            when {
+                child -> R.string.subtitle_child
+                filter -> R.string.subtitle_filter
+                else -> R.string.subtitle
+            }
+        )
+        b.modeToggle.isVisible = !child
         b.cardChallenge.isVisible = !filter
         b.cardFilter.isVisible = filter
         b.btnHardMoment.isVisible = true
+        b.btnHardMoment.setText(if (child) R.string.btn_relaxation else R.string.btn_hard_moment)
 
         setStatus(b.statusVpn, vpn)
         b.btnVpn.text = getString(if (vpn) R.string.btn_turn_off else R.string.btn_turn_on)
@@ -189,19 +231,142 @@ class MainActivity : AppCompatActivity() {
         b.cardPrivateDns.isVisible = strict != null
         if (strict != null) b.tvPrivateDns.text = getString(R.string.private_dns_warning, strict)
 
-        if (filter) renderFilter(now) else renderChallenge(now, locked, vpn && acc && adm)
+        val readiness = Protections.readiness(this)
+        if (filter) renderFilter(now) else renderChallenge(now, locked, readiness, child)
+        val beforeStart = if (filter) Prefs.lockType(this) == Prefs.LOCK_NONE else !locked && !Lock.challengeArmed(this)
+        b.cardReadiness.isVisible = beforeStart
+        if (beforeStart) b.tvReadiness.text = readinessText(readiness)
 
         b.tvTheme.text = themeLabel(Prefs.theme(this))
         b.tvRetention.text = retentionLabel(Prefs.retentionDays(this))
+        renderChildLockSetting()
 
         val hasHistory = Prefs.lockActivatedAt(this) > 0
-        b.cardCalendar.isVisible = !filter || hasHistory
+        // The challenge calendar / NNN history is hidden in the child-lock view (the data is kept).
+        b.cardCalendar.isVisible = (!filter || hasHistory) && !child
         b.tvCalendarTitle.setText(if (filter) R.string.card_calendar_history else R.string.card_calendar)
         if (b.cardCalendar.isVisible) renderCalendar()
+
+        renderBadges(child, filter)
+        BadgeUi.congratulateIfNew(this, child)
     }
 
-    private fun renderChallenge(now: Long, locked: Boolean, allActive: Boolean) {
+    // ---------------------------------------------------------------- readiness
+
+    private fun readinessLabel(i: Readiness.Item) = getString(
+        when (i) {
+            Readiness.Item.VPN -> R.string.rd_vpn
+            Readiness.Item.ACCESSIBILITY -> R.string.rd_accessibility
+            Readiness.Item.ADMIN -> R.string.rd_admin
+            Readiness.Item.LOCKDOWN_OFF -> R.string.rd_lockdown
+            Readiness.Item.PRIVATE_DNS -> R.string.rd_private_dns
+            Readiness.Item.ALWAYS_ON -> R.string.rd_always_on
+        }
+    )
+
+    private fun readinessText(r: Readiness.Result): String {
+        val rows = Readiness.ORDER.map { i ->
+            val sym = when (i) {
+                in r.blockers -> "✖"
+                in r.warnings -> "⚠"
+                else -> "✔"
+            }
+            "$sym  " + readinessLabel(i)
+        }
+        val footer = getString(
+            when {
+                !r.canStart -> R.string.rd_blocked
+                r.needsOverride -> R.string.rd_soft
+                else -> R.string.rd_all_ok
+            }
+        )
+        return rows.joinToString("\n") + "\n\n" + footer
+    }
+
+    private fun showNotReady(r: Readiness.Result) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.rd_blocked_title)
+            .setMessage(readinessText(r))
+            .setPositiveButton(R.string.btn_ok, null)
+            .show()
+    }
+
+    /** Always-on VPN is a soft requirement: without it, starting needs a typed "start anyway". */
+    private fun withOverride(r: Readiness.Result, next: () -> Unit) {
+        if (!r.needsOverride) { next(); return }
+        confirmTyped(
+            getString(R.string.override_title),
+            getString(R.string.override_text, getString(R.string.override_word)),
+            R.string.btn_start_anyway,
+            listOf(getString(R.string.override_word), getString(R.string.override_word_universal)),
+            next,
+        )
+    }
+
+    // ---------------------------------------------------------------- badges
+
+    private fun renderBadges(child: Boolean, filter: Boolean) {
+        val earned = BadgeStore.earned(this).keys.mapNotNull { BadgeUi.info(this, it) }.filter { BadgeUi.visible(it.category, child) }
+        val lines = arrayListOf(resources.getQuantityString(R.plurals.badges_count, earned.size, earned.size))
+        nextGoal(filter)?.let { lines += getString(R.string.badges_next_fmt, "${it.emoji} ${it.name} – ${it.desc}") }
+        b.tvBadges.text = lines.joinToString("\n")
+    }
+
+    /** The most relevant next badge: supervision, the running challenge, else Hard moment / Relaxation. */
+    private fun nextGoal(filter: Boolean): BadgeUi.Info? {
+        if (filter && Lock.pinConfigured(this)) {
+            BadgeRules.nextSupervisionGoal(BadgeEngine.supervisionDays(this))?.let { return BadgeUi.info(this, BadgeRules.supId(it)) }
+        }
+        val spec = Lock.spec(this)
+        if (!filter && spec != null && (Lock.challengeLocked(this) || Lock.challengeArmed(this)) && !Prefs.selfReportedSlip(this)) {
+            val id = if (spec.kind == ChallengeKind.NNN) {
+                BadgeRules.NNN_TIERS.map { BadgeRules.nnnId(spec.firstDay.year, it) }.firstOrNull { !BadgeStore.has(this, it) }
+            } else {
+                BadgeRules.customId(spec.lastDay.year, "done").takeIf { !BadgeStore.has(this, it) }
+            }
+            id?.let { BadgeUi.info(this, it) }?.let { return it }
+        }
+        return BadgeRules.nextHardMomentGoal(BadgeStore.hmCompleted(this))?.let { BadgeUi.info(this, BadgeRules.hmId(it)) }
+    }
+
+    // ---------------------------------------------------------------- child-lock view
+
+    private fun renderChildLockSetting() {
+        val forced = Protections.familyAppInstalled(this)
+        b.tvChildLock.text = if (forced) getString(R.string.child_lock_forced) else childLockLabel(Prefs.childLockSetting(this))
+        b.btnChildLock.isEnabled = !forced
+    }
+
+    private fun childLockLabel(v: String) = getString(
+        when (v) {
+            ChildLock.ON -> R.string.child_lock_on
+            ChildLock.OFF -> R.string.child_lock_off
+            else -> R.string.child_lock_auto
+        }
+    )
+
+    private fun chooseChildLock() {
+        if (Protections.familyAppInstalled(this)) { toast(R.string.child_lock_forced); return }
+        LockUi.withPinIfSet(this) {
+            val values = arrayOf(ChildLock.AUTO, ChildLock.ON, ChildLock.OFF)
+            val current = values.indexOf(Prefs.childLockSetting(this)).coerceAtLeast(0)
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.setting_child_lock)
+                .setSingleChoiceItems(values.map { childLockLabel(it) }.toTypedArray(), current) { d, which ->
+                    d.dismiss()
+                    Prefs.setChildLockSetting(this, values[which])
+                    refresh()
+                }
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show()
+        }
+    }
+
+    private fun renderChallenge(now: Long, locked: Boolean, ready: Readiness.Result, child: Boolean) {
         b.btnContinueFilter.isVisible = false
+        b.btnExtend.isVisible = false
+        b.btnCancelArmed.isVisible = false
+        b.btnSelfReport.isVisible = false
         b.tvChallengeLists.text = if (!Prefs.challengeUsesFilterLists(this)) {
             getString(R.string.challenge_lists_off)
         } else {
@@ -212,34 +377,51 @@ class MainActivity : AppCompatActivity() {
                 resources.getQuantityString(R.plurals.challenge_lists_sites, Prefs.blockedDomains(this).size, Prefs.blockedDomains(this).size),
             )
         }
+        val spec = Lock.spec(this)
         when {
             locked && Lock.awaitingTrustedEnd(this) -> {
                 b.tvChallengeStatus.text = getString(R.string.challenge_awaiting_trusted_time)
                 b.btnStart.isVisible = false
             }
-            locked -> {
-                val d = LockPolicy.remaining(now)
-                var text = getString(R.string.challenge_locked, formatDuration(d.toDays().toInt(), (d.toHours() % 24).toInt(), (d.toMinutes() % 60).toInt()))
+            locked && spec != null -> {
+                val d = LockPolicy.remaining(now, spec.endAt)
+                var text = kindLine(spec) + "\n" + getString(
+                    R.string.challenge_locked,
+                    formatDuration(d.toDays().toInt(), (d.toHours() % 24).toInt(), (d.toMinutes() % 60).toInt()),
+                    formatEnd(spec),
+                )
                 if (TrustedTime.trustedNow(this) == null) text += "\n" + getString(R.string.time_not_verified)
+                val slip = Prefs.selfReportedSlip(this)
+                if (slip) text += "\n\n" + getString(R.string.self_report_note)
                 b.tvChallengeStatus.text = text
                 b.btnStart.isVisible = false
+                b.btnExtend.isVisible = true
+                b.btnSelfReport.isVisible = !slip && !child
+            }
+            Lock.challengeArmed(this) && spec != null -> {
+                b.tvChallengeStatus.text = kindLine(spec) + "\n" + getString(R.string.challenge_armed, formatDay(spec.firstDay), formatEnd(spec))
+                b.btnStart.isVisible = false
+                b.btnExtend.isVisible = true
+                b.btnCancelArmed.isVisible = true
             }
             Lock.isFinished(this) -> {
                 b.tvChallengeStatus.text = getString(R.string.challenge_finished) + "\n\n" + getString(R.string.challenge_continue_hint)
-                b.btnStart.isVisible = false
-                b.btnContinueFilter.isVisible = true
-            }
-            !LockPolicy.canActivate(now) -> {
-                b.tvChallengeStatus.text = getString(R.string.challenge_over_not_started) + "\n\n" + getString(R.string.challenge_continue_hint)
-                b.btnStart.isVisible = false
+                b.btnStart.isVisible = true
+                b.btnStart.isEnabled = ready.canStart
                 b.btnContinueFilter.isVisible = true
             }
             else -> {
-                b.tvChallengeStatus.text = getString(if (allActive) R.string.challenge_ready else R.string.challenge_not_ready)
+                b.tvChallengeStatus.text = getString(if (ready.canStart) R.string.challenge_ready else R.string.challenge_not_ready)
                 b.btnStart.isVisible = true
-                b.btnStart.isEnabled = allActive
+                b.btnStart.isEnabled = ready.canStart
             }
         }
+    }
+
+    private fun kindLine(spec: ChallengeSpec): String = if (spec.kind == ChallengeKind.NNN) {
+        getString(R.string.challenge_info_nnn, spec.firstDay.year)
+    } else {
+        resources.getQuantityString(R.plurals.challenge_info_custom, spec.days, spec.days)
     }
 
     private fun renderFilter(now: Long) {
@@ -264,6 +446,12 @@ class MainActivity : AppCompatActivity() {
         }
         b.rowLockExtra.isVisible = false
         b.btnLock.isVisible = true
+        // Parental supervision streak (parent PIN filter only; visible on this device only).
+        b.tvSupervision.isVisible = type == Prefs.LOCK_PIN && Lock.pinConfigured(this)
+        if (b.tvSupervision.isVisible) {
+            val days = BadgeEngine.supervisionDays(this)
+            b.tvSupervision.text = resources.getQuantityString(R.plurals.supervision_days, days, days)
+        }
         when {
             type == Prefs.LOCK_TIME -> {
                 val until = Prefs.lockUntil(this)
@@ -359,25 +547,190 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    /**
+     * Start flow: readiness checklist (Always-on VPN only a soft warning with a typed override), trusted time, an optional
+     * offer of the recommended apps, then NNN preset or custom from–to dates, then the typed confirmation with the dates.
+     */
     private fun onStartChallenge() {
-        if (!Protections.allActive(this)) {
-            toast(R.string.challenge_not_ready)
+        val r = Protections.readiness(this)
+        if (!r.canStart) { showNotReady(r); return }
+        withOverride(r) { startNeedsTrustedTime() }
+    }
+
+    private fun startNeedsTrustedTime() {
+        if (TrustedTime.trustedNow(this) == null) {
+            Toast.makeText(this, R.string.trusted_time_needed, Toast.LENGTH_LONG).show()
+            TrustedTime.syncAsync(this, force = true) { ok -> if (ok) handler.post { if (!isFinishing) refresh() } }
             return
         }
+        if (!recommendedOffered && !(Prefs.challengeUsesFilterLists(this) && Prefs.appBlockingEnabled(this))) {
+            recommendedOffered = true
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.rec_offer_title)
+                .setMessage(R.string.rec_offer_text)
+                .setPositiveButton(R.string.btn_rec_choose) { _, _ ->
+                    startActivity(
+                        Intent(this, FilterSettingsActivity::class.java)
+                            .putExtra(FilterSettingsActivity.EXTRA_RECOMMENDED, true)
+                            .putExtra(FilterSettingsActivity.EXTRA_FOR_CHALLENGE, true)
+                    )
+                }
+                .setNegativeButton(R.string.btn_rec_skip) { _, _ -> chooseChallengeKind() }
+                .show()
+            return
+        }
+        chooseChallengeKind()
+    }
+
+    private fun today(zone: ZoneId): LocalDate = Instant.ofEpochMilli(TrustedTime.now(this)).atZone(zone).toLocalDate()
+
+    private fun chooseChallengeKind() {
+        val zone = ZoneId.systemDefault()
+        val today = today(zone)
+        if (!ChallengeSpec.nnnAvailable(today)) { pickCustomRange(zone); return }
+        val items = arrayOf(getString(R.string.start_choice_nnn, today.year), getString(R.string.start_choice_custom))
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.start_choose_title)
+            .setItems(items) { _, which -> if (which == 0) startNnn(today, zone) else pickCustomRange(zone) }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
+    }
+
+    private fun startNnn(today: LocalDate, zone: ZoneId) {
+        val spec = ChallengeSpec.nnn(today, zone)
+        if (spec.kind == ChallengeKind.NNN) { confirmStart(spec); return }
+        // No late NNN starters: a standard 30-day challenge pushed into December, without NNN badges.
+        val missed = ChallengeSpec.nnnMissedDays(today)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.nnn_late_title)
+            .setMessage(resources.getQuantityString(R.plurals.nnn_late_text, missed, missed, formatEnd(spec)))
+            .setPositiveButton(R.string.btn_continue) { _, _ -> confirmStart(spec) }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
+    }
+
+    private fun utcMillis(d: LocalDate) = d.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+    private fun utcDate(ms: Long): LocalDate = Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate()
+
+    /** In-app calendar: pick the first and the last day (device time zone). */
+    private fun pickCustomRange(zone: ZoneId) {
+        val today = today(zone)
+        val from = utcMillis(today)
+        val constraints = CalendarConstraints.Builder()
+            .setStart(from)
+            .setOpenAt(from)
+            .setValidator(CompositeDateValidator.allOf(listOf(
+                DateValidatorPointForward.from(from),
+                DateValidatorPointBackward.before(utcMillis(today.plusDays(ChallengeSpec.MAX_DAYS.toLong())) ),
+            )))
+            .build()
+        val picker = MaterialDatePicker.Builder.dateRangePicker()
+            .setTitleText(R.string.range_picker_title)
+            .setCalendarConstraints(constraints)
+            .setSelection(androidx.core.util.Pair(from, utcMillis(today.plusDays(6))))
+            .build()
+        picker.addOnPositiveButtonClickListener { sel ->
+            val first = sel.first ?: return@addOnPositiveButtonClickListener
+            val last = sel.second ?: first
+            val a = utcDate(first)
+            val z = utcDate(last)
+            when (ChallengeSpec.checkRange(a, z, today(zone))) {
+                ChallengeSpec.Companion.RangeCheck.OK -> confirmStart(ChallengeSpec.custom(a, z, zone))
+                ChallengeSpec.Companion.RangeCheck.TOO_LONG -> toast(R.string.range_too_long)
+                else -> toast(R.string.range_start_past)
+            }
+        }
+        picker.show(supportFragmentManager, "challenge_range")
+    }
+
+    private fun confirmStart(spec: ChallengeSpec) {
         confirmTyped(
             getString(R.string.confirm_title),
-            getString(R.string.confirm_text, getString(R.string.confirm_word)),
+            getString(R.string.confirm_text, getString(R.string.confirm_word), formatDay(spec.firstDay), formatEnd(spec)),
             R.string.btn_start_challenge,
         ) {
-            if (Lock.activate(this)) toast(R.string.challenge_started)
+            val r = Protections.readiness(this)
+            if (!r.canStart) { showNotReady(r); return@confirmTyped }
+            val now = TrustedTime.now(this)
+            if (Lock.activate(this, spec)) {
+                if (spec.startAt > now) toast(getString(R.string.challenge_armed_started, formatDay(spec.firstDay)))
+                else toast(R.string.challenge_started)
+            }
             refresh()
         }
     }
 
-    /** A confirmation that only enables its button after the user types the confirm word. */
-    private fun confirmTyped(title: String, message: String, positive: Int, onOk: () -> Unit) {
+    /** Moves the last day later (never earlier), within 365 days in total. */
+    private fun onExtend() {
+        val spec = Lock.spec(this) ?: return
+        val next = spec.lastDay.plusDays(1)
+        val max = spec.firstDay.plusDays(ChallengeSpec.MAX_DAYS - 1L)
+        if (next.isAfter(max)) { toast(R.string.extend_invalid); return }
+        val constraints = CalendarConstraints.Builder()
+            .setStart(utcMillis(next))
+            .setEnd(utcMillis(max))
+            .setOpenAt(utcMillis(next))
+            .setValidator(CompositeDateValidator.allOf(listOf(
+                DateValidatorPointForward.from(utcMillis(next)),
+                DateValidatorPointBackward.before(utcMillis(max) + 1),
+            )))
+            .build()
+        val picker = MaterialDatePicker.Builder.datePicker()
+            .setTitleText(R.string.extend_picker_title)
+            .setCalendarConstraints(constraints)
+            .setSelection(utcMillis(next))
+            .build()
+        picker.addOnPositiveButtonClickListener { sel ->
+            val newSpec = ChallengeSpec.extendedTo(spec, utcDate(sel))
+            if (!ChallengeSpec.canExtend(spec, newSpec.endAt, TrustedTime.now(this))) { toast(R.string.extend_invalid); return@addOnPositiveButtonClickListener }
+            MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.extend_title, formatDay(newSpec.lastDay)))
+                .setMessage(getString(R.string.extend_text, formatEnd(newSpec), formatEnd(spec)))
+                .setPositiveButton(R.string.btn_extend_challenge) { _, _ ->
+                    toast(if (Lock.extend(this, newSpec.endAt)) R.string.extend_done else R.string.extend_invalid)
+                    refresh()
+                }
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show()
+        }
+        picker.show(supportFragmentManager, "challenge_extend")
+    }
+
+    private fun onCancelArmed() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.btn_cancel_armed)
+            .setMessage(R.string.cancel_armed_text)
+            .setPositiveButton(R.string.btn_cancel_armed) { _, _ ->
+                if (Lock.cancelArmed(this)) toast(R.string.cancel_armed_done)
+                refresh()
+            }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
+    }
+
+    /** Honest, non-shaming self-report of a slip: protection stays on, only this run's clean-challenge badges are skipped. */
+    private fun onSelfReport() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.self_report_title)
+            .setMessage(R.string.self_report_text)
+            .setPositiveButton(R.string.self_report_confirm) { _, _ ->
+                if (Lock.reportSlip(this)) toast(R.string.self_report_done)
+                refresh()
+            }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
+    }
+
+    /** A confirmation that only enables its button after the user types one of [words] (default: the confirm word). */
+    private fun confirmTyped(
+        title: String,
+        message: String,
+        positive: Int,
+        words: List<String> = listOf(getString(R.string.confirm_word), getString(R.string.confirm_word_universal)),
+        onOk: () -> Unit,
+    ) {
         val input = EditText(this).apply {
-            hint = getString(R.string.confirm_word)
+            hint = words.first()
             isSingleLine = true
         }
         val box = LinearLayout(this).apply {
@@ -400,10 +753,7 @@ class MainActivity : AppCompatActivity() {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
                 override fun afterTextChanged(s: Editable?) {
-                    ok.isEnabled = SettingsGuard.confirmMatches(
-                        s.toString(),
-                        listOf(getString(R.string.confirm_word), getString(R.string.confirm_word_universal)),
-                    )
+                    ok.isEnabled = SettingsGuard.confirmMatches(s.toString(), words)
                 }
             })
         }
@@ -416,7 +766,7 @@ class MainActivity : AppCompatActivity() {
         if (filter == Prefs.isFilterMode(this)) return
         val target = if (filter) Prefs.MODE_FILTER else Prefs.MODE_CHALLENGE
         when {
-            Lock.challengeLocked(this) || Lock.timeLocked(this) -> toast(R.string.mode_locked)
+            Lock.challengeLocked(this) || Lock.challengeArmed(this) || Lock.timeLocked(this) -> toast(R.string.mode_locked)
             Lock.pinLocked(this) -> LockUi.askPin(this) { switchMode(target) }
             else -> switchMode(target)
         }
@@ -429,16 +779,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun chooseLock() {
-        if (!Protections.allActive(this)) {
-            toast(R.string.lock_needs_protections)
-            return
+        val r = Protections.readiness(this)
+        if (!r.canStart) { showNotReady(r); return }
+        withOverride(r) {
+            val items = arrayOf(getString(R.string.lock_choice_time), getString(R.string.lock_choice_pin))
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.lock_choose_title)
+                .setItems(items) { _, which -> if (which == 0) pickTimeLock() else setUpPin() }
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show()
         }
-        val items = arrayOf(getString(R.string.lock_choice_time), getString(R.string.lock_choice_pin))
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.lock_choose_title)
-            .setItems(items) { _, which -> if (which == 0) pickTimeLock() else setUpPin() }
-            .setNegativeButton(R.string.btn_cancel, null)
-            .show()
     }
 
     private fun setUpPin() {
@@ -615,12 +965,13 @@ class MainActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- calendar
 
     private fun renderCalendar() {
-        val zone = LockPolicy.ZONE
+        val spec = Lock.spec(this)
+        val zone = ChallengeStats.zone(this)
         val today = Instant.ofEpochMilli(TrustedTime.now(this)).atZone(zone).toLocalDate()
-        val activatedAt = Prefs.lockActivatedAt(this)
-        val start = if (activatedAt > 0) Instant.ofEpochMilli(activatedAt).atZone(zone).toLocalDate() else null
+        val from = ChallengeStats.countFrom(this)
+        val start = spec?.firstDay
         val all = AttemptLog.readAll(this)
-        val events = if (activatedAt > 0) all.filter { it.time >= activatedAt } else emptyList()
+        val events = if (from > 0) all.filter { it.time >= from } else emptyList()
         // Day counts survive the privacy clean-up (aggregated), the details do not.
         val counts = ChallengeStats.dayCounts(this, all)
         val perDay = counts.filterValues { it.attempts > 0 }.mapValues { it.value.attempts }
@@ -628,7 +979,7 @@ class MainActivity : AppCompatActivity() {
 
         val grid = b.calendarGrid
         grid.removeAllViews()
-        val months = LockPolicy.CHALLENGE.months
+        val months = spec?.toChallenge()?.months ?: listOf(YearMonth.from(today))
         val allCells = ArrayList<DayCell>()
         val monthFmt = DateTimeFormatter.ofPattern("LLLL yyyy", locale())
         for (ym in months) {
@@ -640,7 +991,7 @@ class MainActivity : AppCompatActivity() {
                     setPadding(0, dp(8), 0, dp(4))
                 })
             }
-            val cells = CalendarLogic.buildMonth(ym, start, today, perDay, warnPerDay)
+            val cells = CalendarLogic.buildMonth(ym, start, today, perDay, warnPerDay, spec?.lastDay)
             allCells += cells
             val header = row()
             resources.getStringArray(R.array.weekdays_short).forEach { d ->
@@ -712,7 +1063,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showDay(cell: DayCell, events: List<AttemptLog.Attempt>, count: DayCount?) {
-        val zone = LockPolicy.ZONE
+        val zone = ChallengeStats.zone(this)
         val dayList = events.filter { Instant.ofEpochMilli(it.time).atZone(zone).toLocalDate() == cell.date }
         val locale = locale()
         val title = cell.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale))
@@ -766,11 +1117,17 @@ class MainActivity : AppCompatActivity() {
                 getString(R.string.ev_safe_mode_now)
             }
             Events.DOWN -> {
-                val comp = getString(if (p[0] == Events.COMP_VPN) R.string.comp_vpn else R.string.comp_accessibility)
+                val comp = getString(
+                    when (p[0]) {
+                        Events.COMP_VPN -> R.string.comp_vpn
+                        Events.COMP_PRIVATE_DNS -> R.string.comp_private_dns
+                        else -> R.string.comp_accessibility
+                    }
+                )
                 val v = p.getOrNull(2)?.toLongOrNull()
                 when {
                     v == null -> getString(R.string.ev_down_generic, comp)
-                    p[1] == "off" -> getString(R.string.ev_down_off, comp, Instant.ofEpochMilli(v).atZone(LockPolicy.ZONE).format(fmt))
+                    p[1] == "off" -> getString(R.string.ev_down_off, comp, Instant.ofEpochMilli(v).atZone(ChallengeStats.zone(this)).format(fmt))
                     else -> getString(R.string.ev_down_on, comp, span(v))
                 }
             }
@@ -789,8 +1146,16 @@ class MainActivity : AppCompatActivity() {
         resources.getQuantityString(R.plurals.duration_minutes, minutes, minutes),
     )
 
-    private fun formatDateTime(ms: Long): String = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault())
+    private fun formatDateTime(ms: Long, zone: ZoneId = ZoneId.systemDefault()): String = Instant.ofEpochMilli(ms).atZone(zone)
         .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale()))
+
+    private fun formatDay(d: LocalDate): String = d.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale()))
+
+    /** The last minute of the run (e.g. "Nov 30, 2026, 23:59"), with its zone if it is not the device's. */
+    private fun formatEnd(spec: ChallengeSpec): String {
+        val s = formatDateTime(spec.endAt - 60_000L, spec.zone)
+        return if (spec.zone.normalized() == ZoneId.systemDefault().normalized()) s else "$s (${spec.zone.id})"
+    }
 
     private fun locale(): Locale = resources.configuration.locales[0] ?: Locale.getDefault()
     private fun color(id: Int) = ContextCompat.getColor(this, id)

@@ -82,8 +82,14 @@ object Diagnostics {
         }
     } else {
         val at = Prefs.lockActivatedAt(c)
-        if (at <= 0) "challenge not started"
-        else "challenge started ${fmt(at)}, ${if (Lock.challengeLocked(c)) "locked" else "not locked"}"
+        val s = Prefs.challengeSpec(c)
+        if (at <= 0 || s == null) "challenge not started"
+        else "challenge (${s.kind.id}, ${s.days} days, ${s.zone.id}) started ${fmt(at)}, " +
+            when {
+                Lock.challengeArmed(c) -> "armed until ${fmt(s.startAt)}"
+                Lock.challengeLocked(c) -> "locked until ${fmt(s.endAt)}"
+                else -> "not locked"
+            }
     }
 
     private fun privateDns(c: Context): String {

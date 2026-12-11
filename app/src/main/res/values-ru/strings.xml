@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subtitle">No Nut November 2026 — держись, день за днём.</string>
+    <string name="subtitle">Держись, день за днём.</string>
     <string name="card_challenge">Челлендж</string>
     <string name="card_protections">Защита</string>
-    <string name="card_calendar">Ноябрь 2026</string>
+    <string name="card_calendar">Календарь челленджа</string>
     <string name="card_tips">Советы против лазеек</string>
     <string name="prot_vpn">DNS-фильтр (локальный VPN)</string>
     <string name="prot_accessibility">Блокировщик приложений</string>
@@ -28,14 +28,13 @@
     <string name="btn_ok">ОК</string>
     <string name="btn_home">На главный экран</string>
     <string name="challenge_not_ready">Челлендж ещё не начат. Включи все три вида защиты (DNS-фильтр, блокировщик приложений, защиту от удаления), и тогда его можно будет начать.</string>
-    <string name="challenge_ready">Вся защита включена. Когда будешь готов, начни челлендж — после этого защиту нельзя будет выключить до 30 ноября, 23:59.</string>
-    <string name="challenge_locked">🔒 Челлендж идёт. Защита заблокирована до 30 ноября 2026 г., 23:59 (по времени Будапешта).\nОсталось: %1$s.</string>
+    <string name="challenge_ready">Вся защита включена. Когда будешь готов, начни челлендж – No Nut November или на свои даты. После этого его нельзя выключить до конца последнего дня.</string>
+    <string name="challenge_locked">🔒 Челлендж идёт. Защита заблокирована до %2$s.\nОсталось: %1$s.</string>
     <string name="challenge_finished">🏁 Челлендж завершён, поздравляю! Всё разблокировано: можно выключить защиту и удалить приложение.</string>
-    <string name="challenge_over_not_started">Период челленджа (ноябрь 2026) закончился.</string>
     <string name="challenge_started">Челлендж начался. Вперёд! 💪</string>
     <string name="confirm_title">Точно начать?</string>
     <string name="confirm_word">Я СПРАВЛЮСЬ</string>
-    <string name="confirm_text">После начала челленджа и до 30 ноября 2026 г., 23:59 (по времени Будапешта):\n\n• DNS-фильтр, блокировщик приложений и защиту от удаления нельзя будет выключить,\n• приложение нельзя будет удалить,\n• страницы настройки PBlock в приложении «Настройки» будут заблокированы.\n\nПосле этого всё разблокируется автоматически.\n\nЕсли ты уверен, введи: %1$s</string>
+    <string name="confirm_text">После старта, с %2$s до %3$s:\n\n• DNS-фильтр, блокировщик приложений и защиту от удаления нельзя будет выключить,\n• приложение нельзя будет удалить,\n• страницы настройки PBlock в приложении «Настройки» будут заблокированы.\n\nПосле этого всё разблокируется автоматически. Во время челленджа его можно продлить, но нельзя сократить.\n\nЕсли ты уверен, введи: %1$s</string>
     <string name="acc_guide_title">Включение блокировщика приложений</string>
     <string name="acc_guide_text">Чтобы блокировать Brave, X и Telegram, PBlock должен работать как служба специальных возможностей.\n\n1. Нажми «Открыть настройки».\n2. В разделе «Установленные приложения» / «Скачанные приложения» найди «Защита PBlock».\n3. Включи её и разреши доступ.\n\nЕсли переключатель неактивен («Ограниченная настройка»): Настройки › Приложения › PBlock › меню ⋮ › «Разрешить ограниченные настройки», затем попробуй снова.\n\nPBlock не собирает и не отправляет никаких данных: он только следит, какое приложение открыто на экране.</string>
     <string name="always_on_title">Постоянная VPN</string>
@@ -43,7 +42,7 @@
     <string name="admin_explanation">Как администратор устройства PBlock не даёт удалить себя во время челленджа. Других разрешений он не запрашивает.</string>
     <string name="admin_description">Не даёт удалить PBlock, пока действует блокировка.</string>
     <string name="admin_disable_warning">Если отключить это, PBlock можно будет удалить.</string>
-    <string name="admin_disable_warning_locked">Челлендж ещё идёт! Если отключишь это сейчас, ты сдашься в No Nut November. Ты уверен? Лучше вернись назад. 💪</string>
+    <string name="admin_disable_warning_locked">Челлендж ещё идёт! Если отключишь это сейчас, ты сдашься. Ты уверен? Лучше вернись назад. 💪</string>
     <string name="toast_settings_locked">PBlock: эта настройка заблокирована до конца челленджа. 💪</string>
     <string name="vpn_consent_denied">Для DNS-фильтра нужно разрешить VPN-подключение.</string>
     <string name="settings_not_found">Не удалось открыть настройки.</string>
@@ -59,7 +58,7 @@
     <string name="tips_text">• Chrome: Настройки › Конфиденциальность и безопасность › «Использовать безопасный DNS» → ВЫКЛЮЧИ, иначе Chrome сможет обойти фильтр.\n• Firefox, Edge, Opera и другие браузеры: выключи «DNS через HTTPS» / «Безопасный DNS» и встроенные VPN.\n• Персональный DNS-сервер: Настройки › Сеть и интернет › Персональный DNS-сервер — «Автоматически» или «Отключено».\n• Помимо списка блокировки фильтр использует семейный DNS Cloudflare (1.1.1.3), который отсеивает и другие сайты для взрослых.</string>
     <string name="app_generic">Это приложение</string>
     <string name="blocked_title">Приложение %1$s заблокировано</string>
-    <string name="blocked_text">No Nut November: это приложение заблокировано на время челленджа. Держись, ты справишься! 💪</string>
+    <string name="blocked_text">Это приложение заблокировано на время челленджа. Держись, ты справишься! 💪</string>
     <string name="accessibility_label">Защита PBlock</string>
     <string name="accessibility_description">Блокирует открытие выбранных тобой приложений (во время челленджа – Brave, X и Telegram) и, пока действует блокировка, не даёт отключить PBlock. PBlock не собирает и не отправляет данные.</string>
     <string name="version_fmt">Версия %1$s%2$s</string>
@@ -229,7 +228,7 @@
     </plurals>
     <!-- v0.4.0 -->
     <string name="subtitle_filter">Фильтр контента – более чистый интернет в любое время года.</string>
-    <string name="mode_challenge">No Nut November</string>
+    <string name="mode_challenge">Челлендж</string>
     <string name="mode_filter">Фильтр контента</string>
     <string name="mode_locked">Действует блокировка, режим сейчас нельзя сменить.</string>
     <string name="challenge_continue_hint">PBlock может защищать тебя и дальше: переключись в режим «Фильтр контента». Календарь останется доступным.</string>
@@ -293,7 +292,7 @@
     <string name="log_title">Журнал</string>
     <string name="log_empty">Журнал пуст.</string>
     <string name="log_hard_moment">Открыт «Трудный момент»</string>
-    <string name="card_calendar_history">No Nut November 2026 – история</string>
+    <string name="card_calendar_history">История челленджа</string>
     <string name="filter_settings_title">Настройки фильтра</string>
     <string name="btn_back">Назад</string>
     <string name="fs_dns_title">Фильтр сайтов (DNS)</string>
@@ -430,5 +429,161 @@
         <item quantity="few">Заблокировать %1$d приложения?</item>
         <item quantity="many">Заблокировать %1$d приложений?</item>
         <item quantity="other">Заблокировать %1$d приложения?</item>
+    </plurals>
+    <!-- v0.6.0: custom-length challenges, readiness, badges, child-lock view -->
+    <string name="subtitle_child">Фильтр контента – более безопасный интернет на этом устройстве.</string>
+    <string name="card_readiness">Перед стартом</string>
+    <string name="rd_vpn">DNS-фильтр включён</string>
+    <string name="rd_accessibility">Блокировщик приложений включён</string>
+    <string name="rd_admin">Защита от удаления включена</string>
+    <string name="rd_lockdown">«Блокировать соединения без VPN» выключено (иначе не будет интернета)</string>
+    <string name="rd_private_dns">Нет своего провайдера частного DNS (он обходит фильтр)</string>
+    <string name="rd_always_on">Постоянная VPN (рекомендуется)</string>
+    <string name="rd_blocked">Сначала исправь пункты с ✖, потом можно начинать.</string>
+    <string name="rd_soft">Можно начинать. Рекомендуется постоянная VPN, чтобы фильтр сам восстанавливался после перезагрузки; без неё нужно будет подтвердить старт.</string>
+    <string name="rd_all_ok">Всё готово.</string>
+    <string name="rd_blocked_title">Ещё не готово</string>
+    <string name="override_title">Начать без постоянной VPN?</string>
+    <string name="override_text">Постоянная VPN не настроена. Без неё DNS-фильтр может не включиться сам после перезагрузки или сбоя (если он останется выключенным, PBlock запишет это в журнал).\n\nЧтобы всё равно начать, введи: %1$s</string>
+    <string name="override_word">ВСЁ РАВНО НАЧАТЬ</string>
+    <string name="btn_start_anyway">Всё равно начать</string>
+    <string name="trusted_time_needed">Чтобы начать, PBlock должен проверить дату через интернет. Подключись к интернету и попробуй ещё раз через минуту.</string>
+    <string name="rec_offer_title">Заблокировать и другие браузеры и соцсети?</string>
+    <string name="rec_offer_text">По желанию. Другие браузеры могут обходить DNS-фильтр через собственный защищённый DNS, а в некоторых соцсетях есть контент для взрослых. Можно выбрать из рекомендуемых приложений, установленных на этом телефоне; ничего не выбрано заранее. Затем снова нажми «Начать».</string>
+    <string name="btn_rec_choose">Выбрать приложения</string>
+    <string name="btn_rec_skip">Пропустить</string>
+    <string name="start_choose_title">Выбери челлендж</string>
+    <string name="start_choice_nnn">No Nut November %1$d (1–30 ноября)</string>
+    <string name="start_choice_custom">Свои даты – выбрать в календаре</string>
+    <string name="range_picker_title">Челлендж: с – по</string>
+    <string name="range_start_past">Первый день не может быть в прошлом.</string>
+    <string name="range_too_long">Челлендж может длиться не более 365 дней.</string>
+    <string name="nnn_late_title">Позднее начало</string>
+    <string name="btn_continue">Продолжить</string>
+    <string name="challenge_armed">⏳ Взведён: челлендж начнётся сам %1$s в 00:00 и продлится до %2$s. До старта его ещё можно отменить.</string>
+    <string name="challenge_armed_started">Челлендж взведён. Он начнётся сам %1$s. 💪</string>
+    <string name="btn_cancel_armed">Отменить взведённый челлендж</string>
+    <string name="cancel_armed_text">Челлендж ещё не начался. Отменить? Новый можно начать в любое время.</string>
+    <string name="cancel_armed_done">Взведённый челлендж отменён.</string>
+    <string name="challenge_info_nnn">No Nut November %1$d</string>
+    <string name="btn_extend_challenge">Продлить челлендж</string>
+    <string name="extend_picker_title">Новый последний день</string>
+    <string name="extend_title">Продлить до %1$s?</string>
+    <string name="extend_text">Челлендж закончится %1$s вместо %2$s. Сократить его потом будет нельзя.</string>
+    <string name="extend_done">Челлендж продлён. 💪</string>
+    <string name="extend_invalid">Выбери более поздний день (всего не более 365 дней).</string>
+    <string name="btn_self_report">Я сорвался – честно отметить</string>
+    <string name="self_report_title">Спасибо за честность</string>
+    <string name="self_report_text">Если что-то проскочило – например, пока защита не работала – и ты сделал то, чего хотел избежать, можно отметить это здесь.\n\nЗащита остаётся включённой, челлендж продолжается. Это лишь значит, что значки за чистый челлендж в этот раз выданы не будут. Срыв – не конец: каждый следующий день по-прежнему важен.</string>
+    <string name="self_report_confirm">Отметить</string>
+    <string name="self_report_done">Отмечено. Продолжай – сегодня новый день. 🌿</string>
+    <string name="self_report_note">В этом челлендже ты отметил срыв. Защита по-прежнему включена – продолжай, каждый день важен.</string>
+    <string name="card_badges">Значки</string>
+    <string name="badges_title">Значки</string>
+    <string name="btn_badges">Посмотреть значки</string>
+    <string name="badges_intro">Значки остаются с тобой, даже когда челлендж или контроль заканчивается. Они хранятся только на этом телефоне и никуда не отправляются.</string>
+    <string name="badges_none">Значков пока нет – первый ближе, чем кажется. 🌱</string>
+    <string name="badges_cat_empty">Пока пусто.</string>
+    <string name="badges_cat_nnn">No Nut November</string>
+    <string name="badges_cat_custom">Свои челленджи</string>
+    <string name="badges_cat_sup">Под защитой</string>
+    <string name="badges_cat_hm">Трудный момент</string>
+    <string name="badges_cat_relax">Расслабление</string>
+    <string name="relax_title">Расслабление</string>
+    <string name="btn_relaxation">🌿 Расслабление</string>
+    <string name="relax_intro">Удели себе полторы минуты. Дыши медленно вместе с кругом: вдох, задержка, выдох, задержка.</string>
+    <string name="badges_next_fmt">Следующая цель: %1$s</string>
+    <string name="badges_new_footer">Отлично. Продолжай в своём темпе.</string>
+    <string name="badge_earned_on">Получен %1$s</string>
+    <string name="badge_nnn_w1">Бронзовая искра</string>
+    <string name="badge_nnn_w2">Серебряная стойкость</string>
+    <string name="badge_nnn_w3">Золотой фокус</string>
+    <string name="badge_custom_done">Слово сдержано</string>
+    <string name="badge_custom_w1">Стабильная неделя</string>
+    <string name="badge_custom_w2">Двухнедельный фокус</string>
+    <string name="badge_custom_m1">Мастер месяца</string>
+    <string name="badge_custom_m3">Легенда квартала</string>
+    <string name="badge_sup_3">Безопасный старт</string>
+    <string name="badge_sup_7">Защищённая неделя</string>
+    <string name="badge_sup_14">Две недели под защитой</string>
+    <string name="badge_sup_30">Месяц под охраной</string>
+    <string name="badge_hm_1">Первый глубокий вдох</string>
+    <string name="badge_hm_5">Спокойный ум</string>
+    <string name="badge_hm_10">Ровный ритм</string>
+    <string name="badge_hm_25">Мастер спокойствия</string>
+    <string name="badge_desc_nnn_week">Неделя %1$d No Nut November пройдена</string>
+    <string name="badge_desc_nnn_full">Весь No Nut November пройден</string>
+    <string name="badge_desc_custom_done">Свой челлендж пройден</string>
+    <string name="setting_child_lock">Детский режим</string>
+    <string name="child_lock_auto">Автоматически (включается при родительском PIN в режиме фильтра контента)</string>
+    <string name="child_lock_on">Вкл.</string>
+    <string name="child_lock_off">Выкл.</string>
+    <string name="child_lock_forced">Вкл. – установлено приложение родительского контроля (Family Link / Family Safety)</string>
+    <string name="comp_private_dns">Частный DNS (свой провайдер)</string>
+    <string name="btn_recommended_apps">Рекомендуемые приложения (браузеры, соцсети)…</string>
+    <string name="rec_title">Рекомендуемые приложения</string>
+    <string name="rec_note">Ничего не выбрано заранее – выбирай только то, что нужно.\n\nБраузеры предлагаются потому, что у многих есть собственный «защищённый DNS» (DNS over HTTPS) или встроенный VPN, которые PBlock не может фильтровать. Можно отключить это в самом браузере, но надёжнее заблокировать браузер.\n\nПоказываются только приложения, установленные на этом телефоне. Для важных приложений будет обычное предупреждение, а добавленное можно вернуть в течение 15 минут.</string>
+    <string name="rec_group_browsers">браузер</string>
+    <string name="rec_group_social">соцсеть</string>
+    <string name="rec_none">Ни одно из рекомендуемых приложений не установлено, или они уже в твоём списке.</string>
+    <plurals name="nnn_late_text">
+        <item quantity="one">Ты начинаешь с опозданием на %1$d день. Строго говоря, позднего старта в No Nut November не бывает, поэтому это будет обычный 30-дневный челлендж воздержания (конец: %2$s). Он засчитывается в значки своих челленджей, а значки NNN с ним получить нельзя.</item>
+        <item quantity="few">Ты начинаешь с опозданием на %1$d дня. Строго говоря, позднего старта в No Nut November не бывает, поэтому это будет обычный 30-дневный челлендж воздержания (конец: %2$s). Он засчитывается в значки своих челленджей, а значки NNN с ним получить нельзя.</item>
+        <item quantity="many">Ты начинаешь с опозданием на %1$d дней. Строго говоря, позднего старта в No Nut November не бывает, поэтому это будет обычный 30-дневный челлендж воздержания (конец: %2$s). Он засчитывается в значки своих челленджей, а значки NNN с ним получить нельзя.</item>
+        <item quantity="other">Ты начинаешь с опозданием на %1$d дня. Строго говоря, позднего старта в No Nut November не бывает, поэтому это будет обычный 30-дневный челлендж воздержания (конец: %2$s). Он засчитывается в значки своих челленджей, а значки NNN с ним получить нельзя.</item>
+    </plurals>
+    <plurals name="challenge_info_custom">
+        <item quantity="one">Свой челлендж, %1$d день</item>
+        <item quantity="few">Свой челлендж, %1$d дня</item>
+        <item quantity="many">Свой челлендж, %1$d дней</item>
+        <item quantity="other">Свой челлендж, %1$d дня</item>
+    </plurals>
+    <plurals name="badges_count">
+        <item quantity="one">Получен %1$d значок</item>
+        <item quantity="few">Получено %1$d значка</item>
+        <item quantity="many">Получено %1$d значков</item>
+        <item quantity="other">Получено %1$d значка</item>
+    </plurals>
+    <plurals name="badges_new_title">
+        <item quantity="one">%1$d новый значок! 🎉</item>
+        <item quantity="few">%1$d новых значка! 🎉</item>
+        <item quantity="many">%1$d новых значков! 🎉</item>
+        <item quantity="other">%1$d новых значка! 🎉</item>
+    </plurals>
+    <plurals name="badge_desc_custom_len">
+        <item quantity="one">Пройден челлендж не менее %1$d дня</item>
+        <item quantity="few">Пройден челлендж не менее %1$d дней</item>
+        <item quantity="many">Пройден челлендж не менее %1$d дней</item>
+        <item quantity="other">Пройден челлендж не менее %1$d дней</item>
+    </plurals>
+    <plurals name="badge_desc_sup">
+        <item quantity="one">%1$d день подряд под защитой</item>
+        <item quantity="few">%1$d дня подряд под защитой</item>
+        <item quantity="many">%1$d дней подряд под защитой</item>
+        <item quantity="other">%1$d дня подряд под защитой</item>
+    </plurals>
+    <plurals name="badge_desc_hm">
+        <item quantity="one">%1$d завершённое дыхательное упражнение</item>
+        <item quantity="few">%1$d завершённых дыхательных упражнения</item>
+        <item quantity="many">%1$d завершённых дыхательных упражнений</item>
+        <item quantity="other">%1$d завершённых дыхательных упражнения</item>
+    </plurals>
+    <plurals name="hm_completed">
+        <item quantity="one">Завершённых дыхательных упражнений: %1$d</item>
+        <item quantity="few">Завершённых дыхательных упражнений: %1$d</item>
+        <item quantity="many">Завершённых дыхательных упражнений: %1$d</item>
+        <item quantity="other">Завершённых дыхательных упражнений: %1$d</item>
+    </plurals>
+    <plurals name="hm_next_badge">
+        <item quantity="one">Следующий значок: %1$s – ещё %2$d упражнение</item>
+        <item quantity="few">Следующий значок: %1$s – ещё %2$d упражнения</item>
+        <item quantity="many">Следующий значок: %1$s – ещё %2$d упражнений</item>
+        <item quantity="other">Следующий значок: %1$s – ещё %2$d упражнения</item>
+    </plurals>
+    <plurals name="supervision_days">
+        <item quantity="one">🛡 Под защитой: %1$d день подряд</item>
+        <item quantity="few">🛡 Под защитой: %1$d дня подряд</item>
+        <item quantity="many">🛡 Под защитой: %1$d дней подряд</item>
+        <item quantity="other">🛡 Под защитой: %1$d дня подряд</item>
     </plurals>
 </resources>

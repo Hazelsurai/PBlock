@@ -34,12 +34,14 @@ object CalendarLogic {
         today: LocalDate,
         attemptsPerDay: Map<LocalDate, Int>,
         warningsPerDay: Map<LocalDate, Int> = emptyMap(),
+        challengeLastDay: LocalDate? = null,
     ): List<DayCell> =
         (1..ym.lengthOfMonth()).map { d ->
             val date = ym.atDay(d)
             val attempts = attemptsPerDay[date] ?: 0
             val warnings = warningsPerDay[date] ?: 0
-            val inChallenge = challengeStart != null && !date.isBefore(challengeStart)
+            val inChallenge = challengeStart != null && !date.isBefore(challengeStart) &&
+                (challengeLastDay == null || !date.isAfter(challengeLastDay))
             val mark = when {
                 !inChallenge -> DayMark.NONE
                 date.isAfter(today) -> DayMark.NONE
@@ -62,6 +64,10 @@ object CalendarLogic {
         while (byDate[d]?.mark == DayMark.STAR) { n++; d = d.minusDays(1) }
         return n
     }
+
+    /** Days with a warning (WARN) within [from]..[to] inclusive. */
+    fun warnDaysIn(warningsPerDay: Map<LocalDate, Int>, from: LocalDate, to: LocalDate): Int =
+        warningsPerDay.count { (d, n) -> n > 0 && !d.isBefore(from) && !d.isAfter(to) }
 
     /** Calendar days left until the lock ends (today included), 0 afterwards. */
     fun daysRemaining(today: LocalDate, challenge: Challenge = LockPolicy.CHALLENGE): Int =

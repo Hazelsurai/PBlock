@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subtitle">No Nut November 2026 – firme, um dia de cada vez.</string>
+    <string name="subtitle">Firme, um dia de cada vez.</string>
     <string name="card_challenge">Desafio</string>
     <string name="card_protections">Proteções</string>
-    <string name="card_calendar">Novembro de 2026</string>
+    <string name="card_calendar">Calendário do desafio</string>
     <string name="card_tips">Dicas contra brechas</string>
     <string name="prot_vpn">Filtro DNS (VPN local)</string>
     <string name="prot_accessibility">Bloqueador de apps</string>
@@ -28,14 +28,13 @@
     <string name="btn_ok">OK</string>
     <string name="btn_home">Voltar à tela inicial</string>
     <string name="challenge_not_ready">O desafio ainda não começou. Ative as três proteções (filtro DNS, bloqueador de apps, proteção contra desinstalação) e depois você poderá iniciá-lo.</string>
-    <string name="challenge_ready">Todas as proteções estão ativas. Quando estiver pronto, inicie o desafio – depois disso não será possível desativá-lo até 30 de novembro, 23:59.</string>
-    <string name="challenge_locked">🔒 O desafio está em andamento. As proteções estão bloqueadas até 30 de novembro de 2026, 23:59 (horário de Budapeste).\nTempo restante: %1$s.</string>
+    <string name="challenge_ready">Todas as proteções estão ativas. Quando estiver pronto, inicie um desafio – o No Nut November ou com suas próprias datas. Depois disso, ele não pode ser desativado até o fim do último dia.</string>
+    <string name="challenge_locked">🔒 O desafio está em andamento. As proteções estão bloqueadas até %2$s.\nTempo restante: %1$s.</string>
     <string name="challenge_finished">🏁 O desafio terminou, parabéns! Tudo foi desbloqueado: você pode desativar as proteções e desinstalar o app.</string>
-    <string name="challenge_over_not_started">O período do desafio de novembro de 2026 terminou.</string>
     <string name="challenge_started">O desafio começou. Vai com tudo! 💪</string>
     <string name="confirm_title">Tem certeza?</string>
     <string name="confirm_word">EU ME COMPROMETO</string>
-    <string name="confirm_text">Depois de iniciar o desafio, até 30 de novembro de 2026, 23:59 (horário de Budapeste):\n\n• o filtro DNS, o bloqueador de apps e a proteção contra desinstalação não poderão ser desativados,\n• o app não poderá ser desinstalado,\n• as páginas do PBlock no app Configurações ficarão bloqueadas.\n\nDepois disso, tudo é desbloqueado automaticamente.\n\nSe tiver certeza, digite: %1$s</string>
+    <string name="confirm_text">Depois de iniciar, de %2$s até %3$s:\n\n• o filtro DNS, o bloqueador de apps e a proteção contra desinstalação não poderão ser desativados,\n• o app não poderá ser desinstalado,\n• as páginas do PBlock no app Configurações ficarão bloqueadas.\n\nDepois disso, tudo é desbloqueado automaticamente. Durante o desafio você pode estendê-lo, mas não encurtá-lo.\n\nSe tiver certeza, digite: %1$s</string>
     <string name="acc_guide_title">Ativar o bloqueador de apps</string>
     <string name="acc_guide_text">Para bloquear o Brave, o X e o Telegram, o PBlock precisa funcionar como um serviço de acessibilidade.\n\n1. Toque em “Abrir configurações”.\n2. Em “Apps instalados” / “Apps baixados”, encontre “Proteção PBlock”.\n3. Ative e permita.\n\nSe a chave estiver cinza (“Configuração restrita”): Configurações › Apps › PBlock › menu ⋮ › “Permitir configurações restritas” e tente de novo.\n\nO PBlock não coleta nem envia nenhum dado: ele só observa qual app está em primeiro plano.</string>
     <string name="always_on_title">VPN sempre ativa</string>
@@ -43,7 +42,7 @@
     <string name="admin_explanation">Como app de administrador do dispositivo, o PBlock impede que seja desinstalado durante o desafio. Ele não pede nenhuma outra permissão.</string>
     <string name="admin_description">Impede que o PBlock seja desinstalado enquanto um bloqueio estiver ativo.</string>
     <string name="admin_disable_warning">Se você desativar isso, o PBlock poderá ser desinstalado.</string>
-    <string name="admin_disable_warning_locked">O desafio ainda está em andamento! Se você desativar isso agora, estará desistindo do No Nut November. Tem certeza? Melhor voltar. 💪</string>
+    <string name="admin_disable_warning_locked">O desafio ainda está em andamento! Se você desativar isso agora, estará desistindo do desafio. Tem certeza? Melhor voltar. 💪</string>
     <string name="toast_settings_locked">PBlock: esta configuração está bloqueada até o fim do desafio. 💪</string>
     <string name="vpn_consent_denied">O filtro DNS precisa que a conexão VPN seja permitida.</string>
     <string name="settings_not_found">Não foi possível abrir as configurações.</string>
@@ -59,7 +58,7 @@
     <string name="tips_text">• Chrome: Configurações › Privacidade e segurança › “Usar DNS seguro” → DESATIVE, senão o Chrome pode contornar o filtro.\n• Firefox, Edge, Opera e outros navegadores: desative “DNS sobre HTTPS” / “DNS seguro” e qualquer VPN integrada.\n• DNS particular: Configurações › Rede e Internet › DNS particular deve estar em “Automático” ou “Desativado”.\n• Além da lista de bloqueio, o filtro também usa o DNS familiar da Cloudflare (1.1.1.3), que bloqueia ainda mais sites adultos.</string>
     <string name="app_generic">Este app</string>
     <string name="blocked_title">%1$s está bloqueado</string>
-    <string name="blocked_text">No Nut November: este app está bloqueado durante o desafio. Aguenta firme, você consegue! 💪</string>
+    <string name="blocked_text">Este app está bloqueado durante o desafio. Aguenta firme, você consegue! 💪</string>
     <string name="accessibility_label">Proteção PBlock</string>
     <string name="accessibility_description">Bloqueia a abertura dos apps que você escolher (durante o desafio: Brave, X e Telegram) e, enquanto um bloqueio estiver ativo, impede que o PBlock seja desligado. O PBlock não coleta nem envia dados.</string>
     <string name="version_fmt">Versão %1$s%2$s</string>
@@ -213,7 +212,7 @@
     </plurals>
     <!-- v0.4.0 -->
     <string name="subtitle_filter">Filtro de conteúdo – uma internet mais limpa, em qualquer época do ano.</string>
-    <string name="mode_challenge">No Nut November</string>
+    <string name="mode_challenge">Desafio</string>
     <string name="mode_filter">Filtro de conteúdo</string>
     <string name="mode_locked">Um bloqueio está ativo, não é possível trocar de modo agora.</string>
     <string name="challenge_continue_hint">O PBlock pode continuar protegendo você: mude para o modo Filtro de conteúdo. Seu calendário continua visível.</string>
@@ -277,7 +276,7 @@
     <string name="log_title">Registro de atividade</string>
     <string name="log_empty">O registro está vazio.</string>
     <string name="log_hard_moment">Momento difícil aberto</string>
-    <string name="card_calendar_history">No Nut November 2026 – histórico</string>
+    <string name="card_calendar_history">Histórico do desafio</string>
     <string name="filter_settings_title">Configurações do filtro</string>
     <string name="btn_back">Voltar</string>
     <string name="fs_dns_title">Filtro de sites (DNS)</string>
@@ -405,5 +404,151 @@
         <item quantity="one">Bloquear %1$d app?</item>
         <item quantity="many">Bloquear %1$d apps?</item>
         <item quantity="other">Bloquear %1$d apps?</item>
+    </plurals>
+    <!-- v0.6.0: custom-length challenges, readiness, badges, child-lock view -->
+    <string name="subtitle_child">Filtro de conteúdo – uma internet mais segura neste aparelho.</string>
+    <string name="card_readiness">Antes de começar</string>
+    <string name="rd_vpn">Filtro DNS ligado</string>
+    <string name="rd_accessibility">Bloqueador de apps ligado</string>
+    <string name="rd_admin">Proteção contra desinstalação ligada</string>
+    <string name="rd_lockdown">“Bloquear conexões sem VPN” desligado (senão fica sem internet)</string>
+    <string name="rd_private_dns">Sem provedor de DNS privado personalizado (ele contornaria o filtro)</string>
+    <string name="rd_always_on">VPN sempre ativa (recomendado)</string>
+    <string name="rd_blocked">Corrija primeiro os itens com ✖, depois você pode começar.</string>
+    <string name="rd_soft">Você pode começar. A VPN sempre ativa é recomendada para o filtro voltar sozinho após reiniciar; sem ela, será pedida uma confirmação.</string>
+    <string name="rd_all_ok">Tudo pronto.</string>
+    <string name="rd_blocked_title">Ainda não está pronto</string>
+    <string name="override_title">Começar sem VPN sempre ativa?</string>
+    <string name="override_text">A VPN sempre ativa não está configurada. Sem ela, o filtro DNS pode não voltar sozinho após reiniciar ou travar (se ficar desligado, o PBlock registra no log).\n\nPara começar mesmo assim, digite: %1$s</string>
+    <string name="override_word">COMEÇAR MESMO ASSIM</string>
+    <string name="btn_start_anyway">Começar mesmo assim</string>
+    <string name="trusted_time_needed">Para começar, o PBlock precisa verificar a data online. Conecte-se à internet e tente de novo em instantes.</string>
+    <string name="rec_offer_title">Bloquear também outros navegadores e redes sociais?</string>
+    <string name="rec_offer_text">Opcional. Outros navegadores podem contornar o filtro DNS com o próprio DNS seguro, e algumas redes sociais mostram conteúdo adulto. Você pode escolher entre os apps recomendados instalados neste celular; nada vem pré-selecionado. Depois toque em Iniciar de novo.</string>
+    <string name="btn_rec_choose">Escolher apps</string>
+    <string name="btn_rec_skip">Pular</string>
+    <string name="start_choose_title">Escolha um desafio</string>
+    <string name="start_choice_nnn">No Nut November %1$d (1 a 30 de novembro)</string>
+    <string name="start_choice_custom">Datas personalizadas – escolha no calendário</string>
+    <string name="range_picker_title">Desafio: de – até</string>
+    <string name="range_start_past">O primeiro dia não pode estar no passado.</string>
+    <string name="range_too_long">Um desafio pode durar no máximo 365 dias.</string>
+    <string name="nnn_late_title">Entrando atrasado</string>
+    <string name="btn_continue">Continuar</string>
+    <string name="challenge_armed">⏳ Armado: o desafio começa sozinho em %1$s às 00:00 e vai até %2$s. Até começar, você ainda pode cancelá-lo.</string>
+    <string name="challenge_armed_started">O desafio está armado. Ele começa sozinho em %1$s. 💪</string>
+    <string name="btn_cancel_armed">Cancelar o desafio armado</string>
+    <string name="cancel_armed_text">O desafio ainda não começou. Cancelar? Você pode iniciar outro a qualquer momento.</string>
+    <string name="cancel_armed_done">Desafio armado cancelado.</string>
+    <string name="challenge_info_nnn">No Nut November %1$d</string>
+    <string name="btn_extend_challenge">Estender desafio</string>
+    <string name="extend_picker_title">Novo último dia</string>
+    <string name="extend_title">Estender até %1$s?</string>
+    <string name="extend_text">O desafio vai terminar em %1$s em vez de %2$s. Não será possível encurtá-lo de novo.</string>
+    <string name="extend_done">Desafio estendido. 💪</string>
+    <string name="extend_invalid">Escolha um dia posterior (no máximo 365 dias no total).</string>
+    <string name="btn_self_report">Eu escorreguei – relatar com sinceridade</string>
+    <string name="self_report_title">Obrigado pela sinceridade</string>
+    <string name="self_report_text">Se algo passou – por exemplo, enquanto uma proteção estava desligada – e você fez o que queria evitar, pode registrar aqui.\n\nA proteção continua ligada e o desafio segue. Isso só significa que as medalhas de desafio limpo desta rodada não serão concedidas. Um deslize não é o fim: cada próximo dia continua valendo.</string>
+    <string name="self_report_confirm">Relatar</string>
+    <string name="self_report_done">Registrado. Siga em frente – hoje é um novo dia. 🌿</string>
+    <string name="self_report_note">Você relatou um deslize nesta rodada. A proteção continua ativa – siga em frente, cada dia conta.</string>
+    <string name="card_badges">Medalhas</string>
+    <string name="badges_title">Medalhas</string>
+    <string name="btn_badges">Ver medalhas</string>
+    <string name="badges_intro">As medalhas ficam com você, mesmo depois que um desafio ou a supervisão terminar. Elas ficam salvas só neste celular e nunca são enviadas.</string>
+    <string name="badges_none">Ainda sem medalhas – a primeira está mais perto do que você imagina. 🌱</string>
+    <string name="badges_cat_empty">Nada aqui ainda.</string>
+    <string name="badges_cat_nnn">No Nut November</string>
+    <string name="badges_cat_custom">Desafios próprios</string>
+    <string name="badges_cat_sup">Sob proteção</string>
+    <string name="badges_cat_hm">Momento difícil</string>
+    <string name="badges_cat_relax">Relaxamento</string>
+    <string name="relax_title">Relaxamento</string>
+    <string name="btn_relaxation">🌿 Relaxamento</string>
+    <string name="relax_intro">Tire um minuto e meio para você. Respire devagar com o círculo: inspire, segure, expire, segure.</string>
+    <string name="badges_next_fmt">Próxima meta: %1$s</string>
+    <string name="badges_new_footer">Muito bem. Continue no seu ritmo.</string>
+    <string name="badge_earned_on">Conquistada em %1$s</string>
+    <string name="badge_nnn_w1">Faísca de Bronze</string>
+    <string name="badge_nnn_w2">Garra de Prata</string>
+    <string name="badge_nnn_w3">Foco de Ouro</string>
+    <string name="badge_custom_done">Promessa Cumprida</string>
+    <string name="badge_custom_w1">Semana Firme</string>
+    <string name="badge_custom_w2">Foco de Quinzena</string>
+    <string name="badge_custom_m1">Mestre do Mês</string>
+    <string name="badge_custom_m3">Lenda do Trimestre</string>
+    <string name="badge_sup_3">Começo Seguro</string>
+    <string name="badge_sup_7">Semana Protegida</string>
+    <string name="badge_sup_14">Quinzena Blindada</string>
+    <string name="badge_sup_30">Mês Guardião</string>
+    <string name="badge_hm_1">Primeira Respiração Profunda</string>
+    <string name="badge_hm_5">Mente Calma</string>
+    <string name="badge_hm_10">Ritmo Constante</string>
+    <string name="badge_hm_25">Mestre da Calma</string>
+    <string name="badge_desc_nnn_week">Semana %1$d do No Nut November concluída</string>
+    <string name="badge_desc_nnn_full">O No Nut November inteiro concluído</string>
+    <string name="badge_desc_custom_done">Um desafio próprio concluído</string>
+    <string name="setting_child_lock">Modo bloqueio infantil</string>
+    <string name="child_lock_auto">Automático (ligado com PIN dos pais no modo Filtro de conteúdo)</string>
+    <string name="child_lock_on">Ligado</string>
+    <string name="child_lock_off">Desligado</string>
+    <string name="child_lock_forced">Ligado – há um app de controle parental (Family Link / Family Safety) instalado</string>
+    <string name="comp_private_dns">DNS privado (provedor personalizado)</string>
+    <string name="btn_recommended_apps">Apps recomendados (navegadores, redes sociais)…</string>
+    <string name="rec_title">Apps recomendados</string>
+    <string name="rec_note">Nada vem pré-selecionado – escolha só o que quiser.\n\nOs navegadores são sugeridos porque muitos têm o próprio “DNS seguro” (DNS over HTTPS) ou uma VPN embutida que o PBlock não consegue filtrar. Desativar isso no navegador também funciona, mas bloquear o navegador é o caminho confiável.\n\nSó aparecem apps instalados neste celular. Apps importantes recebem o aviso de sempre, e o que for adicionado pode ser desfeito em até 15 minutos.</string>
+    <string name="rec_group_browsers">navegador</string>
+    <string name="rec_group_social">rede social</string>
+    <string name="rec_none">Nenhum dos apps recomendados está instalado, ou eles já estão na sua lista.</string>
+    <plurals name="nnn_late_text">
+        <item quantity="one">Você está entrando com %1$d dia de atraso. A rigor, não existe início atrasado no No Nut November, então este será um desafio padrão de abstinência de 30 dias (termina: %2$s). Ele conta para as medalhas de desafios próprios; as medalhas NNN não podem ser conquistadas com ele.</item>
+        <item quantity="many">Você está entrando com %1$d dias de atraso. A rigor, não existe início atrasado no No Nut November, então este será um desafio padrão de abstinência de 30 dias (termina: %2$s). Ele conta para as medalhas de desafios próprios; as medalhas NNN não podem ser conquistadas com ele.</item>
+        <item quantity="other">Você está entrando com %1$d dias de atraso. A rigor, não existe início atrasado no No Nut November, então este será um desafio padrão de abstinência de 30 dias (termina: %2$s). Ele conta para as medalhas de desafios próprios; as medalhas NNN não podem ser conquistadas com ele.</item>
+    </plurals>
+    <plurals name="challenge_info_custom">
+        <item quantity="one">Desafio personalizado, %1$d dia</item>
+        <item quantity="many">Desafio personalizado, %1$d dias</item>
+        <item quantity="other">Desafio personalizado, %1$d dias</item>
+    </plurals>
+    <plurals name="badges_count">
+        <item quantity="one">%1$d medalha conquistada</item>
+        <item quantity="many">%1$d medalhas conquistadas</item>
+        <item quantity="other">%1$d medalhas conquistadas</item>
+    </plurals>
+    <plurals name="badges_new_title">
+        <item quantity="one">%1$d nova medalha! 🎉</item>
+        <item quantity="many">%1$d novas medalhas! 🎉</item>
+        <item quantity="other">%1$d novas medalhas! 🎉</item>
+    </plurals>
+    <plurals name="badge_desc_custom_len">
+        <item quantity="one">Um desafio de pelo menos %1$d dia concluído</item>
+        <item quantity="many">Um desafio de pelo menos %1$d dias concluído</item>
+        <item quantity="other">Um desafio de pelo menos %1$d dias concluído</item>
+    </plurals>
+    <plurals name="badge_desc_sup">
+        <item quantity="one">%1$d dia seguido sob proteção</item>
+        <item quantity="many">%1$d dias seguidos sob proteção</item>
+        <item quantity="other">%1$d dias seguidos sob proteção</item>
+    </plurals>
+    <plurals name="badge_desc_hm">
+        <item quantity="one">%1$d sessão de respiração concluída</item>
+        <item quantity="many">%1$d sessões de respiração concluídas</item>
+        <item quantity="other">%1$d sessões de respiração concluídas</item>
+    </plurals>
+    <plurals name="hm_completed">
+        <item quantity="one">Sessões de respiração concluídas: %1$d</item>
+        <item quantity="many">Sessões de respiração concluídas: %1$d</item>
+        <item quantity="other">Sessões de respiração concluídas: %1$d</item>
+    </plurals>
+    <plurals name="hm_next_badge">
+        <item quantity="one">Próxima medalha: %1$s – falta %2$d sessão</item>
+        <item quantity="many">Próxima medalha: %1$s – faltam %2$d sessões</item>
+        <item quantity="other">Próxima medalha: %1$s – faltam %2$d sessões</item>
+    </plurals>
+    <plurals name="supervision_days">
+        <item quantity="one">🛡 Sob proteção: %1$d dia seguido</item>
+        <item quantity="many">🛡 Sob proteção: %1$d dias seguidos</item>
+        <item quantity="other">🛡 Sob proteção: %1$d dias seguidos</item>
     </plurals>
 </resources>

@@ -25,24 +25,33 @@ data class Challenge(val start: LocalDate, val endInclusive: LocalDate, val zone
         }
 }
 
-/** The challenge lock: active from the explicit start until the end of the challenge (default: 2026-11-30 23:59 Budapest). */
+/**
+ * Challenge lock rules. Since 0.6.0 every run has its own start and end ([ChallengeSpec]); the built-in
+ * No Nut November 2026 period below is only kept for runs started by 0.5.3 and earlier.
+ */
 object LockPolicy {
     val ZONE: ZoneId = ZoneId.of("Europe/Budapest")
 
-    /** No Nut November 2026. Change here for another period; everything else derives from it. */
+    /** No Nut November 2026, the fixed period of 0.5.3 and earlier (legacy runs only). */
     val CHALLENGE = Challenge(LocalDate.of(2026, 11, 1), LocalDate.of(2026, 11, 30), ZONE)
 
-    /** Exclusive end: the lock holds through the last day 23:59:59 in [ZONE]. */
+    /** Exclusive end of the legacy period: the lock held through 2026-11-30 23:59:59 Budapest time. */
     val LOCK_END: ZonedDateTime = CHALLENGE.end
     val LOCK_END_MILLIS: Long = CHALLENGE.endMillis
+    val LEGACY_NNN_2026_END: Long = LOCK_END_MILLIS
 
-    fun isLocked(activatedAtMillis: Long, nowMillis: Long): Boolean =
-        activatedAtMillis > 0 && nowMillis < LOCK_END_MILLIS
+    fun isLocked(activatedAtMillis: Long, nowMillis: Long, endMillis: Long = LOCK_END_MILLIS): Boolean =
+        activatedAtMillis > 0 && nowMillis < endMillis
 
+    /** Legacy check against the fixed 2026 period. */
     fun canActivate(nowMillis: Long): Boolean = nowMillis < LOCK_END_MILLIS
 
-    fun isFinished(activatedAtMillis: Long, nowMillis: Long): Boolean =
-        activatedAtMillis > 0 && nowMillis >= LOCK_END_MILLIS
+    /** A new run can start if it has not ended yet and its length is within the limits. */
+    fun canActivate(spec: ChallengeSpec, nowMillis: Long): Boolean =
+        spec.endAt > nowMillis && spec.days in ChallengeSpec.MIN_DAYS..ChallengeSpec.MAX_DAYS
+
+    fun isFinished(activatedAtMillis: Long, nowMillis: Long, endMillis: Long = LOCK_END_MILLIS): Boolean =
+        activatedAtMillis > 0 && nowMillis >= endMillis
 
     fun remaining(nowMillis: Long, endMillis: Long = LOCK_END_MILLIS): Duration =
         Duration.ofMillis((endMillis - nowMillis).coerceAtLeast(0))

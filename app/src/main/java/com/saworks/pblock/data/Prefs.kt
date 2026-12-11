@@ -6,12 +6,17 @@ import android.os.SystemClock
 import androidx.appcompat.app.AppCompatDelegate
 import com.saworks.pblock.access.BlockerAccessibilityService
 import com.saworks.pblock.core.AppSafety
+import com.saworks.pblock.core.ChallengeKind
+import com.saworks.pblock.core.ChallengeSpec
+import com.saworks.pblock.core.ChildLock
 import com.saworks.pblock.core.HistoryLogic
+import com.saworks.pblock.core.LegacyMigration
 import com.saworks.pblock.core.LockPolicy
 import com.saworks.pblock.core.PinHasher
 import com.saworks.pblock.core.PinThrottle
 import com.saworks.pblock.core.TimeModel
 import com.saworks.pblock.vpn.Blocklist
+import java.time.ZoneId
 
 object Prefs {
     private const val FILE = "pblock"
@@ -19,6 +24,14 @@ object Prefs {
     private const val KEY_VPN_WANTED = "vpn_wanted"
     /** Exclusive end of the running challenge, saved at the start (0 on installs that started before 0.5.3). */
     private const val KEY_LOCK_END = "lock_end_at"
+    /** Inclusive start of the running challenge (00:00 of the first day in its zone). Since 0.6.0. */
+    private const val KEY_START = "challenge_start_at"
+    private const val KEY_KIND = "challenge_kind"
+    private const val KEY_ZONE = "challenge_zone"
+    private const val KEY_SLIP = "self_reported_slip"
+    private const val KEY_SCHEMA = "prefs_schema"
+    const val SCHEMA = 2
+    private const val K_CHILD_LOCK = "child_lock_ui"
 
     const val MODE_CHALLENGE = "challenge"
     const val MODE_FILTER = "filter"
@@ -62,16 +75,70 @@ object Prefs {
     fun lockEndAt(ctx: Context): Long = sp(ctx).getLong(KEY_LOCK_END, 0L).takeIf { it > 0 } ?: LockPolicy.LOCK_END_MILLIS
     internal fun setLockEndAt(ctx: Context, v: Long) { sp(ctx).edit().putLong(KEY_LOCK_END, v).commit() }
 
-    /** Fills in [KEY_LOCK_END] for a challenge started by an older version (no-op otherwise). */
+    /**
+     * The running (or last) challenge run, null if none was ever started. Runs from 0.5.3 and earlier are migrated to
+     * No Nut November 2026 (Budapest time) by [migrate]; until then they read the same way.
+     */
+    fun challengeSpec(ctx: Context): ChallengeSpec? {
+        val p = sp(ctx)
+        if (p.getLong(KEY_LOCK_AT, 0L) <= 0) return null
+        val start = p.getLong(KEY_START, 0L)
+        val end = lockEndAt(ctx)
+        if (start <= 0 || end <= start) return ChallengeSpec.legacyNnn2026(end.takeIf { it > ChallengeSpec.legacyNnn2026().startAt } ?: LockPolicy.LEGACY_NNN_2026_END)
+        val zone = try { ZoneId.of(p.getString(KEY_ZONE, null) ?: ChallengeSpec.LEGACY_ZONE.id) } catch (_: Exception) { ChallengeSpec.LEGACY_ZONE }
+        return ChallengeSpec(start, end, ChallengeKind.of(p.getString(KEY_KIND, null)), zone)
+    }
+
+    /** Saves a new run (all keys in one commit) and resets the per-run flags. */
+    internal fun startChallenge(ctx: Context, spec: ChallengeSpec, activatedAt: Long) {
+        sp(ctx).edit()
+            .putLong(KEY_LOCK_AT, activatedAt)
+            .putLong(KEY_START, spec.startAt)
+            .putLong(KEY_LOCK_END, spec.endAt)
+            .putString(KEY_KIND, spec.kind.id)
+            .putString(KEY_ZONE, spec.zone.id)
+            .putBoolean(KEY_SLIP, false)
+            .putBoolean(K_PURGED_AT_END, false)
+            .putInt(KEY_SCHEMA, SCHEMA)
+            .commit()
+    }
+
+    /** Forgets an armed run that has not started yet. */
+    internal fun clearChallenge(ctx: Context) {
+        sp(ctx).edit().putLong(KEY_LOCK_AT, 0L).remove(KEY_START).remove(KEY_LOCK_END).remove(KEY_KIND).remove(KEY_ZONE)
+            .putBoolean(KEY_SLIP, false).commit()
+    }
+
+    fun selfReportedSlip(ctx: Context) = sp(ctx).getBoolean(KEY_SLIP, false)
+    internal fun setSelfReportedSlip(ctx: Context) { sp(ctx).edit().putBoolean(KEY_SLIP, true).commit() }
+
+    fun schema(ctx: Context): Int = sp(ctx).getInt(KEY_SCHEMA, 1)
+
+    /**
+     * Idempotent upgrade to [SCHEMA]: a challenge started by 0.5.3 or earlier becomes an explicit
+     * No Nut November 2026 run (Budapest time, end [LockPolicy.LEGACY_NNN_2026_END] unless one was saved).
+     */
     fun migrate(ctx: Context) {
         val p = sp(ctx)
-        if (p.getLong(KEY_LOCK_AT, 0L) > 0 && !p.contains(KEY_LOCK_END)) p.edit().putLong(KEY_LOCK_END, LockPolicy.LOCK_END_MILLIS).apply()
+        if (p.getInt(KEY_SCHEMA, 1) >= SCHEMA && (p.getLong(KEY_LOCK_AT, 0L) <= 0 || p.contains(KEY_START))) return
+        val e = p.edit()
+        LegacyMigration.plan(p.getLong(KEY_LOCK_AT, 0L), p.getLong(KEY_LOCK_END, 0L), p.contains(KEY_START))?.let { legacy ->
+            e.putLong(KEY_LOCK_END, legacy.endAt).putLong(KEY_START, legacy.startAt).putString(KEY_KIND, legacy.kind.id)
+                .putString(KEY_ZONE, legacy.zone.id)
+            if (!p.contains(KEY_SLIP)) e.putBoolean(KEY_SLIP, false)
+        }
+        e.putInt(KEY_SCHEMA, SCHEMA).commit()
     }
+
+    // ---- child-lock view
+    fun childLockSetting(ctx: Context): String = ChildLock.normalize(sp(ctx).getString(K_CHILD_LOCK, ChildLock.AUTO))
+    fun setChildLockSetting(ctx: Context, v: String) { sp(ctx).edit().putString(K_CHILD_LOCK, ChildLock.normalize(v)).apply() }
 
     // ---- mode
     fun mode(ctx: Context): String = if (sp(ctx).getString(K_MODE, MODE_CHALLENGE) == MODE_FILTER) MODE_FILTER else MODE_CHALLENGE
     fun isFilterMode(ctx: Context) = mode(ctx) == MODE_FILTER
     fun setMode(ctx: Context, m: String) {
+        if (m != mode(ctx)) BadgeStore.resetSupervision(ctx) // switching mode breaks the supervision streak
         sp(ctx).edit().putString(K_MODE, m).commit()
         Blocklist.invalidateRules()
     }
@@ -215,14 +282,31 @@ object Pin {
 }
 
 object Lock {
-    // ---- No Nut November challenge
-    /** Locked from the start until trusted time confirms the end; device clock changes cannot end it. */
-    fun challengeLocked(ctx: Context): Boolean = TimeModel.isLocked(Prefs.lockActivatedAt(ctx), TrustedTime.lowerBound(ctx))
+    // ---- challenge (No Nut November preset or custom length)
+    fun spec(ctx: Context): ChallengeSpec? = Prefs.challengeSpec(ctx)
 
-    fun isFinished(ctx: Context): Boolean = TimeModel.isFinished(Prefs.lockActivatedAt(ctx), TrustedTime.lowerBound(ctx))
+    /**
+     * Locked from the run's first day until trusted time confirms its end; device clock changes cannot end it.
+     * Before the first day the run is armed (not yet locked).
+     */
+    fun challengeLocked(ctx: Context): Boolean {
+        val s = spec(ctx) ?: return false
+        return TimeModel.isLocked(Prefs.lockActivatedAt(ctx), TrustedTime.lowerBound(ctx), s.endAt, s.startAt, TrustedTime.now(ctx))
+    }
 
-    /** The challenge ended by trusted time, or the period is over (started or not). */
-    fun challengeOver(ctx: Context): Boolean = TrustedTime.lowerBound(ctx) >= LockPolicy.LOCK_END_MILLIS || isFinished(ctx)
+    /** Started but waiting for its first day (it starts by itself). */
+    fun challengeArmed(ctx: Context): Boolean {
+        val s = spec(ctx) ?: return false
+        return TimeModel.isArmed(Prefs.lockActivatedAt(ctx), s.startAt, TrustedTime.now(ctx))
+    }
+
+    fun isFinished(ctx: Context): Boolean {
+        val s = spec(ctx) ?: return false
+        return TimeModel.isFinished(Prefs.lockActivatedAt(ctx), TrustedTime.lowerBound(ctx), s.endAt)
+    }
+
+    /** The last run ended by trusted time. */
+    fun challengeOver(ctx: Context): Boolean = isFinished(ctx)
 
     // ---- content filter
     fun timeLocked(ctx: Context): Boolean = Prefs.isFilterMode(ctx) && Prefs.lockType(ctx) == Prefs.LOCK_TIME &&
@@ -247,15 +331,43 @@ object Lock {
         Prefs.lockType(ctx) == Prefs.LOCK_TIME &&
             TimeModel.awaitingTrustedUntil(Prefs.lockUntil(ctx), TrustedTime.lowerBound(ctx), TrustedTime.now(ctx))
     } else {
-        TimeModel.awaitingTrustedEnd(Prefs.lockActivatedAt(ctx), TrustedTime.lowerBound(ctx), TrustedTime.now(ctx))
+        val s = spec(ctx)
+        s != null && TimeModel.awaitingTrustedEnd(Prefs.lockActivatedAt(ctx), TrustedTime.lowerBound(ctx), TrustedTime.now(ctx), s.endAt)
     }
 
-    fun activate(ctx: Context, now: Long = TrustedTime.now(ctx)): Boolean {
-        if (!LockPolicy.canActivate(now) || challengeLocked(ctx)) return false
+    /**
+     * Starts [spec] (armed until its first day if that is in the future). Refused while a run is locked or armed. The
+     * previous run's badges are evaluated (archived) first, because its dates are overwritten.
+     */
+    fun activate(ctx: Context, spec: ChallengeSpec, now: Long = TrustedTime.now(ctx)): Boolean {
+        if (!LockPolicy.canActivate(spec, now) || challengeLocked(ctx) || challengeArmed(ctx)) return false
+        try { BadgeEngine.evaluate(ctx, force = true) } catch (_: Exception) {}
         Prefs.setMode(ctx, Prefs.MODE_CHALLENGE)
-        Prefs.setLockActivatedAt(ctx, now)
-        Prefs.setLockEndAt(ctx, LockPolicy.LOCK_END_MILLIS)
+        Prefs.startChallenge(ctx, spec, now)
         Prefs.setVpnWanted(ctx, true)
+        return true
+    }
+
+    /** Moves the end of the running (or armed) run later; never earlier. */
+    fun extend(ctx: Context, newEndAt: Long): Boolean {
+        val s = spec(ctx) ?: return false
+        if (!challengeLocked(ctx) && !challengeArmed(ctx)) return false
+        if (!ChallengeSpec.canExtend(s, newEndAt, TrustedTime.now(ctx))) return false
+        Prefs.setLockEndAt(ctx, newEndAt)
+        return true
+    }
+
+    /** Cancels a run that is still armed (before its first day). */
+    fun cancelArmed(ctx: Context): Boolean {
+        if (!challengeArmed(ctx)) return false
+        Prefs.clearChallenge(ctx)
+        return true
+    }
+
+    /** Honest self-report of a slip in the running challenge: the run's clean-challenge badges are not awarded. */
+    fun reportSlip(ctx: Context): Boolean {
+        if (!challengeLocked(ctx)) return false
+        Prefs.setSelfReportedSlip(ctx)
         return true
     }
 
@@ -279,11 +391,12 @@ object Lock {
         if (isLocked(ctx)) return false
         Prefs.setLock(ctx, Prefs.LOCK_NONE)
         Pin.clear(ctx)
+        BadgeStore.resetSupervision(ctx) // removing the PIN lock ends the supervision streak
         return true
     }
 
     /** Switching mode drops nothing that is locked. */
-    fun canSwitchMode(ctx: Context): Boolean = !challengeLocked(ctx) && !timeLocked(ctx) && !pinLocked(ctx)
+    fun canSwitchMode(ctx: Context): Boolean = !challengeLocked(ctx) && !challengeArmed(ctx) && !timeLocked(ctx) && !pinLocked(ctx)
 }
 
 /** Which apps the app blocker closes, per mode. */

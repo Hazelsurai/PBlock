@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">PBlock</string>
-    <string name="subtitle">No Nut November 2026 – stay strong, one day at a time.</string>
+    <string name="subtitle">Stay strong, one day at a time.</string>
     <string name="card_challenge">Challenge</string>
     <string name="card_protections">Protections</string>
-    <string name="card_calendar">November 2026</string>
+    <string name="card_calendar">Challenge calendar</string>
     <string name="card_tips">Tips against loopholes</string>
     <string name="prot_vpn">DNS filter (local VPN)</string>
     <string name="prot_accessibility">App blocker</string>
@@ -29,15 +29,14 @@
     <string name="btn_ok">OK</string>
     <string name="btn_home">Back to home screen</string>
     <string name="challenge_not_ready">The challenge has not started yet. Turn on all three protections (DNS filter, app blocker, uninstall protection), then you can start it.</string>
-    <string name="challenge_ready">All protections are active. When you are ready, start the challenge – after that it cannot be turned off until November 30, 23:59.</string>
-    <string name="challenge_locked">🔒 The challenge is running. The protections are locked until November 30, 2026, 23:59 (Budapest time).\nRemaining: %1$s.</string>
+    <string name="challenge_ready">All protections are active. When you are ready, start a challenge – No Nut November or your own dates. After that it can’t be turned off until its last day is over.</string>
+    <string name="challenge_locked">🔒 The challenge is running. The protections are locked until %2$s.\nRemaining: %1$s.</string>
     <string name="challenge_finished">🏁 The challenge is over, congratulations! Everything is unlocked: you can turn off the protections and uninstall the app.</string>
-    <string name="challenge_over_not_started">The November 2026 challenge period has ended.</string>
     <string name="challenge_started">The challenge has started. Go for it! 💪</string>
     <string name="confirm_title">Are you sure?</string>
     <string name="confirm_word">I COMMIT</string>
     <string name="confirm_word_universal" translatable="false">VÁLLALOM</string>
-    <string name="confirm_text">After starting the challenge, until November 30, 2026, 23:59 (Budapest time):\n\n• the DNS filter, the app blocker and the uninstall protection cannot be turned off,\n• the app cannot be uninstalled,\n• PBlock’s setup pages in the Settings app will be locked.\n\nAfter that everything unlocks automatically.\n\nIf you are sure, type: %1$s</string>
+    <string name="confirm_text">After starting, from %2$s until %3$s:\n\n• the DNS filter, the app blocker and the uninstall protection cannot be turned off,\n• the app cannot be uninstalled,\n• PBlock’s setup pages in the Settings app will be locked.\n\nAfter that everything unlocks automatically. While it runs you can extend the challenge, but not shorten it.\n\nIf you are sure, type: %1$s</string>
     <string name="acc_guide_title">Turn on the app blocker</string>
     <string name="acc_guide_text">To block Brave, X and Telegram, PBlock needs to run as an accessibility service.\n\n1. Press “Open settings”.\n2. Find “PBlock protection” under “Installed apps” / “Downloaded apps”.\n3. Turn it on and allow it.\n\nIf the switch is greyed out (“Restricted setting”): Settings › Apps › PBlock › ⋮ menu › “Allow restricted settings”, then try again.\n\nPBlock collects and sends no data: it only watches which app is in the foreground.</string>
     <string name="always_on_title">Always-on VPN</string>
@@ -45,7 +44,7 @@
     <string name="admin_explanation">As a device admin, PBlock prevents itself from being uninstalled during the challenge. It requests no other permissions.</string>
     <string name="admin_description">Prevents PBlock from being uninstalled while a lock is active.</string>
     <string name="admin_disable_warning">If you turn this off, PBlock can be uninstalled.</string>
-    <string name="admin_disable_warning_locked">The challenge is still running! If you turn this off now, you give up No Nut November. Are you sure? Better go back. 💪</string>
+    <string name="admin_disable_warning_locked">The challenge is still running! If you turn this off now, you give up the challenge. Are you sure? Better go back. 💪</string>
     <string name="toast_settings_locked">PBlock: this setting is locked until the end of the challenge. 💪</string>
     <string name="vpn_consent_denied">The DNS filter needs the VPN connection to be allowed.</string>
     <string name="settings_not_found">Could not open settings.</string>
@@ -62,7 +61,7 @@
     <string name="tips_text">• Chrome: Settings › Privacy and security › “Use secure DNS” → turn it OFF, otherwise Chrome can bypass the filter.\n• Firefox, Edge, Opera and other browsers: turn off “DNS over HTTPS” / “Secure DNS” and any built-in VPN.\n• Private DNS: Settings › Network &amp; internet › Private DNS should be “Automatic” or “Off”.\n• Besides the blocklist, the filter also uses Cloudflare’s family DNS (1.1.1.3), which screens out further adult sites.</string>
     <string name="app_generic">This app</string>
     <string name="blocked_title">%1$s is blocked</string>
-    <string name="blocked_text">No Nut November: this app is blocked for the duration of the challenge. Hang in there, you’ve got this! 💪</string>
+    <string name="blocked_text">This app is blocked for the duration of the challenge. Hang in there, you’ve got this! 💪</string>
     <string name="blocked_emoji" translatable="false">🛑</string>
     <string name="accessibility_label">PBlock protection</string>
     <string name="accessibility_description">Blocks opening the apps you choose (Brave, X and Telegram during the challenge) and, while a lock is active, prevents PBlock from being turned off. PBlock collects and sends no data.</string>
@@ -208,7 +207,7 @@
     </plurals>
     <!-- v0.4.0 -->
     <string name="subtitle_filter">Content filter – a cleaner internet, any time of the year.</string>
-    <string name="mode_challenge">No Nut November</string>
+    <string name="mode_challenge">Challenge</string>
     <string name="mode_filter">Content filter</string>
     <string name="mode_locked">A lock is active, the mode can\'t be changed now.</string>
     <string name="challenge_continue_hint">PBlock can keep protecting you: switch to Content filter mode. Your calendar stays viewable.</string>
@@ -272,7 +271,7 @@
     <string name="log_title">Activity log</string>
     <string name="log_empty">The log is empty.</string>
     <string name="log_hard_moment">Hard moment opened</string>
-    <string name="card_calendar_history">No Nut November 2026 – history</string>
+    <string name="card_calendar_history">Challenge history</string>
     <string name="filter_settings_title">Filter settings</string>
     <string name="btn_back">Back</string>
     <string name="fs_dns_title">Site filter (DNS)</string>
@@ -391,5 +390,144 @@
     <plurals name="fs_confirm_apps_title">
         <item quantity="one">Block %1$d app?</item>
         <item quantity="other">Block %1$d apps?</item>
+    </plurals>
+    <!-- v0.6.0: custom-length challenges, readiness, badges, child-lock view -->
+    <string name="subtitle_child">Content filter – a safer internet on this device.</string>
+    <string name="card_readiness">Before you start</string>
+    <string name="rd_vpn">DNS filter is on</string>
+    <string name="rd_accessibility">App blocker is on</string>
+    <string name="rd_admin">Uninstall protection is on</string>
+    <string name="rd_lockdown">“Block connections without VPN” is off (otherwise no internet)</string>
+    <string name="rd_private_dns">No custom Private DNS provider (it would bypass the filter)</string>
+    <string name="rd_always_on">Always-on VPN (recommended)</string>
+    <string name="rd_blocked">Fix the ✖ items first, then you can start.</string>
+    <string name="rd_soft">You can start. Always-on VPN is recommended so the filter comes back by itself after a restart; without it you will be asked to confirm.</string>
+    <string name="rd_all_ok">All set.</string>
+    <string name="rd_blocked_title">Not ready yet</string>
+    <string name="override_title">Start without Always-on VPN?</string>
+    <string name="override_text">Always-on VPN is not set up. Without it the DNS filter may not come back by itself after a restart or a crash (PBlock notes it in the log if it stays down).\n\nTo start anyway, type: %1$s</string>
+    <string name="override_word">START ANYWAY</string>
+    <string name="btn_start_anyway">Start anyway</string>
+    <string name="trusted_time_needed">To start, PBlock has to verify the date online. Connect to the internet and try again in a moment.</string>
+    <string name="rec_offer_title">Block other browsers and social apps too?</string>
+    <string name="rec_offer_text">Optional. Other browsers can bypass the DNS filter with their own secure DNS, and some social apps show adult content. You can pick from the recommended apps installed on this phone; nothing is preselected. Afterwards press Start again.</string>
+    <string name="btn_rec_choose">Choose apps</string>
+    <string name="btn_rec_skip">Skip</string>
+    <string name="start_choose_title">Choose a challenge</string>
+    <string name="start_choice_nnn">No Nut November %1$d (November 1–30)</string>
+    <string name="start_choice_custom">Custom dates – pick them on the calendar</string>
+    <string name="range_picker_title">Challenge: from – to</string>
+    <string name="range_start_past">The first day can’t be in the past.</string>
+    <string name="range_too_long">A challenge can last at most 365 days.</string>
+    <string name="nnn_late_title">Joining late</string>
+    <string name="btn_continue">Continue</string>
+    <string name="challenge_armed">⏳ Armed: the challenge starts by itself on %1$s at 00:00 and runs until %2$s. Until it starts you can still cancel it.</string>
+    <string name="challenge_armed_started">The challenge is armed. It starts by itself on %1$s. 💪</string>
+    <string name="btn_cancel_armed">Cancel the armed challenge</string>
+    <string name="cancel_armed_text">The challenge hasn’t started yet. Cancel it? You can start a new one any time.</string>
+    <string name="cancel_armed_done">Armed challenge cancelled.</string>
+    <string name="challenge_info_nnn">No Nut November %1$d</string>
+    <string name="btn_extend_challenge">Extend challenge</string>
+    <string name="extend_picker_title">New last day</string>
+    <string name="extend_title">Extend until %1$s?</string>
+    <string name="extend_text">The challenge will end at %1$s instead of %2$s. It can’t be shortened again.</string>
+    <string name="extend_done">Challenge extended. 💪</string>
+    <string name="extend_invalid">Pick a later day (at most 365 days in total).</string>
+    <string name="btn_self_report">I slipped – report it honestly</string>
+    <string name="self_report_title">Thank you for being honest</string>
+    <string name="self_report_text">If something slipped through – for example while a protection was down – and you did what you wanted to avoid, you can note it here.\n\nProtection stays on and the challenge goes on. This only means the clean-challenge badges of this run won’t be awarded. A slip is not the end: every next day still counts.</string>
+    <string name="self_report_confirm">Report</string>
+    <string name="self_report_done">Noted. Keep going – today is a new day. 🌿</string>
+    <string name="self_report_note">You reported a slip in this run. Protection is still on – keep going, every day counts.</string>
+    <string name="card_badges">Badges</string>
+    <string name="badges_title">Badges</string>
+    <string name="btn_badges">View badges</string>
+    <string name="badges_intro">Badges are yours to keep, even after a challenge or supervision ends. They are stored on this phone only and are never sent anywhere.</string>
+    <string name="badges_none">No badges yet – the first one is closer than you think. 🌱</string>
+    <string name="badges_cat_empty">Nothing here yet.</string>
+    <string name="badges_cat_nnn">No Nut November</string>
+    <string name="badges_cat_custom">Own challenges</string>
+    <string name="badges_cat_sup">Under protection</string>
+    <string name="badges_cat_hm">Hard moment</string>
+    <string name="badges_cat_relax">Relaxation</string>
+    <string name="relax_title">Relaxation</string>
+    <string name="btn_relaxation">🌿 Relaxation</string>
+    <string name="relax_intro">Take a minute and a half for yourself. Breathe slowly with the circle: in, hold, out, hold.</string>
+    <string name="badges_next_fmt">Next goal: %1$s</string>
+    <string name="badges_new_footer">Well done. Keep going at your own pace.</string>
+    <string name="badge_earned_on">Earned on %1$s</string>
+    <string name="badge_nnn_w1">Bronze Spark</string>
+    <string name="badge_nnn_w2">Silver Grit</string>
+    <string name="badge_nnn_w3">Gold Focus</string>
+    <string name="badge_custom_done">Promise Kept</string>
+    <string name="badge_custom_w1">Steady Week</string>
+    <string name="badge_custom_w2">Fortnight Focus</string>
+    <string name="badge_custom_m1">Full Month Master</string>
+    <string name="badge_custom_m3">Quarter Legend</string>
+    <string name="badge_sup_3">Safe Start</string>
+    <string name="badge_sup_7">Protected Week</string>
+    <string name="badge_sup_14">Shielded Fortnight</string>
+    <string name="badge_sup_30">Guardian Month</string>
+    <string name="badge_hm_1">First Deep Breath</string>
+    <string name="badge_hm_5">Calm Mind</string>
+    <string name="badge_hm_10">Steady Rhythm</string>
+    <string name="badge_hm_25">Master of Calm</string>
+    <string name="badge_desc_nnn_week">No Nut November week %1$d completed</string>
+    <string name="badge_desc_nnn_full">The whole No Nut November completed</string>
+    <string name="badge_desc_custom_done">A custom challenge completed</string>
+    <string name="setting_child_lock">Child-lock view</string>
+    <string name="child_lock_auto">Automatic (on with a parent PIN in Content filter mode)</string>
+    <string name="child_lock_on">On</string>
+    <string name="child_lock_off">Off</string>
+    <string name="child_lock_forced">On – a parental control app (Family Link / Family Safety) is installed</string>
+    <string name="comp_private_dns">Private DNS (custom provider)</string>
+    <string name="btn_recommended_apps">Recommended apps (browsers, social)…</string>
+    <string name="rec_title">Recommended apps</string>
+    <string name="rec_note">Nothing is preselected – pick only what you want.\n\nBrowsers are suggested because many have their own “secure DNS” (DNS over HTTPS) or a built-in VPN that PBlock can’t filter. Turning that off in the browser works too, but blocking the browser is the reliable way.\n\nOnly apps installed on this phone are shown. Important apps get the usual warning, and anything added can be taken back within 15 minutes.</string>
+    <string name="rec_group_browsers">browser</string>
+    <string name="rec_group_social">social</string>
+    <string name="rec_none">None of the recommended apps are installed, or they are already on your list.</string>
+    <string name="override_word_universal" translatable="false">MÉGIS INDÍTOM</string>
+    <string name="rec_item_fmt" translatable="false">%1$s · %2$s</string>
+    <string name="badge_nnn_full" translatable="false">Nutless Hero</string>
+    <plurals name="nnn_late_text">
+        <item quantity="one">You are joining %1$d day late. Strictly speaking there are no late No Nut November starters, so this will be a standard 30-day abstinence challenge (ends: %2$s). It counts for your own-challenge badges; NNN badges can’t be earned with it.</item>
+        <item quantity="other">You are joining %1$d days late. Strictly speaking there are no late No Nut November starters, so this will be a standard 30-day abstinence challenge (ends: %2$s). It counts for your own-challenge badges; NNN badges can’t be earned with it.</item>
+    </plurals>
+    <plurals name="challenge_info_custom">
+        <item quantity="one">Custom challenge, %1$d day</item>
+        <item quantity="other">Custom challenge, %1$d days</item>
+    </plurals>
+    <plurals name="badges_count">
+        <item quantity="one">%1$d badge earned</item>
+        <item quantity="other">%1$d badges earned</item>
+    </plurals>
+    <plurals name="badges_new_title">
+        <item quantity="one">New badge! 🎉</item>
+        <item quantity="other">New badges! 🎉</item>
+    </plurals>
+    <plurals name="badge_desc_custom_len">
+        <item quantity="one">A challenge of at least %1$d day completed</item>
+        <item quantity="other">A challenge of at least %1$d days completed</item>
+    </plurals>
+    <plurals name="badge_desc_sup">
+        <item quantity="one">%1$d day in a row under protection</item>
+        <item quantity="other">%1$d days in a row under protection</item>
+    </plurals>
+    <plurals name="badge_desc_hm">
+        <item quantity="one">%1$d completed breathing session</item>
+        <item quantity="other">%1$d completed breathing sessions</item>
+    </plurals>
+    <plurals name="hm_completed">
+        <item quantity="one">Completed breathing sessions: %1$d</item>
+        <item quantity="other">Completed breathing sessions: %1$d</item>
+    </plurals>
+    <plurals name="hm_next_badge">
+        <item quantity="one">Next badge: %1$s – %2$d more session</item>
+        <item quantity="other">Next badge: %1$s – %2$d more sessions</item>
+    </plurals>
+    <plurals name="supervision_days">
+        <item quantity="one">🛡 Under protection: %1$d day in a row</item>
+        <item quantity="other">🛡 Under protection: %1$d days in a row</item>
     </plurals>
 </resources>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subtitle">No Nut November 2026 – 一日ずつ、乗り越えよう。</string>
+    <string name="subtitle">一日ずつ、乗り越えよう。</string>
     <string name="card_challenge">チャレンジ</string>
     <string name="card_protections">保護機能</string>
-    <string name="card_calendar">2026年11月</string>
+    <string name="card_calendar">チャレンジカレンダー</string>
     <string name="card_tips">抜け道をふさぐヒント</string>
     <string name="prot_vpn">DNS フィルタ（ローカル VPN）</string>
     <string name="prot_accessibility">アプリブロック</string>
@@ -28,14 +28,13 @@
     <string name="btn_ok">OK</string>
     <string name="btn_home">ホーム画面に戻る</string>
     <string name="challenge_not_ready">チャレンジはまだ始まっていません。3 つの保護機能（DNS フィルタ、アプリブロック、アンインストール防止）をすべて有効にすると開始できます。</string>
-    <string name="challenge_ready">すべての保護機能が有効です。準備ができたらチャレンジを開始してください。開始後は 11 月 30 日 23:59 までオフにできません。</string>
-    <string name="challenge_locked">🔒 チャレンジ実施中です。保護機能は 2026 年 11 月 30 日 23:59（ブダペスト時間）までロックされています。\n残り時間：%1$s</string>
+    <string name="challenge_ready">すべての保護機能が有効です。準備ができたら、No Nut November か期間を指定してチャレンジを開始してください。開始後は最終日が終わるまでオフにできません。</string>
+    <string name="challenge_locked">🔒 チャレンジ実施中です。保護機能は %2$s までロックされています。\n残り時間：%1$s</string>
     <string name="challenge_finished">🏁 チャレンジ終了、おめでとうございます！すべてのロックが解除されました。保護機能をオフにしたり、アプリをアンインストールしたりできます。</string>
-    <string name="challenge_over_not_started">2026 年 11 月のチャレンジ期間は終了しました。</string>
     <string name="challenge_started">チャレンジが始まりました。がんばって！💪</string>
     <string name="confirm_title">本当に開始しますか？</string>
     <string name="confirm_word">やりぬきます</string>
-    <string name="confirm_text">チャレンジを開始すると、2026 年 11 月 30 日 23:59（ブダペスト時間）まで次のようになります：\n\n• DNS フィルタ、アプリブロック、アンインストール防止をオフにできません\n• アプリをアンインストールできません\n• 設定アプリ内の PBlock の設定ページがロックされます\n\nその後はすべて自動的にロック解除されます。\n\n本当によければ、次のように入力してください：%1$s</string>
+    <string name="confirm_text">開始すると、%2$s から %3$s まで次のようになります：\n\n• DNS フィルタ、アプリブロック、アンインストール防止をオフにできません\n• アプリをアンインストールできません\n• 設定アプリ内の PBlock の設定ページがロックされます\n\nその後はすべて自動的にロック解除されます。実施中に延長はできますが、短縮はできません。\n\n本当によければ、次のように入力してください：%1$s</string>
     <string name="acc_guide_title">アプリブロックを有効にする</string>
     <string name="acc_guide_text">Brave、X、Telegram をブロックするには、PBlock をユーザー補助サービスとして実行する必要があります。\n\n1.「設定を開く」をタップします。\n2.「インストール済みアプリ」/「ダウンロードしたアプリ」で「PBlock 保護」を探します。\n3. オンにして許可します。\n\nスイッチがグレー表示（「制限付き設定」）の場合：設定 › アプリ › PBlock › ⋮ メニュー ›「制限付き設定を許可」の後、もう一度お試しください。\n\nPBlock はデータを一切収集・送信しません。どのアプリが前面に表示されているかを確認するだけです。</string>
     <string name="always_on_title">常時接続 VPN</string>
@@ -43,7 +42,7 @@
     <string name="admin_explanation">PBlock はデバイス管理アプリとして、チャレンジ中に自身がアンインストールされるのを防ぎます。それ以外の権限は要求しません。</string>
     <string name="admin_description">ロック中に PBlock がアンインストールされるのを防ぎます。</string>
     <string name="admin_disable_warning">これをオフにすると、PBlock をアンインストールできるようになります。</string>
-    <string name="admin_disable_warning_locked">チャレンジはまだ続いています！今オフにすると No Nut November をあきらめることになります。本当によろしいですか？戻ることをおすすめします。💪</string>
+    <string name="admin_disable_warning_locked">チャレンジはまだ続いています！今オフにするとチャレンジをあきらめることになります。本当によろしいですか？戻ることをおすすめします。💪</string>
     <string name="toast_settings_locked">PBlock：この設定はチャレンジ終了までロックされています。💪</string>
     <string name="vpn_consent_denied">DNS フィルタを使うには VPN 接続を許可する必要があります。</string>
     <string name="settings_not_found">設定を開けませんでした。</string>
@@ -59,7 +58,7 @@
     <string name="tips_text">• Chrome：設定 › プライバシーとセキュリティ ›「セキュア DNS を使用する」→ オフにしてください。オンのままだと Chrome がフィルタを迂回することがあります。\n• Firefox、Edge、Opera などのブラウザ：「DNS over HTTPS」/「セキュア DNS」と内蔵 VPN をオフにしてください。\n• プライベート DNS：設定 › ネットワークとインターネット › プライベート DNS を「自動」または「OFF」にしてください。\n• ブロックリストに加えて、Cloudflare のファミリー向け DNS（1.1.1.3）も使用し、さらに多くのアダルトサイトを除外します。</string>
     <string name="app_generic">このアプリ</string>
     <string name="blocked_title">%1$s はブロックされています</string>
-    <string name="blocked_text">No Nut November：このアプリはチャレンジ期間中ブロックされています。踏ん張って、あなたならできる！💪</string>
+    <string name="blocked_text">このアプリはチャレンジ期間中ブロックされています。踏ん張って、あなたならできる！💪</string>
     <string name="accessibility_label">PBlock 保護</string>
     <string name="accessibility_description">選んだアプリ（チャレンジ中は Brave、X、Telegram）を開けないようにし、ロック中は PBlock がオフにされるのを防ぎます。PBlock はデータを収集・送信しません。</string>
     <string name="version_fmt">バージョン %1$s%2$s</string>
@@ -181,7 +180,7 @@
     </plurals>
     <!-- v0.4.0 -->
     <string name="subtitle_filter">コンテンツフィルタ – 一年中、よりクリーンなインターネットを。</string>
-    <string name="mode_challenge">No Nut November</string>
+    <string name="mode_challenge">チャレンジ</string>
     <string name="mode_filter">コンテンツフィルタ</string>
     <string name="mode_locked">ロック中のため、今はモードを切り替えられません。</string>
     <string name="challenge_continue_hint">PBlock は引き続きあなたを守れます。「コンテンツフィルタ」モードに切り替えてください。カレンダーは引き続き見られます。</string>
@@ -245,7 +244,7 @@
     <string name="log_title">アクティビティログ</string>
     <string name="log_empty">ログは空です。</string>
     <string name="log_hard_moment">「つらい瞬間」を開いた</string>
-    <string name="card_calendar_history">No Nut November 2026 – 履歴</string>
+    <string name="card_calendar_history">チャレンジの履歴</string>
     <string name="filter_settings_title">フィルタ設定</string>
     <string name="btn_back">戻る</string>
     <string name="fs_dns_title">サイトフィルタ（DNS）</string>
@@ -355,5 +354,131 @@
     </plurals>
     <plurals name="fs_confirm_apps_title">
         <item quantity="other">%1$d 個のアプリをブロックしますか？</item>
+    </plurals>
+    <!-- v0.6.0: custom-length challenges, readiness, badges, child-lock view -->
+    <string name="subtitle_child">コンテンツフィルタ – この端末で、より安全なインターネットを。</string>
+    <string name="card_readiness">開始する前に</string>
+    <string name="rd_vpn">DNS フィルタがオン</string>
+    <string name="rd_accessibility">アプリブロックがオン</string>
+    <string name="rd_admin">アンインストール防止がオン</string>
+    <string name="rd_lockdown">「VPN なしの接続をブロック」がオフ（オンだとインターネットが使えません）</string>
+    <string name="rd_private_dns">プライベート DNS のプロバイダ指定なし（フィルタを回避されるため）</string>
+    <string name="rd_always_on">常時接続 VPN（推奨）</string>
+    <string name="rd_blocked">まず ✖ の項目を直してから開始してください。</string>
+    <string name="rd_soft">開始できます。再起動後にフィルタが自動で戻るよう、常時接続 VPN を推奨します。未設定の場合は確認が必要です。</string>
+    <string name="rd_all_ok">準備完了です。</string>
+    <string name="rd_blocked_title">まだ準備ができていません</string>
+    <string name="override_title">常時接続 VPN なしで開始しますか？</string>
+    <string name="override_text">常時接続 VPN が設定されていません。設定しないと、再起動やクラッシュの後に DNS フィルタが自動で戻らないことがあります（オフのままなら PBlock がログに記録します）。\n\nそれでも開始するには、次のように入力してください：%1$s</string>
+    <string name="override_word">それでも開始</string>
+    <string name="btn_start_anyway">それでも開始</string>
+    <string name="trusted_time_needed">開始するには、PBlock がオンラインで日付を確認する必要があります。インターネットに接続して、少し後にもう一度お試しください。</string>
+    <string name="rec_offer_title">他のブラウザや SNS アプリもブロックしますか？</string>
+    <string name="rec_offer_text">任意です。他のブラウザは独自のセキュア DNS で DNS フィルタを回避できます。また、一部の SNS アプリには成人向けコンテンツがあります。この端末にインストールされている推奨アプリから選べます（事前選択はありません）。その後、もう一度開始を押してください。</string>
+    <string name="btn_rec_choose">アプリを選ぶ</string>
+    <string name="btn_rec_skip">スキップ</string>
+    <string name="start_choose_title">チャレンジを選ぶ</string>
+    <string name="start_choice_nnn">No Nut November %1$d（11 月 1 日～30 日）</string>
+    <string name="start_choice_custom">期間を指定 – カレンダーで選ぶ</string>
+    <string name="range_picker_title">チャレンジ期間：開始日～終了日</string>
+    <string name="range_start_past">初日を過去の日付にすることはできません。</string>
+    <string name="range_too_long">チャレンジは最長 365 日です。</string>
+    <string name="nnn_late_title">途中から参加</string>
+    <string name="btn_continue">続ける</string>
+    <string name="challenge_armed">⏳ 待機中：チャレンジは %1$s 00:00 に自動で始まり、%2$s まで続きます。開始前ならまだ取り消せます。</string>
+    <string name="challenge_armed_started">チャレンジを待機させました。%1$s に自動で始まります。💪</string>
+    <string name="btn_cancel_armed">待機中のチャレンジを取り消す</string>
+    <string name="cancel_armed_text">チャレンジはまだ始まっていません。取り消しますか？いつでも新しく開始できます。</string>
+    <string name="cancel_armed_done">待機中のチャレンジを取り消しました。</string>
+    <string name="challenge_info_nnn">No Nut November %1$d</string>
+    <string name="btn_extend_challenge">チャレンジを延長</string>
+    <string name="extend_picker_title">新しい最終日</string>
+    <string name="extend_title">%1$s まで延長しますか？</string>
+    <string name="extend_text">チャレンジの終了は %2$s から %1$s に変わります。後から短くすることはできません。</string>
+    <string name="extend_done">チャレンジを延長しました。💪</string>
+    <string name="extend_invalid">より後の日を選んでください（合計 365 日まで）。</string>
+    <string name="btn_self_report">つまずいた – 正直に報告する</string>
+    <string name="self_report_title">正直に話してくれてありがとう</string>
+    <string name="self_report_text">保護が止まっていた間などに何かがすり抜けて、避けたかったことをしてしまった場合は、ここに記録できます。\n\n保護はオンのまま、チャレンジも続きます。今回のチャレンジのクリーン達成バッジが付与されなくなるだけです。つまずきは終わりではありません。これからの一日一日がちゃんと意味を持ちます。</string>
+    <string name="self_report_confirm">報告する</string>
+    <string name="self_report_done">記録しました。続けましょう。今日は新しい一日です。🌿</string>
+    <string name="self_report_note">今回のチャレンジでつまずきを報告しました。保護は引き続き有効です。続けましょう、毎日に意味があります。</string>
+    <string name="card_badges">バッジ</string>
+    <string name="badges_title">バッジ</string>
+    <string name="btn_badges">バッジを見る</string>
+    <string name="badges_intro">バッジはチャレンジや見守りが終わっても残ります。この端末にのみ保存され、どこにも送信されません。</string>
+    <string name="badges_none">まだバッジはありません。最初の一つは思ったより近くにあります。🌱</string>
+    <string name="badges_cat_empty">まだありません。</string>
+    <string name="badges_cat_nnn">No Nut November</string>
+    <string name="badges_cat_custom">自分のチャレンジ</string>
+    <string name="badges_cat_sup">保護のもとで</string>
+    <string name="badges_cat_hm">つらい瞬間</string>
+    <string name="badges_cat_relax">リラクゼーション</string>
+    <string name="relax_title">リラクゼーション</string>
+    <string name="btn_relaxation">🌿 リラクゼーション</string>
+    <string name="relax_intro">1 分半、自分のための時間をとりましょう。円に合わせてゆっくり呼吸します：吸って、止めて、吐いて、止めて。</string>
+    <string name="badges_next_fmt">次の目標：%1$s</string>
+    <string name="badges_new_footer">よくできました。自分のペースで続けましょう。</string>
+    <string name="badge_earned_on">獲得日：%1$s</string>
+    <string name="badge_nnn_w1">ブロンズの火花</string>
+    <string name="badge_nnn_w2">シルバーの根性</string>
+    <string name="badge_nnn_w3">ゴールドの集中</string>
+    <string name="badge_custom_done">守った約束</string>
+    <string name="badge_custom_w1">安定の 1 週間</string>
+    <string name="badge_custom_w2">2 週間の集中</string>
+    <string name="badge_custom_m1">1 か月マスター</string>
+    <string name="badge_custom_m3">3 か月の伝説</string>
+    <string name="badge_sup_3">安心のスタート</string>
+    <string name="badge_sup_7">守られた 1 週間</string>
+    <string name="badge_sup_14">守られた 2 週間</string>
+    <string name="badge_sup_30">見守りの 1 か月</string>
+    <string name="badge_hm_1">はじめての深呼吸</string>
+    <string name="badge_hm_5">穏やかな心</string>
+    <string name="badge_hm_10">安定したリズム</string>
+    <string name="badge_hm_25">落ち着きの達人</string>
+    <string name="badge_desc_nnn_week">No Nut November の第 %1$d 週を達成</string>
+    <string name="badge_desc_nnn_full">No Nut November を最後までやり遂げた</string>
+    <string name="badge_desc_custom_done">自分のチャレンジを達成</string>
+    <string name="setting_child_lock">子ども用ロック表示</string>
+    <string name="child_lock_auto">自動（コンテンツフィルタモードで保護者 PIN 設定時にオン）</string>
+    <string name="child_lock_on">オン</string>
+    <string name="child_lock_off">オフ</string>
+    <string name="child_lock_forced">オン – 保護者向けアプリ（Family Link / Family Safety）がインストールされています</string>
+    <string name="comp_private_dns">プライベート DNS（プロバイダ指定）</string>
+    <string name="btn_recommended_apps">おすすめアプリ（ブラウザ、SNS）…</string>
+    <string name="rec_title">おすすめアプリ</string>
+    <string name="rec_note">事前に選択されているものはありません。必要なものだけ選んでください。\n\nブラウザを推奨するのは、多くのブラウザに PBlock がフィルタできない独自の「セキュア DNS」（DNS over HTTPS）や内蔵 VPN があるためです。ブラウザ側でそれをオフにする方法もありますが、ブラウザをブロックするのが確実です。\n\nこの端末にインストールされているアプリのみ表示されます。重要なアプリにはいつもの警告が出ます。追加したものは 15 分以内なら取り消せます。</string>
+    <string name="rec_group_browsers">ブラウザ</string>
+    <string name="rec_group_social">SNS</string>
+    <string name="rec_none">おすすめアプリはインストールされていないか、すでにリストに入っています。</string>
+    <plurals name="nnn_late_text">
+        <item quantity="other">%1$d 日遅れての参加です。厳密には No Nut November の途中参加はないため、これは通常の 30 日間の禁欲チャレンジになります（終了：%2$s）。自分のチャレンジのバッジの対象になりますが、NNN バッジは獲得できません。</item>
+    </plurals>
+    <plurals name="challenge_info_custom">
+        <item quantity="other">カスタムチャレンジ（%1$d 日間）</item>
+    </plurals>
+    <plurals name="badges_count">
+        <item quantity="other">獲得したバッジ：%1$d 個</item>
+    </plurals>
+    <plurals name="badges_new_title">
+        <item quantity="other">新しいバッジ！🎉</item>
+    </plurals>
+    <plurals name="badge_desc_custom_len">
+        <item quantity="other">%1$d 日以上のチャレンジを達成</item>
+    </plurals>
+    <plurals name="badge_desc_sup">
+        <item quantity="other">%1$d 日連続で保護</item>
+    </plurals>
+    <plurals name="badge_desc_hm">
+        <item quantity="other">最後までやった呼吸セッション %1$d 回</item>
+    </plurals>
+    <plurals name="hm_completed">
+        <item quantity="other">最後までやった呼吸セッション：%1$d 回</item>
+    </plurals>
+    <plurals name="hm_next_badge">
+        <item quantity="other">次のバッジ：%1$s – あと %2$d 回</item>
+    </plurals>
+    <plurals name="supervision_days">
+        <item quantity="other">🛡 連続保護：%1$d 日</item>
     </plurals>
 </resources>
