@@ -20,10 +20,13 @@ Release APKs are signed by SAWorks. Signing certificate SHA-256:
 
 ## Features
 
-- **No Nut November mode** – a challenge for November 2026. After you start it (by typing a confirmation word), the protections stay locked until November 30, 2026, 23:59 (Budapest time), then everything unlocks automatically.
+- **Challenge mode** – a No Nut November preset every year (it can be started from October 25 and waits until November 1) or a custom challenge of any length from 1 to 365 days, picked on a calendar. After you start it (by typing a confirmation word), the protections stay locked until the end of the last day (in your time zone), then everything unlocks automatically. A running challenge can be extended but never shortened.
+- **Readiness check** – before a lock starts, PBlock checks the VPN, accessibility, device admin, "Block connections without VPN" and Private DNS, and recommends Always-on VPN.
+- **Badges** – earned for No Nut November weeks, completed challenges, days under parental supervision and completed breathing sessions. They are based on use only: blocked attempts never count against you, one warning day is forgiven, and you can honestly report a slip.
+- **Child lock** – on a supervised device (content filter with a parent PIN, or when Google Family Link / Microsoft Family Safety is installed) the challenge parts are hidden and "Hard moment" becomes "Relaxation".
 - **Content-filter mode** – a general filter without the challenge, with an optional time lock or parent-PIN lock.
 - **Site filter (DNS)** – a built-in adult blocklist (StevenBlack/hosts "porn-only") including all subdomains and the `.xxx`, `.porn`, `.sex` and `.adult` endings, plus optional Cloudflare for Families DNS (1.1.1.3 / 1.0.0.3). You can add your own blocked sites and exceptions.
-- **App blocker** – closes chosen apps when they are opened (Brave, X and Telegram during the challenge, or any launchable app in content-filter mode).
+- **App blocker** – closes chosen apps when they are opened (Brave, X and Telegram during the challenge, or any launchable app in content-filter mode). An optional list of recommended apps (browsers with their own secure DNS, social apps) can be added in one step; nothing is preselected.
 - **Uninstall protection** – while a lock is active, PBlock cannot be uninstalled and its setup pages in the Settings app are locked.
 - **Calendar and statistics** – clean days, days with a blocked attempt, and warnings when the protections were down or the clock was changed.
 - **"Hard moment" screen** – a box-breathing exercise for when you are struggling.
@@ -53,12 +56,11 @@ A bug report leaves the device only if you send it yourself from your e-mail app
 
 PBlock makes slipping up harder. It is not unbreakable, and a determined person with full access to the phone can get around it.
 
-- **Encrypted DNS bypasses the filter**: Private DNS set to a custom provider, "Secure DNS" / DNS-over-HTTPS in Chrome, Firefox, Edge, Opera and others, or browsers with a built-in VPN. PBlock warns about Private DNS. The in-app tips explain how to turn the rest off.
+- **Encrypted DNS bypasses the filter**: Private DNS set to a custom provider, "Secure DNS" / DNS-over-HTTPS in Chrome, Firefox, Edge, Opera and others, or browsers with a built-in VPN. PBlock warns about Private DNS, does not start a lock while it is set, and blocks its settings screen during a lock. The in-app tips explain how to turn the rest off.
 - **Another VPN app** replaces PBlock's VPN, because Android allows only one VPN at a time.
 - **Filtering is by domain only.** It cannot see page content, images, or sites reached by raw IP address, and no blocklist is complete.
 - **Safe mode, a factory reset, or ADB / a computer** can remove the protections. Safe-mode boots and protection gaps are detected and marked in the calendar, but not prevented.
 - Some phone makers' Settings apps differ, so locking the setup pages may not work on every device.
-- The challenge dates are fixed to November 2026 (Budapest time).
 
 ## Building
 

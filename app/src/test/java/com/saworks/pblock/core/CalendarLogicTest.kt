@@ -1,5 +1,6 @@
 package com.saworks.pblock.core
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -76,5 +77,41 @@ class CalendarLogicTest {
         assertEquals(1, CalendarLogic.daysRemaining(d(30)))
         assertEquals(0, CalendarLogic.daysRemaining(LocalDate.of(2026, 12, 2)))
         assertEquals(40, CalendarLogic.daysRemaining(LocalDate.of(2026, 10, 22)))
+    }
+
+    @Test fun daysAfterTheLastDayAreNotInTheChallenge() {
+        val cells = CalendarLogic.buildMonth(nov, d(1), d(20), emptyMap(), emptyMap(), challengeLastDay = d(14))
+        assertTrue(cells[13].inChallenge)
+        assertEquals(DayMark.STAR, cells[13].mark)
+        assertFalse(cells[14].inChallenge)
+        assertEquals(DayMark.NONE, cells[14].mark)
+    }
+
+    @Test fun challengeSpanningTheYearEnd() {
+        val start = LocalDate.of(2026, 12, 20)
+        val last = LocalDate.of(2027, 1, 10)
+        val today = LocalDate.of(2027, 1, 5)
+        val dec = CalendarLogic.buildMonth(YearMonth.of(2026, 12), start, today, emptyMap(), emptyMap(), last)
+        val jan = CalendarLogic.buildMonth(YearMonth.of(2027, 1), start, today, emptyMap(), emptyMap(), last)
+        assertEquals(DayMark.NONE, dec[18].mark)
+        assertEquals(DayMark.STAR, dec[19].mark)
+        assertEquals(DayMark.STAR, jan[3].mark)
+        assertTrue(jan[9].inChallenge)
+        assertFalse(jan[10].inChallenge)
+    }
+
+    @Test fun warnDaysInRange() {
+        val w = mapOf(d(2) to 1, d(5) to 3, d(9) to 0, d(20) to 1)
+        assertEquals(2, CalendarLogic.warnDaysIn(w, d(1), d(10)))
+        assertEquals(1, CalendarLogic.warnDaysIn(w, d(5), d(5)))
+        assertEquals(0, CalendarLogic.warnDaysIn(w, d(6), d(19)))
+        assertEquals(3, CalendarLogic.warnDaysIn(w, d(1), d(30)))
+    }
+
+    @Test fun daysRemainingForACustomChallenge() {
+        val c = ChallengeSpec.custom(LocalDate.of(2027, 1, 1), LocalDate.of(2027, 1, 10), ZoneId.of("UTC")).toChallenge()
+        assertEquals(10, CalendarLogic.daysRemaining(LocalDate.of(2027, 1, 1), c))
+        assertEquals(1, CalendarLogic.daysRemaining(LocalDate.of(2027, 1, 10), c))
+        assertEquals(0, CalendarLogic.daysRemaining(LocalDate.of(2027, 1, 11), c))
     }
 }

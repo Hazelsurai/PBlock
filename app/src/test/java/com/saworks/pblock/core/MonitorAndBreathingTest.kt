@@ -1,5 +1,6 @@
 package com.saworks.pblock.core
 
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -36,5 +37,16 @@ class MonitorAndBreathingTest {
         assertEquals(6, BoxBreathing.at(95_999)!!.round)
         assertNull(BoxBreathing.at(96_000))
         assertNull(BoxBreathing.at(-1))
+    }
+
+    @Test fun privateDnsIsMonitoredAsAComponent() {
+        assertEquals(listOf(Events.COMP_VPN, Events.COMP_ACCESSIBILITY, Events.COMP_PRIVATE_DNS), Events.MONITORED)
+        assertEquals("private-dns", Events.COMP_PRIVATE_DNS)
+        // A strict provider is "down" like a protection; it uses the same down/up tracking and grace period.
+        val g = MonitorLogic.GRACE_MS
+        assertEquals(MonitorLogic.Action.START, MonitorLogic.step(up = false, since = 0, logged = false, now = 10))
+        assertEquals(MonitorLogic.Action.LOG_OFF, MonitorLogic.step(up = false, since = 10, logged = false, now = 10 + g))
+        assertTrue(Events.isWarning(Events.DOWN))
+        assertEquals(listOf("private-dns", "off", "123"), Events.parts("private-dns|off|123"))
     }
 }

@@ -1,0 +1,5 @@
+- Novo: desafios de qualquer duração (1-365 dias) escolhidos no calendário e um modelo anual de No Nut November. Desafios em andamento só podem ser estendidos.
+- Medalhas por semanas do desafio, desafios concluídos, dias de supervisão e sessões de respiração. Tentativas bloqueadas nunca contam.
+- Verificação antes do bloqueio e proteção do DNS privado.
+- Apps recomendados (opcional).
+- Bloqueio infantil: em aparelhos supervisionados o desafio fica oculto e Momento difícil vira Relaxamento.

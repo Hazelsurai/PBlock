@@ -1,0 +1,5 @@
+- Neu: Challenges beliebiger Länge (1-365 Tage) im Kalender wählbar, dazu jedes Jahr eine No-Nut-November-Vorlage. Laufende Challenges nur verlängerbar.
+- Abzeichen für Challenge-Wochen, abgeschlossene Challenges, betreute Tage und Atemübungen. Blockierte Versuche zählen nie.
+- Prüfung vor einer Sperre, Schutz für privates DNS.
+- Liste empfohlener Apps (optional).
+- Kindersperre: auf betreuten Geräten ist die Challenge ausgeblendet, aus „Schwerer Moment“ wird „Entspannung“.

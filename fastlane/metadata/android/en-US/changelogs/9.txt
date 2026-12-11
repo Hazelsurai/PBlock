@@ -1,0 +1,5 @@
+- New: challenges of any length (1-365 days) picked on a calendar, and a yearly No Nut November preset. A running challenge can only be extended.
+- Badges for challenge weeks, completed challenges, supervision days and breathing sessions. Blocked attempts never count.
+- Readiness check before a lock, plus Private DNS protection.
+- Recommended apps list (opt-in).
+- Child lock: on supervised devices the challenge is hidden and Hard moment becomes Relaxation.

@@ -1,5 +1,7 @@
 package com.saworks.pblock.core
 
+import java.time.ZoneId
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -31,5 +33,26 @@ class LockPolicyTest {
     @Test fun remainingTime() {
         assertEquals(1L, LockPolicy.remaining(t(2026, 11, 30, 0, 0)).toDays())
         assertEquals(0L, LockPolicy.remaining(t(2026, 12, 2, 0, 0)).toMillis())
+    }
+
+    @Test fun customEndMillis() {
+        val spec = ChallengeSpec.custom(LocalDate.of(2027, 2, 1), LocalDate.of(2027, 2, 28), LockPolicy.ZONE)
+        assertTrue(LockPolicy.isLocked(activated, spec.endAt - 1, spec.endAt))
+        assertFalse(LockPolicy.isLocked(activated, spec.endAt, spec.endAt))
+        assertTrue(LockPolicy.isFinished(activated, spec.endAt, spec.endAt))
+        assertEquals(1000L, LockPolicy.remaining(spec.endAt - 1000, spec.endAt).toMillis())
+    }
+
+    @Test fun canActivateASpec() {
+        val spec = ChallengeSpec.custom(LocalDate.of(2027, 2, 1), LocalDate.of(2027, 2, 28), ZoneId.of("UTC"))
+        assertTrue(LockPolicy.canActivate(spec, spec.startAt - 1))
+        assertTrue(LockPolicy.canActivate(spec, spec.endAt - 1))
+        assertFalse(LockPolicy.canActivate(spec, spec.endAt))
+        val tooLong = ChallengeSpec.custom(LocalDate.of(2027, 1, 1), LocalDate.of(2028, 1, 1), ZoneId.of("UTC"))
+        assertFalse(LockPolicy.canActivate(tooLong, tooLong.startAt))
+    }
+
+    @Test fun legacyEndIsUnchanged() {
+        assertEquals(LockPolicy.LOCK_END_MILLIS, LockPolicy.LEGACY_NNN_2026_END)
     }
 }

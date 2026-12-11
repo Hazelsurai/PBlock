@@ -127,4 +127,32 @@ class SettingsGuardTest {
         assertTrue(SettingsGuard.confirmMatches("eu me comprometo", listOf("EU ME COMPROMETO", "VÁLLALOM")))
         assertTrue(SettingsGuard.confirmMatches("やりぬきます", listOf("やりぬきます", "VÁLLALOM")))
     }
+
+    private fun dns(text: String, cls: String? = "com.android.settings.SubSettings", ids: List<String> = emptyList(), guard: Boolean = true) =
+        SettingsGuard.shouldBounce(SettingsGuard.Screen(settings, cls, text, ids), guardDateTime = false, guardPrivateDns = guard)
+
+    @Test fun privateDnsDialogBouncesWithoutPBlockOnScreen() {
+        assertTrue(dns("Private DNS\nOff\nAutomatic\nPrivate DNS provider hostname"))
+        assertTrue(dns("Privát DNS\nKi\nAutomatikus"))
+        assertTrue(dns("Privates DNS\nAus\nAutomatisch"))
+        assertTrue(dns("Частный DNS-сервер\nОтключено"))
+        assertTrue(dns("私人 DNS\n关闭"))
+        assertTrue(dns("DNS particular\nDesativado"))
+        assertTrue(dns("プライベート DNS\nOFF"))
+    }
+
+    @Test fun privateDnsLanguageIndependentSignals() {
+        assertTrue(dns("???", cls = "com.android.settings.network.PrivateDnsModeDialogPreference"))
+        assertTrue(dns("???", ids = listOf("com.android.settings:id/private_dns_mode_provider_hostname")))
+    }
+
+    @Test fun networkListWithPrivateDnsEntryDoesNotBounce() {
+        assertFalse(dns("Network & internet\nInternet\nHotspot\nPrivate DNS\nAutomatic"))
+        assertFalse(dns("Hálózat és internet\nPrivát DNS\nAutomatikus"))
+    }
+
+    @Test fun privateDnsOnlyGuardedWhenAsked() {
+        assertFalse(dns("Private DNS\nOff\nAutomatic", guard = false))
+        assertFalse(SettingsGuard.shouldBounce(SettingsGuard.Screen("com.example.app", "x.PrivateDns", "Private DNS"), guardPrivateDns = true))
+    }
 }

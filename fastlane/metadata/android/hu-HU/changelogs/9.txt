@@ -1,0 +1,5 @@
+- Új: tetszőleges hosszú (1-365 napos) kihívás naptárból választva, és évente No Nut November sablon. A futó kihívás csak meghosszabbítható.
+- Jelvények a kihívás heteiért, teljesített kihívásokért, felügyelt napokért és légzőgyakorlatokért. A tiltott próbálkozások soha nem számítanak.
+- Indulás előtti ellenőrzőlista és Privát DNS-védelem.
+- Ajánlott appok listája (opcionális).
+- Gyerekzár: felügyelt eszközön a kihívás rejtve, a Nehéz pillanat helyett Relaxáció.

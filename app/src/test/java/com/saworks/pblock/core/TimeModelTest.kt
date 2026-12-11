@@ -86,4 +86,30 @@ class TimeModelTest {
         assertFalse(TimeModel.isSane(0))
         assertFalse(TimeModel.isSane(ZonedDateTime.of(2041, 1, 1, 0, 0, 0, 0, zone).toInstant().toEpochMilli()))
     }
+
+    @Test fun armedUntilStartByEstimate() {
+        val start = t(1, 0)
+        val end = t(1, 0, 12)
+        val act = t(28, 12, 10)
+        // Before the start: armed, not locked.
+        assertTrue(TimeModel.isArmed(act, start, start - 1))
+        assertFalse(TimeModel.isLocked(act, start - 1, end, start, start - 1))
+        // Locking early is safe: the estimate (even without trusted time) arms -> locks.
+        assertFalse(TimeModel.isArmed(act, start, start))
+        assertTrue(TimeModel.isLocked(act, 0L, end, start, start))
+        // Not started: never armed.
+        assertFalse(TimeModel.isArmed(0L, start, start - 1))
+    }
+
+    @Test fun customEndNeedsTrustedTime() {
+        val start = t(1, 0)
+        val end = t(1, 0, 12)
+        val act = t(1, 1)
+        // Device clock past the end, trusted lower bound not: still locked, awaiting trusted end.
+        assertTrue(TimeModel.isLocked(act, end - 1, end, start, end + 5))
+        assertTrue(TimeModel.awaitingTrustedEnd(act, end - 1, end + 5, end))
+        assertFalse(TimeModel.isFinished(act, end - 1, end))
+        assertTrue(TimeModel.isFinished(act, end, end))
+        assertFalse(TimeModel.isLocked(act, end, end, start, end))
+    }
 }
