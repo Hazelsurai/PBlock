@@ -26,6 +26,7 @@ import com.saworks.pblock.access.BlockerAccessibilityService
 import com.saworks.pblock.core.AppSafety
 import com.saworks.pblock.core.DomainInput
 import com.saworks.pblock.core.FilterGrace
+import com.saworks.pblock.core.RecommendedApps
 import com.saworks.pblock.core.SettingsGuard
 import com.saworks.pblock.data.AppRules
 import com.saworks.pblock.data.Lock
@@ -47,6 +48,9 @@ class FilterSettingsActivity : AppCompatActivity() {
     private lateinit var b: ActivityFilterSettingsBinding
     private val main = Handler(Looper.getMainLooper())
     private var updating = false
+    /** Set while applying a pick from the recommended list: also turns on app blocking (and the challenge switch). */
+    private var recommendedPick = false
+    private var recommendedForChallenge = false
 
     private data class AppEntry(val pkg: String, val label: String, val suggested: Boolean)
 
@@ -97,6 +101,10 @@ class FilterSettingsActivity : AppCompatActivity() {
             }
         }
         b.btnChooseApps.setOnClickListener { chooseApps() }
+        b.btnRecommendedApps.setOnClickListener { showRecommendedIntro(forChallenge = false) }
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_RECOMMENDED, false)) {
+            main.post { if (!isFinishing) showRecommendedIntro(forChallenge = intent.getBooleanExtra(EXTRA_FOR_CHALLENGE, false)) }
+        }
 
         Thread {
             val n = try { Blocklist.get(applicationContext).size } catch (_: Exception) { 0 }
@@ -228,9 +236,13 @@ class FilterSettingsActivity : AppCompatActivity() {
     private fun installedSuggestions(): Set<String> =
         BlockerAccessibilityService.BLOCKED_APPS.keys.filter { isInstalled(it) }.toSet()
 
-    private companion object {
-        const val SWITCH_ITEM = "challenge"
-        const val APPS_ITEM = "apps"
+    companion object {
+        private const val SWITCH_ITEM = "challenge"
+        private const val APPS_ITEM = "apps"
+        /** Open the recommended-apps picker right away (offered in the challenge start flow). */
+        const val EXTRA_RECOMMENDED = "recommended"
+        /** The pick also turns on "Challenge also blocks my lists". */
+        const val EXTRA_FOR_CHALLENGE = "for_challenge"
     }
 
     private fun isInstalled(pkg: String) = try {
@@ -269,6 +281,8 @@ class FilterSettingsActivity : AppCompatActivity() {
     }
 
     private fun showAppPicker(apps: List<AppEntry>) {
+        recommendedPick = false
+        recommendedForChallenge = false
         val current = Prefs.blockedApps(this) ?: installedSuggestions()
         val checked = BooleanArray(apps.size) { apps[it].pkg in current }
         val labels = apps.map { if (it.suggested) getString(R.string.fs_suggested, it.label) else it.label }.toTypedArray()
@@ -282,6 +296,53 @@ class FilterSettingsActivity : AppCompatActivity() {
                 val added = chosen - current
                 if (added.isEmpty()) applyApps(current, chosen.toSet())
                 else confirmAdded(current, chosen.toSet(), apps.filter { it.pkg in added })
+            }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
+    }
+
+    // ---------------------------------------------------------------- recommended apps (opt-in)
+
+    private fun showRecommendedIntro(forChallenge: Boolean) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.rec_title)
+            .setMessage(R.string.rec_note)
+            .setPositiveButton(R.string.btn_rec_choose) { _, _ -> chooseRecommended(forChallenge) }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
+    }
+
+    private fun chooseRecommended(forChallenge: Boolean) {
+        Thread {
+            val launcher = launcherApps()
+            val current = Prefs.blockedApps(this) ?: emptySet()
+            val offer = RecommendedApps.offer(launcher.map { it.pkg }.toSet(), if (Prefs.appBlockingEnabled(this)) current else emptySet(), AppRules.defaultDialer(this))
+            val entries = offer.map { pkg -> launcher.first { it.pkg == pkg } }
+            main.post { if (!isFinishing) showRecommendedPicker(entries, forChallenge) }
+        }.start()
+    }
+
+    private fun showRecommendedPicker(entries: List<AppEntry>, forChallenge: Boolean) {
+        if (entries.isEmpty()) {
+            Toast.makeText(this, R.string.rec_none, Toast.LENGTH_LONG).show()
+            return
+        }
+        val checked = BooleanArray(entries.size) // opt-in: nothing preselected
+        val labels = entries.map { e ->
+            val group = getString(if (RecommendedApps.groupOf(e.pkg) == RecommendedApps.Group.BROWSERS) R.string.rec_group_browsers else R.string.rec_group_social)
+            getString(R.string.rec_item_fmt, e.label, group)
+        }.toTypedArray()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.rec_title)
+            .setMultiChoiceItems(labels, checked) { _, i, on -> checked[i] = on }
+            .setPositiveButton(R.string.btn_ok) { _, _ ->
+                val picked = entries.filterIndexed { i, _ -> checked[i] }
+                if (picked.isEmpty()) return@setPositiveButton
+                // With app blocking off, the old list is not in force: start from it anyway so nothing is lost.
+                val current = Prefs.blockedApps(this) ?: emptySet()
+                recommendedPick = true
+                recommendedForChallenge = forChallenge
+                confirmAdded(current, current + picked.map { it.pkg }, picked)
             }
             .setNegativeButton(R.string.btn_cancel, null)
             .show()
@@ -362,6 +423,26 @@ class FilterSettingsActivity : AppCompatActivity() {
     private fun applyApps(current: Set<String>, chosen: Set<String>) {
         val removed = current - chosen
         val added = chosen - current
+        if (recommendedPick) {
+            // Only adds (tightens): turn on app blocking, and for the challenge flow the challenge switch too.
+            val forChallenge = recommendedForChallenge
+            recommendedPick = false
+            recommendedForChallenge = false
+            if (added.isEmpty()) return
+            val now = TrustedTime.now(this)
+            Prefs.setBlockedApps(this, chosen)
+            Prefs.markAdded(this, Prefs.ADDED_APP, added, now)
+            if (!Prefs.appBlockingEnabled(this)) {
+                Prefs.markAdded(this, Prefs.ADDED_SWITCH, listOf(APPS_ITEM), now)
+                Prefs.setAppBlockingEnabled(this, true)
+            }
+            if (forChallenge && !Prefs.challengeUsesFilterLists(this)) {
+                Prefs.markAdded(this, Prefs.ADDED_SWITCH, listOf(SWITCH_ITEM), now)
+                Prefs.setChallengeUsesFilterLists(this, true)
+            }
+            render()
+            return
+        }
         if (removed.isEmpty() && added.isEmpty()) return
         val now = TrustedTime.now(this)
         val grace = FilterGrace.removalAllowed(removed, { Prefs.addedAt(this, Prefs.ADDED_APP, it) }, now)

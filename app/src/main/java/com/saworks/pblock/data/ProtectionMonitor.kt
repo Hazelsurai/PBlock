@@ -12,7 +12,7 @@ import com.saworks.pblock.vpn.PBlockVpnService
  *  - restarts PBlock never saw (BOOT_COUNT jumped by more than one), typically safe mode, where Android
  *    does not run third-party apps at all,
  *  - PackageManager.isSafeMode(),
- *  - the DNS filter or the app blocker being off for longer than a short grace period,
+ *  - the DNS filter or the app blocker being off, or a strict Private DNS being set, for longer than a short grace period,
  *  - device clock changes (via [TrustedTime.observe]).
  * Called from the services' timers, app start, boot and TIME_SET.
  */
@@ -38,6 +38,7 @@ object ProtectionMonitor {
         val app = ctx.applicationContext
         TrustedTime.observe(app)?.let { if (Lock.isTimeLocked(app)) AttemptLog.log(app, Events.CLOCK, it) }
         TrustedTime.syncAsync(app)
+        BadgeEngine.evaluate(app) // throttled (~10 min); also runs (forced) right before the retention clean-up
         HistoryRetention.apply(app)
 
         val p = sp(app)
@@ -50,7 +51,7 @@ object ProtectionMonitor {
         if (locked && app.packageManager.isSafeMode) AttemptLog.log(app, Events.SAFE_MODE, "now")
 
         val e = p.edit()
-        for (c in listOf(Events.COMP_VPN, Events.COMP_ACCESSIBILITY)) {
+        for (c in Events.MONITORED) {
             if (!locked) {
                 e.remove("down_since_$c").remove("down_boot_$c").remove("down_logged_$c")
                 continue
@@ -77,6 +78,8 @@ object ProtectionMonitor {
 
     private fun isUp(ctx: Context, c: String): Boolean = when (c) {
         Events.COMP_VPN -> PBlockVpnService.running
+        // A strict Private DNS provider bypasses the DNS filter: "down" while it is set.
+        Events.COMP_PRIVATE_DNS -> Protections.privateDnsStrictHost(ctx) == null
         else -> BlockerAccessibilityService.connected && Protections.accessibilityEnabled(ctx)
     }
 }

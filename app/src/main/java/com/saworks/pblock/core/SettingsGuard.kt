@@ -145,6 +145,21 @@ object SettingsGuard {
         "дата и время", "日期和时间", "日期与时间", "日期和時間", "日期與時間", "data e hora", "日付と時刻",
     )
 
+    /** Private DNS screen / dialog (language-independent signals). */
+    val PRIVATE_DNS_CLASS_HINTS = listOf("PrivateDns")
+    val PRIVATE_DNS_ID_HINTS = listOf("private_dns")
+
+    /**
+     * Title of the Private DNS dialog / page per system language (lowercase), matched only as the first text on screen,
+     * so the "Private DNS" entry on the Network & internet list does not count.
+     */
+    val PRIVATE_DNS_TITLES = setOf(
+        "private dns", "private dns mode", "privát dns", "privát dns-szolgáltató", "privates dns", "privater dns",
+        "частный dns-сервер", "частный dns", "персональный dns-сервер", "личный dns-сервер",
+        "私人 dns", "私人dns", "私密 dns", "私有 dns", "dns particular", "dns privado", "dns privada",
+        "プライベート dns", "プライベートdns",
+    )
+
     private val ALL_DATETIME_KEYWORDS: List<String> = DATETIME_KEYWORDS.values.flatten().distinct()
 
     private val ALL_KEYWORDS: List<String> = SETTINGS_KEYWORDS.values.flatten().distinct()
@@ -160,11 +175,15 @@ object SettingsGuard {
 
     fun isGuardedPackage(pkg: String): Boolean = pkg in SETTINGS_PKGS || pkg == SYSTEMUI
 
-    /** @param guardDateTime also bounce Date & time settings (only time-based locks need that). */
-    fun shouldBounce(s: Screen, guardDateTime: Boolean = true): Boolean {
+    /**
+     * @param guardDateTime also bounce Date & time settings (only time-based locks need that).
+     * @param guardPrivateDns also bounce the Private DNS screen (any lock: a strict provider bypasses the filter).
+     */
+    fun shouldBounce(s: Screen, guardDateTime: Boolean = true, guardPrivateDns: Boolean = false): Boolean {
         if (!isGuardedPackage(s.pkg)) return false
         val t = s.text.lowercase(Locale.ROOT)
         if (guardDateTime && s.pkg in SETTINGS_PKGS && isDateTimeScreen(s, t)) return true
+        if (guardPrivateDns && s.pkg in SETTINGS_PKGS && isPrivateDnsScreen(s, t)) return true
         if (APP_LABELS.none { t.contains(it) }) return false // only screens that show PBlock
         if (s.pkg == SYSTEMUI) return !isSystemUiShade(s) && DISCONNECT_KEYWORDS.any { t.contains(it) }
         val cls = s.windowClass.orEmpty()
@@ -195,6 +214,18 @@ object SettingsGuard {
         val title = lowerText.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }
         if (title != null && title in DATETIME_TITLES) return true
         return ALL_DATETIME_KEYWORDS.any { lowerText.contains(it) }
+    }
+
+    /**
+     * The Private DNS dialog or page: matched only by window class, view ID or the first line (title), never by the
+     * entry text on the Network & internet list, so that list screen does not bounce.
+     */
+    fun isPrivateDnsScreen(s: Screen, lowerText: String = s.text.lowercase(Locale.ROOT)): Boolean {
+        val cls = s.windowClass.orEmpty()
+        if (PRIVATE_DNS_CLASS_HINTS.any { cls.contains(it) }) return true
+        if (s.viewIds.any { id -> val l = id.lowercase(Locale.ROOT); PRIVATE_DNS_ID_HINTS.any { l.contains(it) } }) return true
+        val title = lowerText.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() } ?: return false
+        return title in PRIVATE_DNS_TITLES
     }
 
     /** Accepts the localized confirmation word and always the Hungarian original, ignoring case/accents/spacing. */

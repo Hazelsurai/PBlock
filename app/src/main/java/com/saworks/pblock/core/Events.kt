@@ -9,13 +9,18 @@ object Events {
     const val CLOCK = "clock"
     /** Target: "boots|<n>" (restarts PBlock did not see, e.g. safe mode) or "now". */
     const val SAFE_MODE = "safe-mode"
-    /** Target: "<vpn|accessibility>|off|<sinceMillis>" or "<vpn|accessibility>|on|<durationMillis>". */
+    /** Target: "<vpn|accessibility|private-dns>|off|<sinceMillis>" or "<vpn|accessibility|private-dns>|on|<durationMillis>". */
     const val DOWN = "down"
     /** "Hard moment" screen opened: informational, never a failure. */
     const val HARD_MOMENT = "hard-moment"
 
     const val COMP_VPN = "vpn"
     const val COMP_ACCESSIBILITY = "accessibility"
+    /** A strict Private DNS provider is set (bypasses the DNS filter); "down" while it is active. */
+    const val COMP_PRIVATE_DNS = "private-dns"
+
+    /** Components the protection monitor watches while a lock holds. */
+    val MONITORED = listOf(COMP_VPN, COMP_ACCESSIBILITY, COMP_PRIVATE_DNS)
 
     fun isAttempt(kind: String) = kind == DNS || kind == DNS_FILTER || kind == APP
     fun isWarning(kind: String) = kind == CLOCK || kind == SAFE_MODE || kind == DOWN

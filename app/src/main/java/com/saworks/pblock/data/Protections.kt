@@ -7,6 +7,8 @@ import android.net.ConnectivityManager
 import android.provider.Settings
 import com.saworks.pblock.access.BlockerAccessibilityService
 import com.saworks.pblock.admin.PBlockAdminReceiver
+import com.saworks.pblock.core.ChildLock
+import com.saworks.pblock.core.Readiness
 import com.saworks.pblock.vpn.PBlockVpnService
 
 object Protections {
@@ -22,6 +24,33 @@ object Protections {
         ctx.getSystemService(DevicePolicyManager::class.java).isAdminActive(PBlockAdminReceiver.component(ctx))
 
     fun allActive(ctx: Context): Boolean = vpnActive() && accessibilityEnabled(ctx) && adminActive(ctx)
+
+    /** The system restores the VPN by itself (Always-on VPN). Only readable while the VPN runs. */
+    fun alwaysOn(): Boolean = vpnActive() && PBlockVpnService.alwaysOn
+
+    /** "Block connections without VPN" is on: with PBlock (DNS-only VPN) that would cut off the internet. */
+    fun lockdown(): Boolean = vpnActive() && PBlockVpnService.lockdown
+
+    /** Pre-start checklist input for [Readiness]. */
+    fun readiness(ctx: Context): Readiness.Result = Readiness.evaluate(
+        Readiness.Input(
+            vpn = vpnActive(),
+            accessibility = accessibilityEnabled(ctx),
+            admin = adminActive(ctx),
+            alwaysOn = alwaysOn(),
+            lockdown = lockdown(),
+            privateDnsStrict = privateDnsStrictHost(ctx) != null,
+        )
+    )
+
+    /** A parental-control app (Family Link, Microsoft Family Safety) is installed: the child-lock view is forced on. */
+    fun familyAppInstalled(ctx: Context): Boolean = ChildLock.familyAppInstalled { pkg ->
+        try { ctx.packageManager.getApplicationInfo(pkg, 0); true } catch (_: Exception) { false }
+    }
+
+    /** The child-lock view is active (setting, supervised filter mode, or a family app). */
+    fun childLock(ctx: Context): Boolean =
+        ChildLock.isChildLock(Prefs.childLockSetting(ctx), Prefs.isFilterMode(ctx), Lock.pinConfigured(ctx), familyAppInstalled(ctx))
 
     /** Hostname of a strict ("Private DNS provider hostname") Private DNS setting, which bypasses the filter. */
     @Suppress("DEPRECATION")

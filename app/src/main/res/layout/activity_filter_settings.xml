@@ -212,6 +212,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/btn_choose_apps" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRecommendedApps"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/btn_recommended_apps" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>

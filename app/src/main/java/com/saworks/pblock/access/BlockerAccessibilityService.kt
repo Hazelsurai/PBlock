@@ -209,7 +209,8 @@ class BlockerAccessibilityService : AccessibilityService() {
         val ids = ArrayList<String>()
         collect(root, text, ids, intArrayOf(0))
         val screen = SettingsGuard.Screen(pkg, windowClass[pkg], text.toString(), ids)
-        if (!SettingsGuard.shouldBounce(screen, guardDateTime = Lock.isTimeLocked(this))) return
+        // Scans only run while a lock holds; the Private DNS page is guarded under every lock (strict DNS bypasses the filter).
+        if (!SettingsGuard.shouldBounce(screen, guardDateTime = Lock.isTimeLocked(this), guardPrivateDns = true)) return
         lastBounce = SystemClock.elapsedRealtime()
         performGlobalAction(GLOBAL_ACTION_BACK)
         main.postDelayed({ performGlobalAction(GLOBAL_ACTION_HOME) }, 120)
