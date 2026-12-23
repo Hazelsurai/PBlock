@@ -69,12 +69,20 @@ object TimeModel {
     fun isFinished(activatedAt: Long, lowerBound: Long, endAt: Long = LockPolicy.LOCK_END_MILLIS): Boolean =
         activatedAt > 0 && lowerBound >= endAt
 
-    /** Generic time lock (content-filter mode): locked until trusted time has passed [until]. Fail closed. */
-    fun isLockedUntil(until: Long, lowerBound: Long): Boolean = until > 0 && lowerBound < until
+    /** Generic time lock (content-filter mode): scheduled for the future and still waiting to start. */
+    fun isTimeLockArmed(startAt: Long, until: Long, estimate: Long): Boolean =
+        until > 0 && startAt > 0 && startAt < until && estimate < startAt
+
+    /**
+     * Generic time lock (content-filter mode): locked from [startAt] (0 = immediate) until trusted time has passed
+     * [until]. Fail closed once started; before [startAt] the lock is armed, not yet locked.
+     */
+    fun isLockedUntil(until: Long, lowerBound: Long, startAt: Long = 0L, estimate: Long = lowerBound): Boolean =
+        until > 0 && !isTimeLockArmed(startAt, until, estimate) && lowerBound < until
 
     /** The device clock says the time lock is over but no trusted time has confirmed it yet. */
-    fun awaitingTrustedUntil(until: Long, lowerBound: Long, estimate: Long): Boolean =
-        isLockedUntil(until, lowerBound) && estimate >= until
+    fun awaitingTrustedUntil(until: Long, lowerBound: Long, estimate: Long, startAt: Long = 0L): Boolean =
+        isLockedUntil(until, lowerBound, startAt, estimate) && estimate >= until
 
     /** The device clock says the challenge is over but no trusted time has confirmed it yet. */
     fun awaitingTrustedEnd(activatedAt: Long, lowerBound: Long, estimate: Long, endAt: Long = LockPolicy.LOCK_END_MILLIS): Boolean =

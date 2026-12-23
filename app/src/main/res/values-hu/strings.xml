@@ -516,4 +516,27 @@
         <item quantity="one">🛡 Védelem alatt: %1$d napja egyfolytában</item>
         <item quantity="other">🛡 Védelem alatt: %1$d napja egyfolytában</item>
     </plurals>
+
+    <!-- Foglalós stílusú tól–ig naptár és időzített tartalomszűrő időzár -->
+    <string name="range_from">Kezdés</string>
+    <string name="range_to">Vége</string>
+    <string name="range_hint_start">Koppints az első napra</string>
+    <string name="range_hint_end">Most koppints az utolsó napra</string>
+    <string name="range_prev_month">Előző hónap</string>
+    <string name="range_next_month">Következő hónap</string>
+    <string name="range_time_start">Kezdés: %1$s</string>
+    <string name="range_time_end">Vége: %1$s</string>
+    <string name="range_time_now">Azonnal</string>
+    <string name="range_time_lock_title">Időzár: -tól -ig</string>
+    <string name="range_starts_later">Indul: %1$s · %2$s</string>
+    <string name="lock_time_armed">⏳ Élesítve: az időzár magától indul ekkor: %1$s, és eddig tart: %2$s. Amíg el nem indul, még visszavonhatod.</string>
+    <string name="time_lock_armed_started">Az időzár élesítve. Magától indul: %1$s. 💪</string>
+    <string name="time_lock_confirm_scheduled_text">Ettől: %1$s eddig: %2$s (%3$s) a védelmek nem kapcsolhatók ki, a szűrő csak szigorítható, nem lazítható. Amíg el nem indul, még visszavonhatod.\n\nA megerősítéshez írd be: %4$s</string>
+    <string name="btn_cancel_armed_time_lock">Élesített időzár visszavonása</string>
+    <string name="cancel_armed_time_lock_text">Az időzár még nem indult el. A visszavonás törli az időzített zárat.</string>
+    <string name="cancel_armed_time_lock_done">Élesített időzár visszavonva.</string>
+    <plurals name="range_days">
+        <item quantity="one">%1$d nap</item>
+        <item quantity="other">%1$d nap</item>
+    </plurals>
 </resources>

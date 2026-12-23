@@ -72,7 +72,11 @@ object Diagnostics {
     /** Lock type and whether it holds right now. Never the PIN. */
     private fun lockDescription(c: Context): String = if (Prefs.isFilterMode(c)) {
         when (Prefs.lockType(c)) {
-            Prefs.LOCK_TIME -> "time lock until ${fmt(Prefs.lockUntil(c))}, ${if (Lock.timeLocked(c)) "active" else "not active"}"
+            Prefs.LOCK_TIME -> when {
+                Lock.timeLockArmed(c) -> "time lock armed ${fmt(Prefs.lockStart(c))} -> ${fmt(Prefs.lockUntil(c))}"
+                Lock.timeLocked(c) -> "time lock until ${fmt(Prefs.lockUntil(c))}, active"
+                else -> "time lock until ${fmt(Prefs.lockUntil(c))}, not active"
+            }
             Prefs.LOCK_PIN -> "parent PIN, " + when {
                 !Pin.isSet(c) -> "no PIN set"
                 Lock.pinLocked(c) -> "locked"

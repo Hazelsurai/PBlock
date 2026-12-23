@@ -67,4 +67,27 @@ class LockModelTest {
         assertFalse(TimeModel.isLocked(act, spec.startAt - 1, spec.endAt, spec.startAt, spec.startAt - 1))
         assertTrue(TimeModel.isLocked(act, spec.startAt, spec.endAt, spec.startAt, spec.startAt))
     }
+
+    @Test fun scheduledFilterTimeLockLifecycle() {
+        val startAt = 2_000_000L
+        val until = 5_000_000L
+
+        // Before startAt: armed, not yet locked
+        assertTrue(TimeModel.isTimeLockArmed(startAt, until, startAt - 1))
+        assertFalse(TimeModel.isLockedUntil(until, startAt - 1, startAt, startAt - 1))
+        assertFalse(TimeModel.awaitingTrustedUntil(until, 0L, startAt - 1, startAt))
+
+        // At startAt: no longer armed, now locked (even without trusted lowerBound -> fail closed)
+        assertFalse(TimeModel.isTimeLockArmed(startAt, until, startAt))
+        assertTrue(TimeModel.isLockedUntil(until, 0L, startAt, startAt))
+        assertTrue(TimeModel.isLockedUntil(until, startAt, startAt, startAt))
+
+        // Device clock passes until, trusted lowerBound hasn't yet -> still locked & awaiting trusted time
+        assertTrue(TimeModel.isLockedUntil(until, until - 1, startAt, until + 10))
+        assertTrue(TimeModel.awaitingTrustedUntil(until, until - 1, until + 10, startAt))
+
+        // Trusted time passes until -> unlocked
+        assertFalse(TimeModel.isLockedUntil(until, until, startAt, until + 10))
+        assertFalse(TimeModel.awaitingTrustedUntil(until, until, until + 10, startAt))
+    }
 }

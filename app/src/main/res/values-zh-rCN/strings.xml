@@ -481,4 +481,26 @@
     <plurals name="supervision_days">
         <item quantity="other">🛡 已连续受保护 %1$d 天</item>
     </plurals>
+
+    <!-- 范围日期选择器与预约定时锁定 -->
+    <string name="range_from">开始</string>
+    <string name="range_to">结束</string>
+    <string name="range_hint_start">轻点第一天</string>
+    <string name="range_hint_end">再轻点最后一天</string>
+    <string name="range_prev_month">上个月</string>
+    <string name="range_next_month">下个月</string>
+    <string name="range_time_start">开始：%1$s</string>
+    <string name="range_time_end">结束：%1$s</string>
+    <string name="range_time_now">立即</string>
+    <string name="range_time_lock_title">定时锁定：从 – 到</string>
+    <string name="range_starts_later">开始于 %1$s · %2$s</string>
+    <string name="lock_time_armed">⏳ 已就绪：定时锁定将于 %1$s 自动开始，持续到 %2$s。开始前仍可取消。</string>
+    <string name="time_lock_armed_started">定时锁定已就绪，将于 %1$s 自动开始。💪</string>
+    <string name="time_lock_confirm_scheduled_text">从 %1$s 到 %2$s（%3$s）期间无法关闭保护，过滤规则只能收紧、不能放宽。开始前仍可取消。\n\n请输入 %4$s 以确认：</string>
+    <string name="btn_cancel_armed_time_lock">取消已就绪的定时锁定</string>
+    <string name="cancel_armed_time_lock_text">定时锁定尚未开始。取消后将移除此次预约锁定。</string>
+    <string name="cancel_armed_time_lock_done">已取消就绪的定时锁定。</string>
+    <plurals name="range_days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
 </resources>

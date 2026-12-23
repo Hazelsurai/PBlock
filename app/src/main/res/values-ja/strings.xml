@@ -481,4 +481,26 @@
     <plurals name="supervision_days">
         <item quantity="other">🛡 連続保護：%1$d 日</item>
     </plurals>
+
+    <!-- 日付範囲カレンダーと予約時間ロック -->
+    <string name="range_from">開始日</string>
+    <string name="range_to">終了日</string>
+    <string name="range_hint_start">最初の日をタップ</string>
+    <string name="range_hint_end">次に最後の日をタップ</string>
+    <string name="range_prev_month">前の月</string>
+    <string name="range_next_month">次の月</string>
+    <string name="range_time_start">開始：%1$s</string>
+    <string name="range_time_end">終了：%1$s</string>
+    <string name="range_time_now">今すぐ</string>
+    <string name="range_time_lock_title">時間ロック：開始日～終了日</string>
+    <string name="range_starts_later">%1$s 開始 · %2$s</string>
+    <string name="lock_time_armed">⏳ 待機中：時間ロックは %1$s に自動で始まり、%2$s まで続きます。開始前ならまだ取り消せます。</string>
+    <string name="time_lock_armed_started">時間ロックを待機させました。%1$s に自動で始まります。💪</string>
+    <string name="time_lock_confirm_scheduled_text">%1$s から %2$s まで（%3$s）保護はオフにできず、フィルタは厳しくすることだけができ、緩めることはできません。開始前ならまだ取り消せます。\n\n確認のため %4$s と入力してください：</string>
+    <string name="btn_cancel_armed_time_lock">待機中の時間ロックを取り消す</string>
+    <string name="cancel_armed_time_lock_text">時間ロックはまだ始まっていません。取り消すと予約されたロックが削除されます。</string>
+    <string name="cancel_armed_time_lock_done">待機中の時間ロックを取り消しました。</string>
+    <plurals name="range_days">
+        <item quantity="other">%1$d 日間</item>
+    </plurals>
 </resources>

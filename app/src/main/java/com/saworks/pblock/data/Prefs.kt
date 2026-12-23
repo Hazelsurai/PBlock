@@ -52,6 +52,7 @@ object Prefs {
     private const val K_ALLOWED = "filter_allowed_domains"
     private const val K_FAMILY = "filter_family_dns"
     private const val K_LOCK_TYPE = "filter_lock_type"
+    private const val K_LOCK_START = "filter_lock_start"
     private const val K_LOCK_UNTIL = "filter_lock_until"
     private const val K_RETENTION = "log_retention_days"
     private const val K_PURGE_AT_END = "log_purge_at_challenge_end"
@@ -203,9 +204,10 @@ object Prefs {
         LOCK_PIN -> LOCK_PIN
         else -> LOCK_NONE
     }
+    fun lockStart(ctx: Context): Long = sp(ctx).getLong(K_LOCK_START, 0L)
     fun lockUntil(ctx: Context): Long = sp(ctx).getLong(K_LOCK_UNTIL, 0L)
-    internal fun setLock(ctx: Context, type: String, until: Long = 0L) {
-        sp(ctx).edit().putString(K_LOCK_TYPE, type).putLong(K_LOCK_UNTIL, until).commit()
+    internal fun setLock(ctx: Context, type: String, until: Long = 0L, startAt: Long = 0L) {
+        sp(ctx).edit().putString(K_LOCK_TYPE, type).putLong(K_LOCK_UNTIL, until).putLong(K_LOCK_START, startAt).commit()
     }
 
     // ---- privacy
@@ -309,8 +311,12 @@ object Lock {
     fun challengeOver(ctx: Context): Boolean = isFinished(ctx)
 
     // ---- content filter
+    /** Scheduled content-filter time lock waiting for its start (cancellable until then). */
+    fun timeLockArmed(ctx: Context): Boolean = Prefs.isFilterMode(ctx) && Prefs.lockType(ctx) == Prefs.LOCK_TIME &&
+        TimeModel.isTimeLockArmed(Prefs.lockStart(ctx), Prefs.lockUntil(ctx), TrustedTime.now(ctx))
+
     fun timeLocked(ctx: Context): Boolean = Prefs.isFilterMode(ctx) && Prefs.lockType(ctx) == Prefs.LOCK_TIME &&
-        TimeModel.isLockedUntil(Prefs.lockUntil(ctx), TrustedTime.lowerBound(ctx))
+        TimeModel.isLockedUntil(Prefs.lockUntil(ctx), TrustedTime.lowerBound(ctx), Prefs.lockStart(ctx), TrustedTime.now(ctx))
 
     fun pinConfigured(ctx: Context): Boolean = Prefs.isFilterMode(ctx) && Prefs.lockType(ctx) == Prefs.LOCK_PIN && Pin.isSet(ctx)
 
@@ -329,7 +335,7 @@ object Lock {
     /** The device clock says the lock is over but no trusted time has confirmed it yet (e.g. offline). */
     fun awaitingTrustedEnd(ctx: Context): Boolean = if (Prefs.isFilterMode(ctx)) {
         Prefs.lockType(ctx) == Prefs.LOCK_TIME &&
-            TimeModel.awaitingTrustedUntil(Prefs.lockUntil(ctx), TrustedTime.lowerBound(ctx), TrustedTime.now(ctx))
+            TimeModel.awaitingTrustedUntil(Prefs.lockUntil(ctx), TrustedTime.lowerBound(ctx), TrustedTime.now(ctx), Prefs.lockStart(ctx))
     } else {
         val s = spec(ctx)
         s != null && TimeModel.awaitingTrustedEnd(Prefs.lockActivatedAt(ctx), TrustedTime.lowerBound(ctx), TrustedTime.now(ctx), s.endAt)
@@ -371,11 +377,21 @@ object Lock {
         return true
     }
 
-    /** Starts a content-filter time lock until [until] (epoch millis). */
-    fun activateTimeLock(ctx: Context, until: Long): Boolean {
-        if (isLocked(ctx) || until <= TrustedTime.now(ctx)) return false
-        Prefs.setLock(ctx, Prefs.LOCK_TIME, until)
+    /** Starts a content-filter time lock until [until] (armed until [startAt] if [startAt] is in the future). */
+    fun activateTimeLock(ctx: Context, until: Long, startAt: Long = 0L): Boolean {
+        val now = TrustedTime.now(ctx)
+        if (isLocked(ctx) || timeLockArmed(ctx) || until <= now) return false
+        if (startAt > 0L && until <= startAt) return false
+        val savedStart = if (startAt > now) startAt else 0L
+        Prefs.setLock(ctx, Prefs.LOCK_TIME, until, savedStart)
         Prefs.setVpnWanted(ctx, true)
+        return true
+    }
+
+    /** Cancels a scheduled content-filter time lock that is still armed (before its start). */
+    fun cancelArmedTimeLock(ctx: Context): Boolean {
+        if (!timeLockArmed(ctx)) return false
+        Prefs.setLock(ctx, Prefs.LOCK_NONE)
         return true
     }
 
@@ -396,7 +412,7 @@ object Lock {
     }
 
     /** Switching mode drops nothing that is locked. */
-    fun canSwitchMode(ctx: Context): Boolean = !challengeLocked(ctx) && !challengeArmed(ctx) && !timeLocked(ctx) && !pinLocked(ctx)
+    fun canSwitchMode(ctx: Context): Boolean = !challengeLocked(ctx) && !challengeArmed(ctx) && !timeLocked(ctx) && !timeLockArmed(ctx) && !pinLocked(ctx)
 }
 
 /** Which apps the app blocker closes, per mode. */

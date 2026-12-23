@@ -1,7 +1,5 @@
 package com.saworks.pblock.ui
 
-import android.app.DatePickerDialog
-import android.app.TimePickerDialog
 import android.app.admin.DevicePolicyManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -71,7 +69,6 @@ import com.saworks.pblock.vpn.Blocklist
 import com.saworks.pblock.vpn.PBlockVpnService
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -128,6 +125,7 @@ class MainActivity : AppCompatActivity() {
         b.btnHardMoment.setOnClickListener { startActivity(Intent(this, HardMomentActivity::class.java)) }
         b.btnExtend.setOnClickListener { onExtend() }
         b.btnCancelArmed.setOnClickListener { onCancelArmed() }
+        b.btnCancelTimeLock.setOnClickListener { onCancelArmedTimeLock() }
         b.btnSelfReport.setOnClickListener { onSelfReport() }
         // Badges never need the PIN: they are encouragement, not settings.
         b.btnBadges.setOnClickListener { startActivity(Intent(this, BadgesActivity::class.java)) }
@@ -332,7 +330,7 @@ class MainActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- child-lock view
 
     private fun renderChildLockSetting() {
-        val forced = Protections.familyAppInstalled(this)
+        val forced = Protections.familySupervised(this)
         b.tvChildLock.text = if (forced) getString(R.string.child_lock_forced) else childLockLabel(Prefs.childLockSetting(this))
         b.btnChildLock.isEnabled = !forced
     }
@@ -346,7 +344,7 @@ class MainActivity : AppCompatActivity() {
     )
 
     private fun chooseChildLock() {
-        if (Protections.familyAppInstalled(this)) { toast(R.string.child_lock_forced); return }
+        if (Protections.familySupervised(this)) { toast(R.string.child_lock_forced); return }
         LockUi.withPinIfSet(this) {
             val values = arrayOf(ChildLock.AUTO, ChildLock.ON, ChildLock.OFF)
             val current = values.indexOf(Prefs.childLockSetting(this)).coerceAtLeast(0)
@@ -440,11 +438,12 @@ class MainActivity : AppCompatActivity() {
         b.tvFilterSummary.text = lines.joinToString("\n")
 
         var type = Prefs.lockType(this)
-        if (type == Prefs.LOCK_TIME && !Lock.timeLocked(this)) {
+        if (type == Prefs.LOCK_TIME && !Lock.timeLocked(this) && !Lock.timeLockArmed(this)) {
             Lock.removeFilterLock(this) // time is up (trusted time confirmed it)
             type = Prefs.LOCK_NONE
         }
         b.rowLockExtra.isVisible = false
+        b.btnCancelTimeLock.isVisible = false
         b.btnLock.isVisible = true
         // Parental supervision streak (parent PIN filter only; visible on this device only).
         b.tvSupervision.isVisible = type == Prefs.LOCK_PIN && Lock.pinConfigured(this)
@@ -453,6 +452,13 @@ class MainActivity : AppCompatActivity() {
             b.tvSupervision.text = resources.getQuantityString(R.plurals.supervision_days, days, days)
         }
         when {
+            type == Prefs.LOCK_TIME && Lock.timeLockArmed(this) -> {
+                val startAt = Prefs.lockStart(this)
+                val until = Prefs.lockUntil(this)
+                b.tvLockStatus.text = getString(R.string.lock_time_armed, formatDateTime(startAt), formatDateTime(until))
+                b.btnLock.isVisible = false
+                b.btnCancelTimeLock.isVisible = true
+            }
             type == Prefs.LOCK_TIME -> {
                 val until = Prefs.lockUntil(this)
                 b.tvLockStatus.text = if (Lock.awaitingTrustedEnd(this)) {
@@ -612,35 +618,21 @@ class MainActivity : AppCompatActivity() {
     private fun utcMillis(d: LocalDate) = d.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
     private fun utcDate(ms: Long): LocalDate = Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate()
 
-    /** In-app calendar: pick the first and the last day (device time zone). */
+    /** Booking-style in-app calendar: pick the first and the last day (device time zone). */
     private fun pickCustomRange(zone: ZoneId) {
         val today = today(zone)
-        val from = utcMillis(today)
-        val constraints = CalendarConstraints.Builder()
-            .setStart(from)
-            .setOpenAt(from)
-            .setValidator(CompositeDateValidator.allOf(listOf(
-                DateValidatorPointForward.from(from),
-                DateValidatorPointBackward.before(utcMillis(today.plusDays(ChallengeSpec.MAX_DAYS.toLong())) ),
-            )))
-            .build()
-        val picker = MaterialDatePicker.Builder.dateRangePicker()
-            .setTitleText(R.string.range_picker_title)
-            .setCalendarConstraints(constraints)
-            .setSelection(androidx.core.util.Pair(from, utcMillis(today.plusDays(6))))
-            .build()
-        picker.addOnPositiveButtonClickListener { sel ->
-            val first = sel.first ?: return@addOnPositiveButtonClickListener
-            val last = sel.second ?: first
-            val a = utcDate(first)
-            val z = utcDate(last)
+        RangePickerDialog.showDateRange(
+            ctx = this,
+            titleRes = R.string.range_picker_title,
+            today = today,
+            maxSpanDays = ChallengeSpec.MAX_DAYS,
+        ) { a, z ->
             when (ChallengeSpec.checkRange(a, z, today(zone))) {
                 ChallengeSpec.Companion.RangeCheck.OK -> confirmStart(ChallengeSpec.custom(a, z, zone))
                 ChallengeSpec.Companion.RangeCheck.TOO_LONG -> toast(R.string.range_too_long)
                 else -> toast(R.string.range_start_past)
             }
         }
-        picker.show(supportFragmentManager, "challenge_range")
     }
 
     private fun confirmStart(spec: ChallengeSpec) {
@@ -766,7 +758,7 @@ class MainActivity : AppCompatActivity() {
         if (filter == Prefs.isFilterMode(this)) return
         val target = if (filter) Prefs.MODE_FILTER else Prefs.MODE_CHALLENGE
         when {
-            Lock.challengeLocked(this) || Lock.challengeArmed(this) || Lock.timeLocked(this) -> toast(R.string.mode_locked)
+            Lock.challengeLocked(this) || Lock.challengeArmed(this) || Lock.timeLocked(this) || Lock.timeLockArmed(this) -> toast(R.string.mode_locked)
             Lock.pinLocked(this) -> LockUi.askPin(this) { switchMode(target) }
             else -> switchMode(target)
         }
@@ -819,32 +811,69 @@ class MainActivity : AppCompatActivity() {
 
     private fun pickTimeLock() {
         val zone = ZoneId.systemDefault()
-        val start = Instant.ofEpochMilli(TrustedTime.now(this)).atZone(zone).plusDays(1)
-        val dp = DatePickerDialog(this, { _, y, m, d ->
-            TimePickerDialog(this, { _, h, min ->
-                val until = LocalDateTime.of(y, m + 1, d, h, min).atZone(zone).toInstant().toEpochMilli()
-                confirmTimeLock(until)
-            }, start.hour, start.minute, android.text.format.DateFormat.is24HourFormat(this)).show()
-        }, start.year, start.monthValue - 1, start.dayOfMonth)
-        dp.datePicker.minDate = System.currentTimeMillis() - 60_000
-        dp.show()
+        val now = TrustedTime.now(this)
+        val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+        RangePickerDialog.showTimeLockRange(
+            ctx = this,
+            titleRes = R.string.range_time_lock_title,
+            today = today,
+            nowMillis = now,
+            zone = zone,
+            maxSpanDays = 366,
+        ) { startAt, until ->
+            confirmTimeLock(startAt, until)
+        }
     }
 
-    private fun confirmTimeLock(until: Long) {
+    private fun confirmTimeLock(startAt: Long, until: Long) {
         val now = TrustedTime.now(this)
+        val scheduled = startAt > now
+        val effectiveStart = if (scheduled) startAt else now
         when {
-            until <= now + 5 * 60_000L -> { toast(R.string.time_lock_too_soon); return }
-            until > now + MAX_TIME_LOCK_MS -> { toast(R.string.time_lock_too_far); return }
+            until <= effectiveStart + 5 * 60_000L -> { toast(R.string.time_lock_too_soon); return }
+            until - effectiveStart > MAX_TIME_LOCK_MS -> { toast(R.string.time_lock_too_far); return }
+        }
+        val msg = if (scheduled) {
+            getString(
+                R.string.time_lock_confirm_scheduled_text,
+                formatDateTime(startAt),
+                formatDateTime(until),
+                Durations.span(this, until - startAt),
+                getString(R.string.confirm_word),
+            )
+        } else {
+            getString(
+                R.string.time_lock_confirm_text,
+                formatDateTime(until),
+                Durations.span(this, until - now),
+                getString(R.string.confirm_word),
+            )
         }
         confirmTyped(
             getString(R.string.time_lock_confirm_title),
-            getString(R.string.time_lock_confirm_text, formatDateTime(until), Durations.span(this, until - now), getString(R.string.confirm_word)),
+            msg,
             R.string.btn_lock,
         ) {
-            if (Protections.allActive(this) && Lock.activateTimeLock(this, until)) toast(R.string.time_lock_started)
-            else toast(R.string.lock_needs_protections)
+            if (Protections.allActive(this) && Lock.activateTimeLock(this, until, startAt)) {
+                if (scheduled) toast(getString(R.string.time_lock_armed_started, formatDateTime(startAt)))
+                else toast(R.string.time_lock_started)
+            } else {
+                toast(R.string.lock_needs_protections)
+            }
             refresh()
         }
+    }
+
+    private fun onCancelArmedTimeLock() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.btn_cancel_armed_time_lock)
+            .setMessage(R.string.cancel_armed_time_lock_text)
+            .setPositiveButton(R.string.btn_cancel_armed_time_lock) { _, _ ->
+                if (Lock.cancelArmedTimeLock(this)) toast(R.string.cancel_armed_time_lock_done)
+                refresh()
+            }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
     }
 
     // ---------------------------------------------------------------- settings

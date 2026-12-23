@@ -551,4 +551,28 @@
         <item quantity="many">🛡 Sob proteção: %1$d dias seguidos</item>
         <item quantity="other">🛡 Sob proteção: %1$d dias seguidos</item>
     </plurals>
+
+    <!-- Seletor de intervalo de datas e bloqueio agendado -->
+    <string name="range_from">De</string>
+    <string name="range_to">Até</string>
+    <string name="range_hint_start">Toque no primeiro dia</string>
+    <string name="range_hint_end">Agora toque no último dia</string>
+    <string name="range_prev_month">Mês anterior</string>
+    <string name="range_next_month">Próximo mês</string>
+    <string name="range_time_start">Início: %1$s</string>
+    <string name="range_time_end">Fim: %1$s</string>
+    <string name="range_time_now">Agora</string>
+    <string name="range_time_lock_title">Bloqueio por tempo: de – até</string>
+    <string name="range_starts_later">Começa em %1$s · %2$s</string>
+    <string name="lock_time_armed">⏳ Armado: o bloqueio por tempo começa sozinho em %1$s e vai até %2$s. Até começar, você ainda pode cancelá-lo.</string>
+    <string name="time_lock_armed_started">O bloqueio por tempo está armado. Ele começa sozinho em %1$s. 💪</string>
+    <string name="time_lock_confirm_scheduled_text">De %1$s até %2$s (%3$s) as proteções não poderão ser desligadas e o filtro só poderá ser endurecido, não afrouxado. Até começar, você ainda pode cancelá-lo.\n\nDigite %4$s para confirmar:</string>
+    <string name="btn_cancel_armed_time_lock">Cancelar o bloqueio armado</string>
+    <string name="cancel_armed_time_lock_text">O bloqueio por tempo ainda não começou. Cancelar remove o bloqueio agendado.</string>
+    <string name="cancel_armed_time_lock_done">Bloqueio armado cancelado.</string>
+    <plurals name="range_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d dias</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
 </resources>

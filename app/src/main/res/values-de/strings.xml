@@ -516,4 +516,27 @@
         <item quantity="one">🛡 Unter Schutz: %1$d Tag am Stück</item>
         <item quantity="other">🛡 Unter Schutz: %1$d Tage am Stück</item>
     </plurals>
+
+    <!-- Datumsbereichs-Kalender & geplante Zeitsperre -->
+    <string name="range_from">Von</string>
+    <string name="range_to">Bis</string>
+    <string name="range_hint_start">Tippe auf den ersten Tag</string>
+    <string name="range_hint_end">Tippe jetzt auf den letzten Tag</string>
+    <string name="range_prev_month">Vorheriger Monat</string>
+    <string name="range_next_month">Nächster Monat</string>
+    <string name="range_time_start">Start: %1$s</string>
+    <string name="range_time_end">Ende: %1$s</string>
+    <string name="range_time_now">Sofort</string>
+    <string name="range_time_lock_title">Zeitsperre: von – bis</string>
+    <string name="range_starts_later">Startet %1$s · %2$s</string>
+    <string name="lock_time_armed">⏳ Scharf geschaltet: Die Zeitsperre startet von selbst am %1$s und läuft bis %2$s. Bis zum Start kannst du sie noch abbrechen.</string>
+    <string name="time_lock_armed_started">Die Zeitsperre ist scharf geschaltet. Sie startet von selbst am %1$s. 💪</string>
+    <string name="time_lock_confirm_scheduled_text">Von %1$s bis %2$s (%3$s) können die Schutzfunktionen nicht ausgeschaltet werden, und der Filter kann nur verschärft, nicht gelockert werden. Bis zum Start kannst du sie noch abbrechen.\n\nGib zur Bestätigung %4$s ein:</string>
+    <string name="btn_cancel_armed_time_lock">Scharf geschaltete Zeitsperre abbrechen</string>
+    <string name="cancel_armed_time_lock_text">Die Zeitsperre hat noch nicht begonnen. Durch das Abbrechen wird die geplante Sperre entfernt.</string>
+    <string name="cancel_armed_time_lock_done">Scharf geschaltete Zeitsperre abgebrochen.</string>
+    <plurals name="range_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
 </resources>

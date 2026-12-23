@@ -530,4 +530,27 @@
         <item quantity="one">🛡 Under protection: %1$d day in a row</item>
         <item quantity="other">🛡 Under protection: %1$d days in a row</item>
     </plurals>
+
+    <!-- Booking-style date-range picker & scheduled filter time lock -->
+    <string name="range_from">From</string>
+    <string name="range_to">To</string>
+    <string name="range_hint_start">Tap the first day</string>
+    <string name="range_hint_end">Now tap the last day</string>
+    <string name="range_prev_month">Previous month</string>
+    <string name="range_next_month">Next month</string>
+    <string name="range_time_start">Start: %1$s</string>
+    <string name="range_time_end">End: %1$s</string>
+    <string name="range_time_now">Now</string>
+    <string name="range_time_lock_title">Time lock: from – to</string>
+    <string name="range_starts_later">Starts %1$s · %2$s</string>
+    <string name="lock_time_armed">⏳ Armed: the time lock starts by itself on %1$s and runs until %2$s. Until it starts you can still cancel it.</string>
+    <string name="time_lock_armed_started">The time lock is armed. It starts by itself on %1$s. 💪</string>
+    <string name="time_lock_confirm_scheduled_text">From %1$s until %2$s (%3$s) the protections can\'t be turned off and the filter can only be tightened, not loosened. Until it starts you can still cancel it.\n\nType %4$s to confirm:</string>
+    <string name="btn_cancel_armed_time_lock">Cancel the armed time lock</string>
+    <string name="cancel_armed_time_lock_text">The time lock hasn\'t started yet. Cancelling it removes the scheduled lock.</string>
+    <string name="cancel_armed_time_lock_done">Armed time lock cancelled.</string>
+    <plurals name="range_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
 </resources>

@@ -586,4 +586,29 @@
         <item quantity="many">🛡 Под защитой: %1$d дней подряд</item>
         <item quantity="other">🛡 Под защитой: %1$d дня подряд</item>
     </plurals>
+
+    <!-- Календарь диапазона дат и отложенная блокировка по времени -->
+    <string name="range_from">С</string>
+    <string name="range_to">По</string>
+    <string name="range_hint_start">Выбери первый день</string>
+    <string name="range_hint_end">Теперь выбери последний день</string>
+    <string name="range_prev_month">Предыдущий месяц</string>
+    <string name="range_next_month">Следующий месяц</string>
+    <string name="range_time_start">Начало: %1$s</string>
+    <string name="range_time_end">Конец: %1$s</string>
+    <string name="range_time_now">Сейчас</string>
+    <string name="range_time_lock_title">Блокировка по времени: с – по</string>
+    <string name="range_starts_later">Начнётся %1$s · %2$s</string>
+    <string name="lock_time_armed">⏳ Взведена: блокировка по времени начнётся сама %1$s и продлится до %2$s. До старта её ещё можно отменить.</string>
+    <string name="time_lock_armed_started">Блокировка по времени взведена. Она начнётся сама %1$s. 💪</string>
+    <string name="time_lock_confirm_scheduled_text">С %1$s до %2$s (%3$s) защиту нельзя будет отключить, а фильтр можно будет только ужесточать, но не ослаблять. До старта её ещё можно отменить.\n\nДля подтверждения введи %4$s:</string>
+    <string name="btn_cancel_armed_time_lock">Отменить взведённую блокировку</string>
+    <string name="cancel_armed_time_lock_text">Блокировка по времени ещё не началась. Отмена удалит запланированную блокировку.</string>
+    <string name="cancel_armed_time_lock_done">Взведённая блокировка отменена.</string>
+    <plurals name="range_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
 </resources>

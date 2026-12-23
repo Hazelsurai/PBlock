@@ -199,6 +199,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCancelTimeLock"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_cancel_armed_time_lock"
+                    android:visibility="gone" />
                 <LinearLayout
                     android:id="@+id/rowLockExtra"
                     android:layout_width="match_parent"
