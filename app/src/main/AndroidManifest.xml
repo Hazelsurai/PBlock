@@ -13,10 +13,14 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <!-- Child-lock view: detect parental-control apps (Google Family Link, Microsoft Family Safety). -->
+        <!-- Child-lock view: detect supervised child devices (Google Family Link, Microsoft Family Safety). -->
         <package android:name="com.google.android.apps.kids.familylinkhelper" />
-        <package android:name="com.google.android.apps.kids.familylink" />
+        <package android:name="com.google.android.apps.kids.familylinkmanager" />
+        <package android:name="com.google.android.gms.supervision" />
         <package android:name="com.microsoft.familysafety" />
+        <intent>
+            <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+        </intent>
         <!-- Bug report: find an e-mail app to hand the report to. -->
         <intent>
             <action android:name="android.intent.action.SENDTO" />

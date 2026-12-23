@@ -9,6 +9,7 @@ import com.saworks.pblock.access.BlockerAccessibilityService
 import com.saworks.pblock.admin.PBlockAdminReceiver
 import com.saworks.pblock.core.ChildLock
 import com.saworks.pblock.core.Readiness
+import com.saworks.pblock.core.SupervisionSignals
 import com.saworks.pblock.vpn.PBlockVpnService
 
 object Protections {
@@ -43,14 +44,39 @@ object Protections {
         )
     )
 
-    /** A parental-control app (Family Link, Microsoft Family Safety) is installed: the child-lock view is forced on. */
-    fun familyAppInstalled(ctx: Context): Boolean = ChildLock.familyAppInstalled { pkg ->
-        try { ctx.packageManager.getApplicationInfo(pkg, 0); true } catch (_: Exception) { false }
+    /** Collects on-device signals to distinguish a supervised child device from a parent's own phone. */
+    fun supervisionSignals(ctx: Context): SupervisionSignals {
+        val pm = ctx.packageManager
+        val installed = ChildLock.QUERIED_PACKAGES.filterTo(HashSet()) { pkg ->
+            try { pm.getApplicationInfo(pkg, 0); true } catch (_: Exception) { false }
+        }
+        val dpm = try { ctx.getSystemService(DevicePolicyManager::class.java) } catch (_: Exception) { null }
+        val profileOwner = try { dpm?.isProfileOwnerApp(ChildLock.GOOGLE_SUPERVISION_PKG) == true } catch (_: Exception) { false }
+        val admins = try {
+            dpm?.activeAdmins?.map { it.packageName to it.className } ?: emptyList()
+        } catch (_: Exception) {
+            emptyList()
+        }
+        val a11yPkgs = try {
+            val raw = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            raw?.split(':')?.mapNotNull { ComponentName.unflattenFromString(it)?.packageName }?.toSet() ?: emptySet()
+        } catch (_: Exception) {
+            emptySet()
+        }
+        return SupervisionSignals(
+            installedPackages = installed,
+            supervisionProfileOwner = profileOwner,
+            activeAdmins = admins,
+            enabledAccessibilityPackages = a11yPkgs,
+        )
     }
 
-    /** The child-lock view is active (setting, supervised filter mode, or a family app). */
+    /** Active parental supervision (Google Family Link child mode or Microsoft Family Safety child mode) is detected. */
+    fun familySupervised(ctx: Context): Boolean = ChildLock.isFamilySupervised(supervisionSignals(ctx))
+
+    /** The child-lock view is active (setting, supervised filter mode, or active family supervision). */
     fun childLock(ctx: Context): Boolean =
-        ChildLock.isChildLock(Prefs.childLockSetting(ctx), Prefs.isFilterMode(ctx), Lock.pinConfigured(ctx), familyAppInstalled(ctx))
+        ChildLock.isChildLock(Prefs.childLockSetting(ctx), Prefs.isFilterMode(ctx), Lock.pinConfigured(ctx), familySupervised(ctx))
 
     /** Hostname of a strict ("Private DNS provider hostname") Private DNS setting, which bypasses the filter. */
     @Suppress("DEPRECATION")
