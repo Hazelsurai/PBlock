@@ -18,6 +18,9 @@ Download the APK from [Releases](https://github.com/Hazelsurai/PBlock/releases) 
 Release APKs are signed by SAWorks. Signing certificate SHA-256:
 `65:FC:AA:29:FD:73:06:1E:4B:9F:05:D0:49:34:4C:17:73:02:F7:88:A9:09:3E:07:F8:42:E3:B5:AC:A4:45:28`
 
+> [!TIP]
+> **Updates until F-Droid is live:** PBlock does not have a built-in updater and is not on F-Droid yet. Until the F-Droid listing is live, you can track and install updates automatically with [Obtainium](https://github.com/ImranR98/Obtainium) by adding this repository URL (`https://github.com/Hazelsurai/PBlock`).
+
 ## Features
 
 - **Challenge mode** – a No Nut November preset every year (it can be started from October 25 and waits until November 1) or a custom challenge of any length from 1 to 365 days, picked on a calendar. After you start it (by typing a confirmation word), the protections stay locked until the end of the last day (in your time zone), then everything unlocks automatically. A running challenge can be extended but never shortened.
@@ -104,5 +107,8 @@ Libraries: AndroidX (Core, AppCompat, SplashScreen) and Material Components for 
 ## Magyarul
 
 A PBlock egy Android-alkalmazás, amely segít a fiataloknak végigcsinálni a **No Nut November** kihívást, és amelyet szülők vagy bárki más **általános tartalomszűrőként** is használhat. Helyi DNS-VPN-nel tiltja a felnőtt oldalakat, bezárja a kiválasztott alkalmazásokat, és a kihívás alatt (vagy idő- / szülői PIN-zárral) zárolja a saját védelmeit. Nincs fiók, nincs analitika. Az eszközt csak a DNS-lekérdezések továbbítása (Cloudflare családi DNS) és az időszinkron hagyja el. Hibabejelentés: saworksl1dev@gmail.com. Licenc: GPL-3.0. A beépített tiltólista forrása a [StevenBlack/hosts](https://github.com/StevenBlack/hosts) (MIT licenc), köszönet érte.
+
+> [!TIP]
+> **Frissítések az F-Droid megjelenésig:** amíg a PBlock nem kerül fel F-Droidra, a legkényelmesebben az [Obtainium](https://github.com/ImranR98/Obtainium) alkalmazással tudod automatikusan követni és telepíteni a frissítéseket, ennek a repónak az URL-jét hozzáadva (`https://github.com/Hazelsurai/PBlock`).
 
 Támogatás: ha hasznos neked a PBlock, a fejlesztést a Ko-fi-on támogathatod: [ko-fi.com/haxicgamerhun83232](https://ko-fi.com/haxicgamerhun83232). Az alkalmazás ingyenes, és az is marad, reklámok nélkül.
